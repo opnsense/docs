@@ -629,6 +629,74 @@ example, see the
 Any option set here will be passed directly to Tabulator. Refer to their `docs <https://tabulator.info/docs/>`__.
 
 
+Events
+------
+
+UIBootgrid emits some events to which callers can hook to run code at specific times.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 15 15 45
+
+   * - Event
+     - Listen on
+     - Arguments
+     - Description
+   * - ``load.rs.jquery.bootgrid``
+     - Grid
+     - ``(e)``
+     - Fires once when the grid first loads data and sets up navigation.
+   * - ``loaded.rs.jquery.bootgrid``
+     - Grid
+     - ``(e)``
+     - Fires after the grid processes data. Can fire again on reloads, data
+       changes, or local page changes.
+   * - ``selected.rs.jquery.bootgrid``
+     - Grid
+     - ``(e, row)``
+     - Fires when a row is selected. ``row`` contains one row data object.
+   * - ``deselected.rs.jquery.bootgrid``
+     - Grid
+     - ``(e, row)``
+     - Fires when a row is deselected. ``row`` contains one row data object.
+   * - ``opnsense_bootgrid_mapped``
+     - Edit dialog
+     - ``(e, action)``
+     - Fires after the dialog is populated. ``action`` is ``"add"``,
+       ``"edit"``, or ``"copy"``.
+   * - ``settings-changed``
+     - ``document``
+     - ``(e)``
+     - The grid emits this event from ``showSaveAlert()``. This event is caught
+       in the ``SimpleActionButton`` logic to show the Apply notification. If an
+       action must be done before the Apply banner is shown, this event can be overridden
+       through:
+
+       .. code-block::
+
+            $(document).off("settings-changed").on("settings-changed", function (event) {
+                // do work
+                $(document).trigger("settings-changed-internal");
+            });
+
+In each handler, ``e`` is the jQuery event object. Bind grid handlers to
+the jQuery element returned by ``.UIBootgrid(...)``. For example:
+
+.. code-block::
+
+    const $grid = $("#grid-overview").UIBootgrid(gridOptions);
+
+    $grid
+        .on("load.rs.jquery.bootgrid", () => console.log("First load"))
+        .on("loaded.rs.jquery.bootgrid", () => console.log("Data processed"))
+        .on("selected.rs.jquery.bootgrid", (e, [row]) => console.log("Selected", row))
+        .on("deselected.rs.jquery.bootgrid", (e, [row]) => console.log("Deselected", row));
+
+    $("#edit-dialog").on("opnsense_bootgrid_mapped", (e, action) => console.log(action));
+    $(document).on("settings-changed", () => console.log("Settings changed"));
+
+For native Tabulator events, register on the underlying table.
+
 Methods
 -------
 
