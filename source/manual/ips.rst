@@ -144,12 +144,12 @@ you should inspect on the LAN or DMZ side and leaving NAT and WAN gateway select
 
 You should avoid the following configurations:
 
-- Setting Divert-to on a WAN outbound pass rule for traffic subject to Outbound NAT. Move it to the LAN inbound
+- Setting ``Divert-to`` on a WAN outbound pass rule for traffic subject to Outbound NAT. Move it to the LAN inbound
   pass rule for the originating clients.
 - Setting ``Divert-to`` on a WAN rule following Destination NAT. Move ``Divert-to`` to a LAN or DMZ
   outbound pass rule on the "internal" interface instead, matching on the translated address and port.
 - Avoid setting ``Divert-to`` on the pass rule for a port forward to ``127.0.0.1``. To keep Divert IPS,
-  replace the port forward with a TCP relay listening on the external address and apply Divert-to to the relay’s
+  replace the port forward with a TCP relay listening on the external address and apply ``Divert-to`` to the relay’s
   pass rule. Alternatively, keep the port forward and use Netmap IPS on the external interface.
 
 
