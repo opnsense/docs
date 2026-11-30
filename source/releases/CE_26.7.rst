@@ -41,8 +41,8 @@ components.
 
 Of note are reliability improvements in DHCP and PPP client handling which
 showed good results in public calls for testing on the forum.  This update
-also switches from Hyperscan use to Vectorscan, which is a drop-in change
-and has some other portability benefits as well.
+also switches Suricata from Hyperscan use to Vectorscan, which is a drop-in
+change and has some other portability benefits as well.
 
 Monit was updated to 6.1.0 which may have more hidden incompatibilities.
 Special thanks to Konstantinos Spartalis for a timely submission on fixing
@@ -54,7 +54,7 @@ We have been working a bit on discussing restructures for how we deal with
 hotfix and patch releases in the future.  There is a plan going forward,
 but we will field test it before saying much more.
 
-Here are the full patch notes:
+Here are the full patch notes for the initial release:
 
 * system: add user API key descriptions
 * system: throw read-only for clear log action
@@ -113,40 +113,58 @@ Here are the full patch notes:
 * plugins: os-ddclient 1.34 `[4] <https://github.com/opnsense/plugins/blob/stable/26.7/dns/ddclient/pkg-descr>`__ 
 * plugins: os-firewall-legacy 1.2 `[5] <https://github.com/opnsense/plugins/blob/stable/26.7/net/firewall-legacy/pkg-descr>`__ 
 * plugins: os-intrusion-detection-content-et-open 1.0.3 switch to suricata-8.0 ruleset and add new ET categories (contributed by juergen2025sys)
-* plugins: os-zabbix-agent 1.20 `[6] <https://github.com/opnsense/plugins/blob/stable/26.7/net-mgmt/zabbix-agent/pkg-descr>`__ 
-* plugins: os-zabbix-proxy 1.18 `[7] <https://github.com/opnsense/plugins/blob/stable/26.7/net-mgmt/zabbix-proxy/pkg-descr>`__ 
-* src: tzdata: import tzdata 2026f `[8] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:29.tzdata.asc>`__ 
-* src: vfs: avoid integer overflow when faulting `[9] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:30.vfs.asc>`__ 
-* src: openssl: update to 3.5.9 `[10] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:31.openssl.asc>`__ 
-* src: openzfs: data corruption involving pending block frees `[11] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:32.zfs.asc>`__ 
-* src: ktls: check the record type message holds its byte `[12] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:74.ktls.asc>`__ 
-* src: linux: kernel memory disclosure via Linuxulator extattr syscalls `[13] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:75.linux.asc>`__ 
-* src: multiple vulnerabilities in the ocs_fc driver `[14] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:76.ocs_fc.asc>`__ 
-* src: netlink: local privilege escalation via netlink heap buffer overflow `[15] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:77.netlink.asc>`__ 
-* src: gssd: do not map unrecognized Kerberos principals to UID 0 `[16] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:78.gssd.asc>`__ 
-* src: nfsd: remote code execution via stateid type confusion `[17] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:79.nfs.asc>`__ 
-* src: vfs: privilege escalation via inotify watch descriptor wraparound `[18] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:80.vfs.asc>`__ 
-* src: vfs: apsicum and O_RESOLVE_BENEATH bypass at mount roots `[19] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:81.vfs.asc>`__ 
-* src: ipsec: stream cipher counter reuse `[20] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:82.ipsec.asc>`__ 
-* src: unix: privilege escalation via shutdown race on unix sockets `[21] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:83.unix.asc>`__ 
-* src: vmm: bhyve guests can panic the host on Intel CPUs `[22] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:84.vmm.asc>`__ 
-* src: kqueue: multiple vulnerabilities in kevent `[23] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:85.kqueue.asc>`__ 
-* src: freebsd32: privilege escalation via compat32 recvmsg control messages `[24] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:86.freebsd32.asc>`__ 
-* src: socket: privilege escalation via socket unsplice timeout `[25] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:87.socket.asc>`__ 
-* src: sound: privilege escalation via sound software buffer resizing `[26] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:88.sound.asc>`__ 
-* src: bsnmp: fix multiple vulnerabilities `[27] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:89.bsnmp.asc>`__ 
-* src: vm: privilege escalation via prefaulting on largepage mappings `[28] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:90.vm.asc>`__ 
-* src: fdescfs: privilege escalation via missing access checks `[29] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:91.fdescfs.asc>`__ 
-* src: vfs: directory permission bypass via open `[30] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:92.vfs.asc>`__ 
-* src: tcp: local privilege escalation via TCP MSG_OOB handling `[31] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:93.tcp.asc>`__ 
-* src: tmpfs: failed to clear set-group-ID bit on new files `[32] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:94.tmpfs.asc>`__ 
-* ports: ca_root_nss 3.134 `[33] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_1_134.html>`__ 
-* ports: kea 3.0.5 `[34] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.5>`__ 
-* ports: monit 6.1.0 `[35] <https://mmonit.com/monit/changes/>`__ 
-* ports: nss 3.133 `[36] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_1_133.html>`__ 
-* ports: php 8.5.13 `[37] <https://www.php.net/ChangeLog-8.php#8.5.13>`__ 
-* ports: py-duckdb 2.0.0 `[38] <https://github.com/duckdb/duckdb/releases/tag/v2.0.0>`__ 
-* ports: vectorscan 5.4.14 `[39] <https://github.com/VectorCamp/vectorscan/releases/tag/vectorscan/5.4.14>`__ 
+* src: tzdata: import tzdata 2026f `[6] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:29.tzdata.asc>`__ 
+* src: vfs: avoid integer overflow when faulting `[7] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:30.vfs.asc>`__ 
+* src: openssl: update to 3.5.9 `[8] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:31.openssl.asc>`__ 
+* src: openzfs: data corruption involving pending block frees `[9] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:32.zfs.asc>`__ 
+* src: ktls: check the record type message holds its byte `[10] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:74.ktls.asc>`__ 
+* src: linux: kernel memory disclosure via Linuxulator extattr syscalls `[11] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:75.linux.asc>`__ 
+* src: multiple vulnerabilities in the ocs_fc driver `[12] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:76.ocs_fc.asc>`__ 
+* src: netlink: local privilege escalation via netlink heap buffer overflow `[13] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:77.netlink.asc>`__ 
+* src: gssd: do not map unrecognized Kerberos principals to UID 0 `[14] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:78.gssd.asc>`__ 
+* src: nfsd: remote code execution via stateid type confusion `[15] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:79.nfs.asc>`__ 
+* src: vfs: privilege escalation via inotify watch descriptor wraparound `[16] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:80.vfs.asc>`__ 
+* src: vfs: apsicum and O_RESOLVE_BENEATH bypass at mount roots `[17] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:81.vfs.asc>`__ 
+* src: ipsec: stream cipher counter reuse `[18] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:82.ipsec.asc>`__ 
+* src: unix: privilege escalation via shutdown race on unix sockets `[19] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:83.unix.asc>`__ 
+* src: vmm: bhyve guests can panic the host on Intel CPUs `[20] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:84.vmm.asc>`__ 
+* src: kqueue: multiple vulnerabilities in kevent `[21] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:85.kqueue.asc>`__ 
+* src: freebsd32: privilege escalation via compat32 recvmsg control messages `[22] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:86.freebsd32.asc>`__ 
+* src: socket: privilege escalation via socket unsplice timeout `[23] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:87.socket.asc>`__ 
+* src: sound: privilege escalation via sound software buffer resizing `[24] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:88.sound.asc>`__ 
+* src: bsnmp: fix multiple vulnerabilities `[25] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:89.bsnmp.asc>`__ 
+* src: vm: privilege escalation via prefaulting on largepage mappings `[26] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:90.vm.asc>`__ 
+* src: fdescfs: privilege escalation via missing access checks `[27] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:91.fdescfs.asc>`__ 
+* src: vfs: directory permission bypass via open `[28] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:92.vfs.asc>`__ 
+* src: tcp: local privilege escalation via TCP MSG_OOB handling `[29] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:93.tcp.asc>`__ 
+* src: tmpfs: failed to clear set-group-ID bit on new files `[30] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:94.tmpfs.asc>`__ 
+* ports: ca_root_nss 3.134 `[31] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_1_134.html>`__ 
+* ports: kea 3.0.5 `[32] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.5>`__ 
+* ports: monit 6.1.0 `[33] <https://mmonit.com/monit/changes/>`__ 
+* ports: nss 3.133 `[34] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_1_133.html>`__ 
+* ports: php 8.5.13 `[35] <https://www.php.net/ChangeLog-8.php#8.5.13>`__ 
+* ports: py-duckdb 2.0.0 `[36] <https://github.com/duckdb/duckdb/releases/tag/v2.0.0>`__ 
+* ports: vectorscan 5.4.14 `[37] <https://github.com/VectorCamp/vectorscan/releases/tag/vectorscan/5.4.14>`__ 
+
+In the spirit of trying something new: please welcome community patch
+releases!  They are still under gradual refinement, but will help deal with
+what some people call patch anxiety and fatigue as we can scope these patches
+much better than full releases.  More on this another time.
+
+Here are the full patch notes for patch release 1:
+
+* system: refuse backup provider changes to read-only users (contributed by Greelan)
+* interfaces: fix device status colors in the assignments dropdown (contributed by Konstantinos Spartalis)
+* firmware: fetch the product feed without the firmware lock (contributed by Greelan)
+* firmware: opnsense-update: improved kernel install, mirror mode behaviour, new -Y and modified -a options
+* firmware: opnsense-revert: rewritten for -x support and to always use pkg-add
+* firmware: opnsense-fetch: rewritten child handling to avoid script races
+* intrusion detection: refuse dropping alert logs to read-only users (contributed by Gennaro Cimmino)
+* ipsec: allow spaces in split DNS name attribute "x_28675"
+* backend: opnsense-version: add -X mode to get the community ABI
+* mvc: return 405 on wrong method and scrub unused messages
+* plugins: os-zabbix-agent 1.20 `[38] <https://github.com/opnsense/plugins/blob/stable/26.7/net-mgmt/zabbix-agent/pkg-descr>`__ 
+* plugins: os-zabbix-proxy 1.18 `[39] <https://github.com/opnsense/plugins/blob/stable/26.7/net-mgmt/zabbix-proxy/pkg-descr>`__ 
 
 
 
