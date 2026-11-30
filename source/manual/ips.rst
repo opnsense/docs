@@ -115,6 +115,19 @@ Save logs                             Number of logs to keep
     To use the "Divert (IPS)" mode, open :menuselection:`Firewall --> Rules` and create firewall rules
     that contain the "Divert-to" setting. Check the :doc:`/manual/firewall` manual for more information.
 
+.. Attention::
+
+    In "Divert (IPS)" mode, avoid using ``Divert-to`` on firewall rules that are associated with
+    NAT. Suricata may see the two directions as separate connections, which can prevent
+    inspection or cause connections to stall.
+
+    Apply ``Divert-to`` where Suricata sees the same addresses and ports in both directions,
+    such as on the internal interface for a port forward.
+
+    If you must inspect traffic to a service listening locally on the firewall (e.g. OPNWAF),
+    prefer Netmap IPS instead.
+
+
 .. Tip::
 
     When using an external reporting tool, you can use syslog to ship your EVE_
