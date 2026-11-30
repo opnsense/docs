@@ -88,7 +88,7 @@ and running.
 Enabled                               Enable Suricata
 Capture mode                          Choose between "PCAP live move (IDS)" for alerts only,
                                       "Netmap (IPS)" for alerts and discards via netmap driver,
-                                      or "Divert (IPS)" to redirect packets via firewall rules.
+                                      or "Divert (IPS)" to redirect packets via firewall rules (See :ref:`divert` below).
                                       The action for a rule needs to be "drop" in order to discard the packet,
                                       this can be configured per rule or ruleset (using an input filter)
 Listeners                             When "Divert (IPS)" mode is used, specify the number of listeners to initiate,
@@ -110,11 +110,6 @@ Rotate log                            Log rotating frequency, also used for the 
 Save logs                             Number of logs to keep
 ====================================  ===============================================================================
 
-.. Note::
-
-    To use the "Divert (IPS)" mode, open :menuselection:`Firewall --> Rules` and create firewall rules
-    that contain the "Divert-to" setting. Check the :doc:`/manual/firewall` manual for more information.
-
 .. Tip::
 
     When using an external reporting tool, you can use syslog to ship your EVE_
@@ -131,6 +126,32 @@ Save logs                             Number of logs to keep
     issues for some network cards.
 
 .. _EVE: https://suricata.readthedocs.io/en/suricata-5.0.5/output/eve/eve-json-output.html
+
+.. _divert:
+
+Divert
+...........................
+
+To use the "Divert (IPS)" mode, open :menuselection:`Firewall --> Rules` and create firewall rules
+that contain the "Divert-to" setting. Check the :doc:`/manual/firewall` manual for more information.
+
+While ``Divert-to`` can be placed on any firewall rule, there are some operational constraints documented here.
+
+The general rule of thumb is to put ``Divert-to`` on a stateful rule where Suricata sees the same addresses
+and ports in both directions. If this isn't the case, Suricata may see the two directions as separate connections,
+which can prevent inspection or cause connections to stall. For traffic crossing the firewall, this usually means
+you should inspect on the LAN or DMZ side and leaving NAT and WAN gateway selection on separate rules.
+
+You should avoid the following configurations:
+
+- Setting Divert-to on a WAN outbound pass rule for traffic subject to Outbound NAT. Move it to the LAN inbound
+  pass rule for the originating clients.
+- Setting ``Divert-to`` on a WAN rule following Destination NAT. Move ``Divert-to`` to a LAN or DMZ
+  outbound pass rule on the "internal" interface instead, matching on the translated address and port.
+- Avoid setting ``Divert-to`` on the pass rule for a port forward to ``127.0.0.1``. To keep Divert IPS,
+  replace the port forward with a TCP relay listening on the external address and apply Divert-to to the relay’s
+  pass rule. Alternatively, keep the port forward and use Netmap IPS on the external interface.
+
 
 Advanced options
 ----------------
