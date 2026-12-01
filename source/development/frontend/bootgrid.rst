@@ -628,6 +628,7 @@ Caching and rendering
 * Each managed column receives a header refresh button. Clicking it refreshes
   the entire source and invokes its :code:`refreshHandler`, if configured.
 * Sorting is disabled for managed columns.
+* The async data columns do not participate in text search.
 * Ordinary grid reloads reuse cached values. With :code:`loadMissing` enabled,
   newly encountered keys trigger additional requests.
 * For :code:`loadMissing` sources, requested keys omitted from a successful
