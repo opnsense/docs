@@ -619,7 +619,7 @@ And here are the full changes against version 19.7-RC1:
 * plugins: os-haproxy 2.17 `[2] <https://github.com/opnsense/plugins/pull/1347>`__  `[3] <https://github.com/opnsense/plugins/pull/1408>`__ 
 * plugins: os-mail-backup 1.0 (contributed by Joao Vilaca)
 * plugins: os-maltrail 1.0 (contributed by Michael Muenz)
-* plugins os-smart 2.0 MVC conversion (contributed by Smart-Soft)
+* plugins: os-smart 2.0 MVC conversion (contributed by Smart-Soft)
 * plugins: os-tinc chroot setup with resolv.conf
 * plugins: os-wireguard 1.0 (contributed by Michael Muenz)
 * plugins: os-wol 2.2 fixes byte conversion

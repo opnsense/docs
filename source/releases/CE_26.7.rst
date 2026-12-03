@@ -166,6 +166,19 @@ Here are the full patch notes for patch release 1:
 * plugins: os-zabbix-agent 1.20 `[38] <https://github.com/opnsense/plugins/blob/stable/26.7/net-mgmt/zabbix-agent/pkg-descr>`__ 
 * plugins: os-zabbix-proxy 1.18 `[39] <https://github.com/opnsense/plugins/blob/stable/26.7/net-mgmt/zabbix-proxy/pkg-descr>`__ 
 
+Two patch releases in a week...  This is a rapid-response test for OpenSSL
+and OpenVPN updates and it also includes a fix for the Dnsmasq CVE.  Let
+us know if you like this or maybe two relases per week is a bit much
+all things considered?  We would love to hear from you!
+
+Here are the full patch notes for patch release 2:
+
+* wireguard: move configuration into background for boot
+* plugins: os-wol now anchors model mount to /wol to avoid XPath collision (contributed by Alan Flambard)
+* ports: dnsmasq fix for CVE-2026-93009
+* ports: openssl 3.5.10 `[40] <https://github.com/openssl/openssl/blob/openssl-3.5/CHANGES.md>`__ 
+* ports: openvpn 2.7.10 `[41] <https://github.com/OpenVPN/openvpn/blob/v2.7.10/Changes.rst>`__ 
+
 
 
 --------------------------------------------------------------------------
@@ -250,7 +263,7 @@ Here are the full patch notes:
 * ui: prefix edit/new/copy dialog with associated icon
 * ui: delegate bootgrid cell handlers
 * ui: add a clear button to the bootgrid search field (contributed by Alok K. Dhir)
-* plugins os-acme-client 4.18 `[5] <https://github.com/opnsense/plugins/blob/stable/26.7/security/acme-client/pkg-descr>`__ 
+* plugins: os-acme-client 4.18 `[5] <https://github.com/opnsense/plugins/blob/stable/26.7/security/acme-client/pkg-descr>`__ 
 * plugins: os-caddy 2.2.3 `[6] <https://github.com/opnsense/plugins/blob/stable/26.7/www/caddy/pkg-descr>`__ 
 * plugins: os-freeradius 1.10.3 `[7] <https://github.com/opnsense/plugins/blob/stable/26.7/net/freeradius/pkg-descr>`__ 
 * plugins: os-frr 2.1 `[8] <https://github.com/opnsense/plugins/blob/stable/26.7/net/frr/pkg-descr>`__ 
