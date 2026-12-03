@@ -2,287 +2,381 @@
 WireGuard Road Warrior Setup
 ============================
 
-------------
+.. contents:: Index
+
+-----------------------------------------
 Introduction
-------------
+-----------------------------------------
 
-WireGuard is a simple, fast VPN protocol using modern `cryptography <https://www.wireguard.com/protocol>`__. It aims to be faster and less complex than IPsec whilst also being a considerably more performant alternative to OpenVPN. Initially released for the Linux kernel, it is now cross-platform and widely deployable.
+WireGuard is a simple, fast VPN protocol using modern `cryptography <https://www.wireguard.com/protocol>`__.
+It aims to be faster and less complex than IPsec and more performant than OpenVPN.
+Initially released for the Linux kernel, it is now available on multiple platforms.
 
-This how-to describes setting up a central WireGuard Instance (server) on OPNsense and configuring one or more client peers to create a tunnel to it.
+This how-to describes how to configure a central WireGuard instance (server) on OPNsense.
+One or more client peers can then connect to it through a VPN tunnel.
 
+Unless mentioned otherwise, leave configuration options at their defaults.
 
-------------------------------------------
-Step 1 - Configure the WireGuard Instance
-------------------------------------------
+.. _wireguard-client-step-1:
 
-- Go to :menuselection:`VPN --> WireGuard --> Instances`
-- Click **+** to add a new Instance configuration
-- Configure the Instance configuration as follows (if an option is not mentioned below, leave it as the default):
+-----------------------------------------
+Step 1 - Configure the WireGuard instance
+-----------------------------------------
 
-    ===================== ===============================================================================================
-     **Enabled**           *Checked*
-     **Name**              *Call it whatever you want (eg* :code:`HomeWireGuard` *)*
-     **Public Key**        *This will initially be blank; Press the cogwheel to auto-generate new keys.*
-     **Private Key**       *This will initially be blank; Press the cogwheel to auto-generate new keys.*
-     **Listen Port**       *51820 or a higher numbered unique port*
-     **MTU**               *1420 (default) or 1412 if you use PPPoE; it's 80 bytes less than your WAN MTU*
-     **Tunnel Address**    *For example, 10.10.10.1/24. See note below*
-     **Peers**             *The (client) peers will be specified here; leave it blank initially until the Peer configuration is created in Step 2*
-     **Disable Routes**    *Unchecked*
-    ===================== ===============================================================================================
+- Go to :menuselection:`VPN --> WireGuard --> Instances`.
+- Click **+** to add a new instance and configure the following settings:
+
+================== ====================================================================================================
+**Option**         **Value**
+================== ====================================================================================================
+**Enabled**        Checked
+**Name**           Choose a name, for example ``HomeWireGuard``.
+**Public Key**     Initially blank. Click the cogwheel to generate a new key pair.
+**Private Key**    Initially blank. Generated together with the public key.
+**Listen Port**    ``51820`` or a higher, unique port number.
+**MTU**            ``1420`` (default), or ``1412`` for PPPoE. This is 80 bytes less than your WAN MTU.
+**Tunnel Address** ``10.10.10.1/24``, for example. See the note below.
+**Peers**          Leave empty until the client peer is created in :ref:`Step 2 <wireguard-client-step-2>`.
+**Disable Routes** Unchecked
+================== ====================================================================================================
 
 .. Note::
 
-    The tunnel address must be in CIDR notation and must be a unique IP and subnet for your network, such as if it was on a physically different routed interface. The subnet should be an appropriate size that includes all the client peers that will use the tunnel. For IPv4 it should be a private (RFC1918) address, for example 10.10.10.1/24. For IPv6, it could either be a unique ULA /64 address, or a unique GUA /64 address derived from your prefix delegation. **Do not use a tunnel address that is a /32 (IPv4) or a /128 (IPv6)**
+    Use CIDR notation for the tunnel address and choose a subnet that does not overlap with other networks in your setup.
+    The subnet must be large enough for all client peers that will use the tunnel.
+
+    For IPv4, use a private (RFC1918) address, for example ``10.10.10.1/24``.
+    For IPv6, use a unique ULA /64 address or a GUA /64 address from your delegated prefix.
+    **Do not use a /32 (IPv4) or /128 (IPv6) tunnel address for the instance.**
 
 .. Note::
 
-    Leave the DNS Server field (which appears if :code:`advanced mode` is selected) blank. Otherwise WireGuard will overwrite OPNsense's DNS configuration
+    Leave **DNS Server** empty. This field appears when ``advanced mode`` is selected.
+    Setting a value here will overwrite the OPNsense DNS configuration.
 
-- **Save** the Instance configuration, and then click **Save** again
-- Re-open the Instance configuration
-- Copy the public key that has been generated in the configuration. This will be needed for the client device - see Step 6
-- **Save** or **Cancel** to exit the configuration
+- Click **Save**
+- Edit the instance and copy its public key. You will need it for the client configuration in :ref:`Step 6 <wireguard-client-step-6>`.
+- Click **Cancel** to close the configuration.
 
----------------------------------------------
+.. _wireguard-client-step-2:
+
+-----------------------------------------
 Step 2 - Configure the client peer
----------------------------------------------
+-----------------------------------------
 
 .. Tip::
 
-    Peers can be generated using the new peer generator feature under :menuselection:`VPN --> WireGuard --> Peer generator`.
-    If using the peer generator and require Unbound DNS to serve names, fill the DNS server with the tunnel address (eg :code:`10.10.10.1` ).
+    Peers can also be created under :menuselection:`VPN --> WireGuard --> Peer generator`.
+    If Unbound DNS should serve names to these clients, set the DNS server to the tunnel address, for example ``10.10.10.1``.
 
+- Go to :menuselection:`VPN --> WireGuard --> Peers`.
+- Click **+** to add a new peer and configure the following settings:
 
-- Go to :menuselection:`VPN --> WireGuard --> Peers`
-- Click **+** to add a new Peer
-- Configure the Peer as follows (if an option is not mentioned below, leave it as the default):
+=============== ====================================================================================================
+**Option**      **Value**
+=============== ====================================================================================================
+**Enabled**     Checked
+**Name**        Choose a name, for example ``Phone``.
+**Public Key**  Copy the public key from the client. If needed, start with :ref:`Step 6 <wireguard-client-step-6>`
+                to generate the client keys.
+**Allowed IPs** The unique tunnel IP address of the client, for example ``10.10.10.2/32``. Use a /32 for IPv4 or a
+                /128 for IPv6 within the subnet configured on the WireGuard instance.
+**Instances**   Select the instance you created earlier
+=============== ====================================================================================================
 
-    ====================== ====================================================================================================
-     **Enabled**            *Checked*
-     **Name**               *Call it whatever you want (eg* :code:`Phone` *)*
-     **Public Key**         *Insert the public key from the client; if needed skip ahead and start Step 6 to generate the client public key*
-     **Allowed IPs**        *Unique tunnel IP address (IPv4 and/or IPv6) of client - it should be a /32 or /128 (as applicable) within the subnet configured on the WireGuard Instance. For example, 10.10.10.2/32*
-    ====================== ====================================================================================================
+- Click **Save**, then **Apply**.
 
-- **Save** the Peer configuration, and then click **Apply**
-- Now go back to :menuselection:`VPN --> WireGuard --> Instances`
-- Open the Instance configuration that was created in Step 1 (eg :code:`HomeWireGuard`)
-- In the Peers dropdown, select the newly created Peer (eg :code:`Phone`)
-- **Save** the Instance configuration again, and then click **Apply**
-- Repeat this Step 2 for as many clients as you wish to configure
+Repeat :ref:`Step 2 <wireguard-client-step-2>` for each client.
 
-----------------------------------
-Step 3 - Turn on/restart WireGuard
-----------------------------------
+.. _wireguard-client-step-3:
 
-- Turn on WireGuard under :menuselection:`VPN --> WireGuard --> General` if it is not already on (click **Apply** after checking the checkbox)
-- Otherwise, restart WireGuard - you can do this by turning it off and on under :menuselection:`VPN --> WireGuard --> General` (click **Apply** after both unchecking and checking the checkbox)
+-----------------------------------------
+Step 3 - Enable or restart WireGuard
+-----------------------------------------
 
---------------------------------
+- Enable WireGuard via the checkbox above the Apply button, then click **Apply**.
+
+.. _wireguard-client-step-4:
+
+-----------------------------------------
 Step 4 - Assignments and routing
---------------------------------
+-----------------------------------------
 
-.. Note::
+Clients that only access local networks behind OPNsense do not require an assigned interface or a Source NAT rule.
+If clients should also access the internet through the tunnel, complete the relevant steps below.
 
-    The steps outlined in Steps 4(a) and 4(b) below may not be required at all in your circumstances. Strictly speaking, if you only intend for your clients to use the tunnel to access local IPs/subnets behind OPNsense, then neither step is actually necessary. If you intend to use the WireGuard tunnel to also access IPs outside of the local network, for example the public internet, then at least one, and perhaps both, of the steps will be required. This is explained below
+Assigning an interface is recommended because it simplifies firewall rules and IPv4 Source NAT.
 
-    **However**, it is useful to complete Step 4(a) anyway, for the reasons explained in that step
+.. _wireguard-client-step-4a:
 
 Step 4(a) - Assign an interface to WireGuard (recommended)
 ----------------------------------------------------------
 
-.. Hint::
+An assigned interface provides the following benefits:
 
-    This step is not strictly necessary in any circumstances for a road warrior setup. However, it is useful to implement, for several reasons:
+- It creates an alias for the tunnel subnets that can be used in firewall rules.
+- It automatically adds an IPv4 Source NAT rule for access to networks outside the local network.
+- It allows separate firewall rules for each WireGuard instance (``wgX`` device).
+  Without an assigned interface, rules are configured on the default WireGuard group.
 
-    First, it generates an alias for the tunnel subnet(s) that can be used in firewall rules. Otherwise you will need to define your own alias or at least manually specify the subnet(s)
+To assign the interface:
 
-    Second, it automatically adds an IPv4 Source NAT rule, which will allow the tunnel to access IPv4 IPs outside of the local network (if that is desired), without needing to manually add a rule
+- Go to :menuselection:`Interfaces --> Assignments`.
+- Click **+** to assign a new device.
+- Configure the new assignment as follows:
 
-    Finally, it allows separation of the firewall rules of each WireGuard instance (each :code:`wgX` device). Otherwise they all need to be configured on the default WireGuard group that OPNsense creates. This is more an organisational aesthetic, rather than an issue of substance
-
-- Go to :menuselection:`Interfaces --> Assignments`
-- Click **Add** and select the WireGuard device (:code:`wg1` if this is your first one)
-- Configure the new assignment as follows (if an option is not mentioned below, leave it as the default):
-
-    ============================= ===================================================================
-     **Enabled**                   *Checked*
-     **Lock**                      *Checked*
-     **Description**               :code:`HomeWireGuard`
-     **IPv4 Configuration Type**   *None*
-     **IPv6 Configuration Type**   *None*
-    ============================= ===================================================================
+=============== ====================================================================================================
+**Option**      **Value**
+=============== ====================================================================================================
+**Enabled**     Checked
+**Lock**        Checked
+**Device**      ``wgX`` (X is your instance number)
+**Description** ``HomeWireGuard``
+=============== ====================================================================================================
 
 .. Note::
 
-    There is no need to configure IPs on the interface. The tunnel address(es) specified in the Instance configuration for your server will be automatically assigned to the interface once WireGuard is restarted
+    There is no need to configure IP addresses on the assigned interface.
+    The tunnel addresses from the instance configuration are assigned automatically when WireGuard is restarted.
 
-- Click **Save**, then **Apply** on the Assignments page
-- Restart WireGuard - you can do this by turning it off and on under :menuselection:`VPN --> WireGuard --> General` (click **Apply** after both unchecking and checking the checkbox)
-
-.. Tip::
-
-    When assigning interfaces, gateways can be added to them. This is useful if balancing traffic across multiple tunnels is required or in more complex routing scenarios. To do this, go to :menuselection:`System --> Gateways --> Configuration` and add a new gateway. Edit the relevant WireGuard interface under :menuselection:`Interfaces --> Assignments` and check **Dynamic gateway policy**. These scenarios are otherwise beyond the scope of this how-to.
+- Click **Save**, then **Apply** on the Assignments page.
 
 .. Tip::
 
-    If Unbound DNS is configured with all interfaces registered it requires a reload of Unbound DNS to get the new WireGuard interface added. This is necessary to get DNS working through the VPN tunnel.
+    Gateways can be added to assigned interfaces for load balancing across tunnels or more complex routing setups.
+    Go to :menuselection:`System --> Gateways --> Configuration` and add a gateway.
+    Edit the WireGuard interface under :menuselection:`Interfaces --> Assignments` and enable **Dynamic gateway policy**.
+    These routing scenarios are beyond the scope of this how-to.
+
+.. Tip::
+
+    If Unbound DNS is configured to listen on all interfaces, reload it to include the new WireGuard interface.
+    This allows clients to use Unbound DNS through the tunnel.
+
+.. _wireguard-client-step-4b:
 
 Step 4(b) - Create a Source NAT rule
----------------------------------------
+-----------------------------------------
+
+Source NAT is only needed when clients should access networks outside the local networks behind OPNsense.
+If an interface was assigned in :ref:`Step 4(a) <wireguard-client-step-4a>`, no additional rule is needed for IPv4.
+For IPv6, NAT is only needed when the tunnel uses ULA addresses. GUA addresses do not require NAT.
+
+Skip this step if these conditions do not apply to your setup.
+
+- Go to :menuselection:`Firewall --> NAT --> Source NAT`.
+- Select ``Hybrid Source NAT rule generation`` if it is not already selected, then click **Apply**.
+- Click **Add** and configure the following settings:
+
+======================== ====================================================================================================
+**Option**               **Value**
+======================== ====================================================================================================
+**Interface**            WAN
+**Version**              IPv4 or IPv6, as applicable.
+**Protocol**             any
+**Source address**       The generated subnet alias for the interface assigned in
+                         :ref:`Step 4(a) <wireguard-client-step-4a>`, for example ``HomeWireGuard net``. See the hint below
+                         if no interface was assigned.
+**Source port**          any
+**Destination address**  any
+**Destination port**     any
+**Translate Source IP**  Interface address (leave empty)
+======================== ====================================================================================================
+
+- Click **Save**, then **Apply**.
 
 .. Hint::
 
-    This step is only necessary (if at all) to allow client peers to access IPs outside of the local IPs/subnets behind OPNsense - see the note under Step 4. If an interface has already been assigned under Step 4(a), then it is not necessary for IPv4 traffic, and is only necessary for IPv6 traffic if the tunnel uses IPv6 ULAs (IPv6 GUAs don't need NAT). So in many use cases this step can be skipped
+    Without an assigned interface, specify the tunnel source addresses or subnets manually, for example ``10.10.10.0/24``.
+    To simplify maintenance, create an alias under :menuselection:`Firewall --> Aliases` and use it as the source.
 
-- Go to :menuselection:`Firewall --> NAT --> Source NAT (Outbound)`
-- Select "Hybrid Source NAT rule generation” if it is not already selected, and click **Save** and then **Apply changes**
-- Click **Add** to add a new rule
-- Configure the rule as follows (if an option is not mentioned below, leave it as the default):
+    With only one instance and one peer, the default ``WireGuard net`` alias can be used.
+    This is generally not recommended because it can lead to unexpected behavior.
 
-    ========================== =========================================================================================================
-     **Interface**              *WAN*
-     **TCP/IP Version**         *IPv4 or IPv6 (as applicable)*
-     **Protocol**               *any*
-     **Source invert**          *Unchecked*
-     **Source address**         *If you assigned an interface under Step 4(a), select the generated alias for the interface subnet(s) (eg* :code:`HomeWireGuard net` *) - see note below if you didn't assign this interface*
-     **Source port**            *any*
-     **Destination invert**     *Unchecked*
-     **Destination address**    *any*
-     **Destination port**       *any*
-     **Translation / target**   *Interface address*
-     **Description**            *Add one if you wish to*
-    ========================== =========================================================================================================
+.. _wireguard-client-step-5:
 
-- **Save** the rule, and then click **Apply changes**
-- Restart WireGuard - you can do this by turning it off and on under :menuselection:`VPN --> WireGuard --> General` (click **Apply** after both unchecking and checking the checkbox)
-
-.. Hint::
-
-    If you didn't assign an interface as suggested in Step 4(a), then you will need to manually specify the source IPs/subnet(s) for the tunnel (for example, 10.10.10.0/24). It's probably easiest to define an alias (via :menuselection:`Firewall --> Aliases`) for those IPs/subnet(s) and use that. If you have only one WireGuard Instance and only one WireGuard Peer configured, you can use the default :code:`WireGuard net`, although this is generally not recommended due to unexpected behaviour
-
-------------------------------
+-----------------------------------------
 Step 5 - Create firewall rules
-------------------------------
+-----------------------------------------
 
-This will involve two steps - first creating a firewall rule on the WAN interface to allow clients to connect to the OPNsense WireGuard server, and then creating a firewall rule to allow access by the clients to whatever IPs they are intended to have access to.
+Two firewall rules are needed. The WAN rule allows clients to connect to the WireGuard server.
+The tunnel rule controls which networks clients can access.
 
-- Go to :menuselection:`Firewall --> Rules` and select WAN.
-- Click **Add** to add a new rule
-- Configure the rule as follows (if an option is not mentioned below, leave it as the default):
+Allow connections to the server
+-----------------------------------------
 
-    ============================ ==================================================================================================
-     **Action**                   *Pass*
-     **Quick**                    *Checked*
-     **Interface**                *WAN*
-     **Direction**                *in*
-     **TCP/IP Version**           *IPv4 or IPv4+IPv6 (as desired, depending on how you want clients to connect to the server; note this is distinct from what type of traffic is allowed in the tunnel once established)*
-     **Protocol**                 *UDP*
-     **Source / Invert**          *Unchecked*
-     **Source**                   *any*
-     **Destination / Invert**     *Unchecked*
-     **Destination**              *WAN address*
-     **Destination port range**   *The WireGuard port specified in the Instance configuration in Step 1*
-     **Description**              *Add one if you wish to*
-    ============================ ==================================================================================================
+- Go to :menuselection:`Firewall --> Rules`.
+- Click **+** and configure the following rule:
 
-- **Save** the rule, and then click **Apply Changes**
-- Then go to :menuselection:`Firewall --> Rules` and select the interface assigned in Step 4(a) (see the note below if you did not assign an interface).
-- Click **Add** to add a new rule
-- Configure the rule as follows (if an option is not mentioned below, leave it as the default):
+========================== ====================================================================================================
+**Option**                 **Value**
+========================== ====================================================================================================
+**Interface**              WAN
+**Quick**                  Checked
+**Action**                 Pass
+**Direction**              In
+**Version**                IPv4 or any, depending on how clients connect to the server. This setting is separate from the
+                           traffic allowed inside the tunnel.
+**Protocol**               UDP
+**Source**                 any
+**Source Port**            any
+**Destination**            WAN address
+**Destination Port**       The listen port configured on the instance in :ref:`Step 1 <wireguard-client-step-1>`.
+========================== ====================================================================================================
 
-    ============================ ==================================================================================================
-     **Action**                   *Pass*
-     **Quick**                    *Checked*
-     **Interface**                *Whatever interface you are configuring the rule on (eg* :code:`HomeWireGuard` *) - see note below*
-     **Direction**                *in*
-     **TCP/IP Version**           *IPv4 or IPv4+IPv6 (as applicable)*
-     **Protocol**                 *any*
-     **Source / Invert**          *Unchecked*
-     **Source**                   *If you assigned an interface under Step 4(a), select the generated alias for the interface subnet(s) (eg* :code:`HomeWireGuard net` *) - see note below if you didn't assign this interface*
-     **Destination / Invert**     *Unchecked*
-     **Destination**              *Specify the IPs that client peers should be able to access, eg "any" or specific IPs/subnets*
-     **Destination port range**   *any*
-     **Description**              *Add one if you wish to*
-    ============================ ==================================================================================================
+- Click **Save**, then **Apply**.
 
-- **Save** the rule, and then click **Apply Changes**
+Allow traffic through the tunnel
+-----------------------------------------
+
+- Go to :menuselection:`Firewall --> Rules`.
+- Click **+** and configure the following rule:
+
+========================== ====================================================================================================
+**Option**                 **Value**
+========================== ====================================================================================================
+**Interface**              The assigned WireGuard interface, for example ``HomeWireGuard``. See the note below.
+**Quick**                  Checked
+**Action**                 Pass
+**Direction**              In
+**TCP/IP Version**         IPv4 or any, as applicable.
+**Protocol**               any
+**Source**                 The generated subnet alias for the interface assigned in
+                           :ref:`Step 4(a) <wireguard-client-step-4a>`, for example ``HomeWireGuard net``. See the note below
+                           if no interface was assigned.
+**Source Port**            any
+**Destination**            The addresses clients should be able to access. Use ``any`` or specific addresses and subnets.
+**Destination Port**       any
+========================== ====================================================================================================
+
+- Click **Save**, then **Apply**.
 
 .. Note::
 
-    If you didn't assign an interface as suggested in Step 4(a), then the second firewall rule outlined above will need to be configured on the automatically created :code:`WireGuard` group that appears once the Instance configuration is enabled and WireGuard is started. You will also need to manually specify the source IPs/subnet(s) for the tunnel. It's probably easiest to define an alias (via :menuselection:`Firewall --> Aliases`) for those IPs/subnet(s) and use that. If you have only one WireGuard Instance and only one WireGuard Peer configured, you can use the default :code:`WireGuard net`, although this is generally not recommended due to unexpected behaviour
+    Without an assigned interface, create the tunnel rule on the automatically created ``WireGuard`` group.
+    This group appears when the instance is enabled and WireGuard is started.
 
-------------------------------------
+    Specify the tunnel source addresses or subnets manually, or use an alias created under :menuselection:`Firewall --> Aliases`.
+    See the hint in :ref:`Step 4(b) <wireguard-client-step-4b>` for details about source aliases.
+
+.. _wireguard-client-step-5a:
+
+-----------------------------------------
 Step 5a - Create normalization rules
-------------------------------------
+-----------------------------------------
 
-- Go to :menuselection:`Firewall --> Settings -> Normalization` and press **+** to create **one** new normalization rule.
+Create one normalization rule to clamp the TCP maximum segment size (MSS).
+Choose the rule below based on the traffic carried inside the tunnel.
 
-- If you only pass IPv4 traffic through the WireGuard tunnel, create the following rule:
-    ============================ ==================================================================================================
-     **Interface**                *WireGuard (Group)*
-     **Direction**                *Any*
-     **Protocol**                 *any*
-     **Source**                   *any*
-     **Destination**              *any*
-     **Destination port**         *any*
-     **Description**              *WireGuard MSS Clamping IPv4*
-     **Max mss**                  *1380 (default) or 1372 if you use PPPoE; it's 40 bytes less than your WireGuard MTU*
-    ============================ ==================================================================================================
+- Go to :menuselection:`Firewall --> Settings --> Normalization`.
+- Click **+** to create a rule.
 
-- **Save** the rule
+IPv4 only
+-----------------------------------------
 
-- If you pass IPv4+IPv6 - or only IPv6 traffic - through the WireGuard tunnel, create the following rule:
-    ============================ ==================================================================================================
-     **Interface**                *WireGuard (Group)*
-     **Direction**                *Any*
-     **Protocol**                 *any*
-     **Source**                   *any*
-     **Destination**              *any*
-     **Destination port**         *any*
-     **Description**              *WireGuard MSS Clamping IPv6*
-     **Max mss**                  *1360 (default) or 1352 if you use PPPoE; it's 60 bytes less than your WireGuard MTU*
-    ============================ ==================================================================================================
+Use these settings if the tunnel only carries IPv4 traffic:
 
-- **Save** the rule
+==================== ====================================================================================================
+**Option**           **Value**
+==================== ====================================================================================================
+**Interface**        WireGuard (Group)
+**Direction**        Any
+**Protocol**         any
+**Source**           any
+**Destination**      any
+**Destination port** any
+**Description**      WireGuard MSS Clamping IPv4
+**Max mss**          ``1380`` (default), or ``1372`` for PPPoE. This is 40 bytes less than the WireGuard MTU.
+==================== ====================================================================================================
+
+IPv4 and IPv6, or IPv6 only
+-----------------------------------------
+
+Use these settings if the tunnel carries IPv6 traffic, with or without IPv4:
+
+==================== ====================================================================================================
+**Option**           **Value**
+==================== ====================================================================================================
+**Interface**        WireGuard (Group)
+**Direction**        Any
+**Protocol**         any
+**Source**           any
+**Destination**      any
+**Destination port** any
+**Description**      WireGuard MSS Clamping IPv6
+**Max mss**          ``1360`` (default), or ``1352`` for PPPoE. This is 60 bytes less than the WireGuard MTU.
+==================== ====================================================================================================
+
+Click **Save** after configuring the rule for your setup.
 
 .. Tip::
-    - The header size for IPv4 is usually 20 bytes, and for TCP 20 bytes. In total that is 40 bytes for IPv4 TCP.
-    - IPv6 has a larger header size with 40 bytes. That encreases the total to 60 bytes for IPv6 TCP.
+
+    IPv4 and TCP headers are usually 20 bytes each, for a total of 40 bytes.
+    IPv6 headers are 40 bytes, increasing the total to 60 bytes for IPv6 TCP.
 
 .. Note::
-    By creating the normalization rules, you ensure that IPv4 TCP and IPv6 TCP can pass through the WireGuard tunnel without being fragmented. Otherwise you could get working ICMP and UDP, but some encrypted TCP sessions will refuse to work.
 
----------------------------------------
+    MSS clamping allows TCP traffic to pass through the tunnel without fragmentation.
+    Without it, ICMP and UDP may work while some encrypted TCP sessions fail.
+
+.. _wireguard-client-step-6:
+
+-----------------------------------------
 Step 6 - Configure the WireGuard client
----------------------------------------
+-----------------------------------------
 
 .. Tip::
 
-    Key generation can be performed on an appropriate device with `WireGuard client tools <https://www.wireguard.com/install>`__ installed. A one-liner for generating a matching private and public keypair is :code:`wg genkey | tee private.key | wg pubkey > public.key`. Alternatively, WireGuard apps that can be used on some devices can automate key generation for you
+    Keys can be generated on a device with the `WireGuard client tools <https://www.wireguard.com/install>`__ installed:
 
-Client configuration is largely beyond the scope of this how-to since there is such a wide array of possible targets (and corresponding configuration methods). An example client (and server) configuration is in the Appendix. The key pieces of information required to configure a client are described below:
+    .. code-block:: sh
 
-    ====================== ====================================================================================================
-     **[Interface]**
-     **Address**            *Refers to the IP(s) specified as Allowed IPs in the Peer configuration on OPNsense. For example, 10.10.10.2/32*
-     **PrivateKey**         *Refers to the private key that (along with a public key) needs to be manually or automatically generated on the client. The corresponding public key must then be copied into the Peer configuration on OPNsense for the relevant client peer - see Step 2*
-     **DNS**                *Refers to the DNS servers that the client should use for the tunnel (see note below). For example, 10.10.10.1*
+        wg genkey | tee private.key | wg pubkey > public.key
 
-     **[Peer]**
-     **PublicKey**          *Refers to the public key that is generated on OPNsense. Copy the public key from the Instance configuration on OPNsense - see Step 1*
-     **Endpoint**           *Refers to the public IP address or publicly resolvable domain name of your OPNsense host, and the port specified in the Instance configuration on OPNsense*
-     **AllowedIPs**         *Refers to the traffic (by destination IPs/subnets) that is to be sent via the tunnel. For example, if all traffic on the client is to be sent through the tunnel, specify 0.0.0.0/0 (IPv4) and/or ::/0 (IPv6)*
-    ====================== ====================================================================================================
+    WireGuard apps can also generate a key pair for you.
+
+Client configuration depends on the device and application used.
+The required settings are described below. Example client and server configurations are included in the appendix.
+
+Client interface settings
+-----------------------------------------
+
+Configure these values in the ``[Interface]`` section:
+
+============== ====================================================================================================
+**Option**     **Value**
+============== ====================================================================================================
+**Address**    The client tunnel addresses specified as Allowed IPs in the OPNsense peer configuration, for example
+               ``10.10.10.2/32``.
+**PrivateKey** The private key generated on the client. Copy the corresponding public key into the OPNsense peer
+               configuration in :ref:`Step 2 <wireguard-client-step-2>`.
+**DNS**        The DNS servers the client should use for the tunnel, for example ``10.10.10.1``. See the note
+               below.
+============== ====================================================================================================
+
+Server peer settings
+-----------------------------------------
+
+Configure these values in the ``[Peer]`` section:
+
+============== ====================================================================================================
+**Option**     **Value**
+============== ====================================================================================================
+**PublicKey**  The public key from the OPNsense instance configuration in :ref:`Step 1 <wireguard-client-step-1>`.
+**Endpoint**   The public IP address or publicly resolvable domain name of the OPNsense host, followed by the
+               listen port configured on the instance.
+**AllowedIPs** The destination addresses and subnets to route through the tunnel. To route all traffic through it,
+               use ``0.0.0.0/0`` for IPv4 and/or ``::/0`` for IPv6.
+============== ====================================================================================================
 
 .. Note::
 
-    If the DNS server(s) specified are only accessible over the tunnel, or you want them to be accessed over the tunnel, make sure they are covered by the AllowedIPs
+    If the DNS servers are only reachable through the tunnel, include their addresses in ``AllowedIPs``.
+    The same applies if you want DNS traffic to use the tunnel.
 
------------------------------------
+-----------------------------------------
 Appendix - Example configurations
------------------------------------
+-----------------------------------------
 
 .. Warning::
 
