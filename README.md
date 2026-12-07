@@ -62,6 +62,14 @@ gmake html
 
 (```gmake clean``` to flush)
 
+#### Check documentation links
+
+A script is provided to check documentation links:
+
+```
+python3 check_links.py
+```
+
 #### Live preview of HTML documents
 
 Use `sphinx-autobuild` to track `source` for changes and get a live preview served via ``http://localhost:8000``.
