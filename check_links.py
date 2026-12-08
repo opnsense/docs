@@ -36,8 +36,8 @@ from urllib.request import Request, urlopen
 
 # relative to the script directory
 SKIPPED_PATHS = [
-    'source/releases',
-    'source/development/api',
+    'source/releases',         # historical release notes naturally contain outdated links
+    'source/development/api',  # generated API references
 ]
 
 # excludes subdomains
