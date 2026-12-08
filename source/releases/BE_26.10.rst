@@ -400,7 +400,7 @@ Here are the full patch notes for the initial release:
 * src: tcp: TCP timers may overflow and fire late or not at all `[29] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:27.tcp.asc>`__ 
 * src: hastd: multiple issues in hastd(8) `[30] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:26.hastd.asc>`__ 
 * src: tzdata: import tzdata 2026e `[31] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:25.tzdata.asc>`__ 
-* ports: ca_root_nss / nss 3.132 `[32] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_132.html>`__ 
+* ports: ca_root_nss / nss 3.132 `[32] <https://source.firefox.dev/docs/security/nss/releases/nss_3_132.html>`__ 
 * ports: curl 8.23.0 `[33] <https://curl.se/changes.html#8_23_0>`__ 
 * ports: dhcp6c fix for truncated env vars in dhcp6c-script (contributed by Michael Zimmermann)
 * ports: dpinger 3.6

@@ -333,7 +333,7 @@ Here are the full patch notes:
 * src: pf: do not reject rules with colliding hashes
 * src: rtnetlink: check for allocation failure in nlattr_get_multipath()
 * src: rtnetlink: align RTA_MULTIPATH length validation in nlattr_get
-* ports: nss 3.124 `[12] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_124.html>`__ 
+* ports: nss 3.124 `[12] <https://source.firefox.dev/docs/security/nss/releases/nss_3_124.html>`__ 
 * ports: openvpn 2.7.4 `[13] <https://github.com/OpenVPN/openvpn/blob/v2.7.4/Changes.rst>`__ 
 * ports: php 8.3.31 `[14] <https://www.php.net/ChangeLog-8.php#8.3.31>`__ 
 * ports: py-numpy 2.4.4
@@ -424,7 +424,7 @@ Here are the full patch notes:
 * ports: kea 3.0.3 `[11] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.3>`__ 
 * ports: krb5 1.22.2 `[12] <https://web.mit.edu/kerberos/krb5-1.22/>`__ 
 * ports: libxml 2.15.3 `[13] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.15.3/NEWS>`__ 
-* ports: nss 3.123.1 `[14] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_123_1.html>`__ 
+* ports: nss 3.123.1 `[14] <https://source.firefox.dev/docs/security/nss/releases/nss_3_123_1.html>`__ 
 * ports: openssh 10.3p1 `[15] <https://www.openssh.com/txt/release-10.3>`__ 
 * ports: phalcon 5.12.1 `[16] <https://github.com/phalcon/cphalcon/releases/tag/v5.12.1>`__ 
 * ports: py-duckdb 1.5.2 `[17] <https://github.com/duckdb/duckdb/releases/tag/v1.5.2>`__ 
@@ -841,7 +841,7 @@ Here are the full patch notes:
 * src: ip_mroute: assorted stable fixes
 * src: vtnet: assorted stable fixes
 * ports: libucl 0.9.4
-* ports: nss 3.121 `[10] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_121.html>`__ 
+* ports: nss 3.121 `[10] <https://source.firefox.dev/docs/security/nss/releases/nss_3_121.html>`__ 
 * ports: python 3.13.12 `[11] <https://docs.python.org/release/3.13.12/whatsnew/changelog.html>`__ 
 
 
@@ -887,7 +887,7 @@ Here are the full patch notes:
 * ports: expat 2.7.4 `[2] <https://github.com/libexpat/libexpat/blob/R_2_7_4/expat/Changes>`__ 
 * ports: hostwatch 1.0.12 now rate-limits database writes for recently seen hosts
 * ports: ldns 1.9.0 `[3] <https://github.com/NLnetLabs/ldns/blob/1.9.0/Changelog>`__ 
-* ports: nss 3.120 `[4] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_120.html>`__ 
+* ports: nss 3.120 `[4] <https://source.firefox.dev/docs/security/nss/releases/nss_3_120.html>`__ 
 * ports: openldap 2.6.12 `[5] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openvpn 2.6.19 `[6] <https://github.com/OpenVPN/openvpn/blob/v2.6.19/Changes.rst>`__ 
 * ports: py-duckdb 1.4.4 `[7] <https://github.com/duckdb/duckdb/releases/tag/v1.4.4>`__ 

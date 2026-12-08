@@ -60,7 +60,7 @@ Here are the full patch notes:
 * plugins: os-acme-client 3.15 `[2] <https://github.com/opnsense/plugins/blob/stable/22.7/security/acme-client/pkg-descr>`__ 
 * plugins: os-stunnel fixes missing include in certificate script
 * ports: curl 7.87.0 `[3] <https://curl.se/changes.html#7_87_0>`__ 
-* ports: nss 3.87 `[4] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_87.html>`__ 
+* ports: nss 3.87 `[4] <https://source.firefox.dev/docs/security/nss/releases/nss_3_87.html>`__ 
 * ports: pcre2 10.42 `[5] <https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.42>`__ 
 * ports: phalcon 5.1.4 `[6] <https://github.com/phalcon/cphalcon/releases/tag/v5.1.4>`__ 
 * ports: php 8.0.27 `[7] <https://www.php.net/ChangeLog-8.php#8.0.27>`__ 
@@ -106,7 +106,7 @@ Here are the full patch notes:
 * plugins: os-wireguard post-start hook improvement for interface grouping
 * ports: curl 7.86.0 `[3] <https://curl.se/changes.html#7_86_0>`__ 
 * ports: dnsmasq 2.88 `[4] <https://www.thekelleys.org.uk/dnsmasq/CHANGELOG>`__ 
-* ports: nss 3.86 `[5] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_86.html>`__ 
+* ports: nss 3.86 `[5] <https://source.firefox.dev/docs/security/nss/releases/nss_3_86.html>`__ 
 * ports: phalcon 5.1.2 `[6] <https://github.com/phalcon/cphalcon/releases/tag/v5.1.2>`__ 
 * ports: phpseclib 3.0.18 `[7] <https://github.com/phpseclib/phpseclib/releases/tag/3.0.18>`__ 
 * ports: python 3.9.16 `[8] <https://docs.python.org/release/3.9.16/whatsnew/changelog.html>`__ 
@@ -204,7 +204,7 @@ Here are the full patch notes:
 * plugins: os-wireguard now skips invalid peers for dashboard widget (contributed by jkellerer)
 * ports: expat 2.5.0 `[2] <https://github.com/libexpat/libexpat/blob/R_2_5_0/expat/Changes>`__ 
 * ports: krb5 1.20.1 `[3] <https://web.mit.edu/kerberos/krb5-1.20/>`__ 
-* ports: nss 3.85 `[4] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_85.html>`__ 
+* ports: nss 3.85 `[4] <https://source.firefox.dev/docs/security/nss/releases/nss_3_85.html>`__ 
 * ports: phalcon 5.1.1 `[5] <https://github.com/phalcon/cphalcon/releases/tag/v5.1.1>`__ 
 * ports: sudo 1.9.12p1 `[6] <https://www.sudo.ws/releases/stable/#1.9.12p1>`__ 
 
@@ -280,7 +280,7 @@ Here are the full patch notes:
 * src: rc: run NAME_setup before RC_ARG_precmd
 * src: u3g: add more USB IDs
 * ports: libxml 2.10.3 `[15] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.10.3/NEWS>`__ 
-* ports: nss 3.84 `[16] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_84.html>`__ 
+* ports: nss 3.84 `[16] <https://source.firefox.dev/docs/security/nss/releases/nss_3_84.html>`__ 
 * ports: openssl 1.1.1s `[17] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: openvpn 2.5.8 `[18] <https://github.com/OpenVPN/openvpn/blob/v2.5.8/Changes.rst>`__ 
 * ports: phalcon 5.1.0 `[19] <https://github.com/phalcon/cphalcon/releases/tag/v5.1.0>`__ 
@@ -421,7 +421,7 @@ Here are the full patch notes:
 * ports: dnsmasq 2.87 `[5] <https://www.thekelleys.org.uk/dnsmasq/CHANGELOG>`__ 
 * ports: expat 2.4.9 `[6] <https://github.com/libexpat/libexpat/blob/R_2_4_9/expat/Changes>`__ 
 * ports: lighttpd 1.4.67 `[7] <https://www.lighttpd.net/2022/9/17/1.4.67/>`__ 
-* ports: nss 3.83 `[8] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_83.html>`__ 
+* ports: nss 3.83 `[8] <https://source.firefox.dev/docs/security/nss/releases/nss_3_83.html>`__ 
 * ports: phalcon 5.0.2 `[9] <https://github.com/phalcon/cphalcon/releases/tag/v5.0.2>`__ 
 * ports: php 8.0.23 `[10] <https://www.php.net/ChangeLog-8.php#8.0.23>`__ 
 * ports: phpseclib 3.0.16 `[11] <https://github.com/phpseclib/phpseclib/releases/tag/3.0.16>`__ 
@@ -523,7 +523,7 @@ Here are the full patch notes:
 * ports: ldns 1.8.3 `[7] <https://github.com/NLnetLabs/ldns/blob/1.8.3/Changelog>`__ 
 * ports: liblz4 1.9.4
 * ports: libxml 2.10.1 `[8] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.10.1/NEWS>`__ 
-* ports: nss 3.82 `[9] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_82.html>`__ 
+* ports: nss 3.82 `[9] <https://source.firefox.dev/docs/security/nss/releases/nss_3_82.html>`__ 
 * ports: phpseclib 3.0.14 `[10] <https://github.com/phpseclib/phpseclib/releases/tag/3.0.14>`__ 
 
 A hotfix release was issued as 22.7.3_2:
@@ -616,7 +616,7 @@ Here are the full patch notes:
 * plugins: os-netdata 1.2 `[5] <https://github.com/opnsense/plugins/blob/stable/22.7/net-mgmt/netdata/pkg-descr>`__ 
 * plugins: os-nginx 1.29 `[6] <https://github.com/opnsense/plugins/blob/stable/22.7/www/nginx/pkg-descr>`__ 
 * ports: libxml 2.9.14 `[7] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.9.14/NEWS>`__ 
-* ports: nss 3.81 `[8] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_81.html>`__ 
+* ports: nss 3.81 `[8] <https://source.firefox.dev/docs/security/nss/releases/nss_3_81.html>`__ 
 * ports: rrdtool 1.8.0 `[9] <https://github.com/oetiker/rrdtool-1.x/releases/tag/v1.8.0>`__ 
 * ports: unbound 1.16.2 `[10] <https://nlnetlabs.nl/projects/unbound/download/#unbound-1-16-2>`__ 
 

@@ -182,7 +182,7 @@ Here are the full patch notes:
 * ports: dhcp6c 20250513 fixes spawning multiple instances
 * ports: kea 2.6.3 `[14] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-2.6.3>`__ 
 * ports: libxml 2.14.5 `[15] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.14.5/NEWS>`__ 
-* ports: nss 3.113.1 `[16] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_113_1.html>`__ 
+* ports: nss 3.113.1 `[16] <https://source.firefox.dev/docs/security/nss/releases/nss_3_113_1.html>`__ 
 * ports: openldap 2.6.10 `[17] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssl 3.0.17 `[18] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: perl 5.40.2 `[19] <https://perldoc.perl.org/5.40.2/perldelta>`__ 
@@ -317,7 +317,7 @@ Here are the full patch notes:
 * ports: kea 2.6.2 `[6] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-2.6.2>`__ 
 * ports: lighttpd 1.4.79 `[7] <https://www.lighttpd.net/2025/4/4/1.4.79/>`__ 
 * ports: monit 5.35.2 `[8] <https://mmonit.com/monit/changes/>`__ 
-* ports: nss 3.110 `[9] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_110.html>`__ 
+* ports: nss 3.110 `[9] <https://source.firefox.dev/docs/security/nss/releases/nss_3_110.html>`__ 
 * ports: openssh 10.0p1 `[10] <https://www.openssh.com/txt/release-10.0>`__ 
 * ports: phalcon 5.9.3 `[11] <https://github.com/phalcon/cphalcon/releases/tag/v5.9.3>`__ 
 * ports: php 8.3.20 `[12] <https://www.php.net/ChangeLog-8.php#8.3.20>`__ 
@@ -573,13 +573,13 @@ Here are the full patch notes:
 * src: rtw89: update Realtek rtw88/rtw89 driver et al
 * src: sysctl: enable vnet sysctl variables to be loader tunable
 * src: tzdata: import tzdata 2025a
-* ports: ca_root_nss 3.108 `[14] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_108.html>`__ 
+* ports: ca_root_nss 3.108 `[14] <https://source.firefox.dev/docs/security/nss/releases/nss_3_108.html>`__ 
 * ports: curl 8.12.1 `[15] <https://curl.se/changes.html#8_12_1>`__ 
 * ports: dnsmasq 2.91 `[16] <https://www.thekelleys.org.uk/dnsmasq/CHANGELOG>`__ 
 * ports: expat 2.7.0 `[17] <https://github.com/libexpat/libexpat/blob/R_2_7_0/expat/Changes>`__ 
 * ports: lighttpd 1.4.78 `[18] <https://www.lighttpd.net/2025/3/22/1.4.78/>`__ 
 * ports: monit 5.34.4 `[19] <https://mmonit.com/monit/changes/>`__ 
-* ports: nss 3.109 `[20] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_109.html>`__ 
+* ports: nss 3.109 `[20] <https://source.firefox.dev/docs/security/nss/releases/nss_3_109.html>`__ 
 * ports: openssl 3.0.16 `[21] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: openvpn 2.6.14 `[22] <https://github.com/OpenVPN/openvpn/blob/v2.6.14/Changes.rst>`__ 
 * ports: pcre2 10.45 `[23] <https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.45>`__ 

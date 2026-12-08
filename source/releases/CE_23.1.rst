@@ -121,7 +121,7 @@ Here are the full patch notes:
 * plugins: os-nginx 1.32.1 `[2] <https://github.com/opnsense/plugins/blob/stable/23.1/www/nginx/pkg-descr>`__ 
 * ports: curl 8.1.2 `[3] <https://curl.se/changes.html#8_1_2>`__ 
 * ports: krb5 1.21 `[4] <https://web.mit.edu/kerberos/krb5-1.21/>`__ 
-* ports: nss 3.90 `[5] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_90.html>`__ 
+* ports: nss 3.90 `[5] <https://source.firefox.dev/docs/security/nss/releases/nss_3_90.html>`__ 
 * ports: ntp 4.2.8p17 `[6] <https://www.ntp.org/support/securitynotice/>`__ 
 * ports: openssl 1.1.1u `[7] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: openvpn 2.6.5 `[8] <https://github.com/OpenVPN/openvpn/blob/v2.6.5/Changes.rst>`__ 
@@ -231,7 +231,7 @@ Here are the full patch notes:
 * ports: curl 8.1.0 `[3] <https://curl.se/changes.html#8_1_0>`__ 
 * ports: dhcp6c 20230523
 * ports: lighttpd 1.4.70 `[4] <https://www.lighttpd.net/2023/5/10/1.4.70/>`__ 
-* ports: nss 3.89.1 `[5] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_89_1.html>`__ 
+* ports: nss 3.89.1 `[5] <https://source.firefox.dev/docs/security/nss/releases/nss_3_89_1.html>`__ 
 * ports: openvpn 2.6.4 `[6] <https://github.com/OpenVPN/openvpn/blob/v2.6.4/Changes.rst>`__ 
 * ports: php 8.1.19 `[7] <https://www.php.net/ChangeLog-8.php#8.1.19>`__ 
 * ports: suricata 6.0.12 `[8] <https://suricata.io/2023/05/09/suricata-6-0-12-released/>`__ 
@@ -462,7 +462,7 @@ Here are the full patch notes:
 * plugins: os-theme-tukan 1.27 (contributed by Team Rebellion)
 * plugins: os-theme-vicuna 1.45 (contributed by Team Rebellion)
 * ports: curl 7.88.1 `[2] <https://curl.se/changes.html#7_88_1>`__ 
-* ports: nss 3.89 `[3] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_89.html>`__ 
+* ports: nss 3.89 `[3] <https://source.firefox.dev/docs/security/nss/releases/nss_3_89.html>`__ 
 * ports: php 8.1.17 `[4] <https://www.php.net/ChangeLog-8.php#8.1.17>`__ 
 * ports: py-vici 5.9.10
 * ports: squid 5.8 `[5] <http://www.squid-cache.org/Versions/v5/squid-5.8-RELEASENOTES.html>`__ 
@@ -563,7 +563,7 @@ Here are the full patch notes:
 * ports: filterlog 0.7 fixes unknown TCP option print
 * ports: lighttpd 1.4.69 `[5] <https://www.lighttpd.net/2023/2/10/1.4.69/>`__ 
 * ports: monit 5.33.0 `[6] <https://mmonit.com/monit/changes/>`__ 
-* ports: nss 3.88.1 `[7] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_88_1.html>`__ 
+* ports: nss 3.88.1 `[7] <https://source.firefox.dev/docs/security/nss/releases/nss_3_88_1.html>`__ 
 * ports: openldap 2.6.4 `[8] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssh 9.2p1 `[9] <https://www.openssh.com/txt/release-9.2>`__ 
 * ports: php 8.1.16 `[10] <https://www.php.net/ChangeLog-8.php#8.1.16>`__ 
@@ -850,7 +850,7 @@ Here are the full patch notes:
 * mvc: implement required getRealInterface() variant
 * plugins: os-haproxy 4.0 `[1] <https://github.com/opnsense/plugins/blob/stable/23.1/net/haproxy/pkg-descr>`__ 
 * ports: curl 7.87.0 `[2] <https://curl.se/changes.html#7_87_0>`__ 
-* ports: nss 3.87 `[3] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_87.html>`__ 
+* ports: nss 3.87 `[3] <https://source.firefox.dev/docs/security/nss/releases/nss_3_87.html>`__ 
 * ports: pcre2 10.42 `[4] <https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.42>`__ 
 * ports: phalcon 5.1.4 `[5] <https://github.com/phalcon/cphalcon/releases/tag/v5.1.4>`__ 
 * ports: php 8.1.14 `[6] <https://www.php.net/ChangeLog-8.php#8.1.14>`__ 

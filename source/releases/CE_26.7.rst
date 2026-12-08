@@ -31,6 +31,130 @@ can be found below as well.
 
 
 --------------------------------------------------------------------------
+26.7.11 (December 08, 2026)
+--------------------------------------------------------------------------
+
+
+Short time no see!  This update fixes a couple of FreeBSD kernel issues
+recently reported and brings in many community contributions and changes
+tested with users.  Two core security issues are attached as well.  Last
+but not least, the LDAP cleanup sync cron job from the business edition
+has been open sourced with this release.
+
+And thanks a lot for the amount of feedback on the patch releases last week.
+We have been a bit surprised by the open arms messages so we will factor
+that into future patch releases.  That being said we want to make sure
+that these are strictly necessary, which may warrant further release
+engineering tweaks.  The good thing is we can figure this out together.
+
+Note that build-related dependencies formerly provided by the packages set
+may have moved to the auxiliary packages set which can be enabled in the
+firmware settings.  This allows us to cache all build artefacts for even
+faster patch release building.  ;)
+
+Here are the full patch notes for the initial release:
+
+* system: make lockout handler more strict when matching login success `[1] <https://github.com/opnsense/core/security/advisories/GHSA-962w-pxc8-rhr4>`__ 
+* system: add "configctl auth ldap cleanup" to community
+* system: check every item of a bulk delete (contributed by Stephen Cox)
+* system: extend checkAndThrowValueInUse() to support multiple entries and direct assignments and implement for certificate authorities
+* system: round swap dashboard widget values to integer MB (contributed by Konstantinos Spartalis)
+* system: show the current DNS override setting in wizard (contributed by Pablo1)
+* reporting: sort the top talkers by their current rate (contributed by Stephen Cox)
+* interfaces: remove eval and hash interface names for variable use in ifctl (reported by squirt1e, outis, atum of MiniMax Cyber)
+* interfaces: add prefix to ifctl for blackhole route in 6rd and 6to4
+* interfaces: remove "up" flag from unconditional IPv4 actions
+* interfaces: check every item of a bulk delete (contributed by Stephen Cox)
+* interfaces: ignore a posted clone name (contributed by Stephen Cox)
+* interfaces: recreate a leftover DCO interface before start (contributed by Patrick Monfette)
+* interfaces: preserve previous interface configuration before reset for console address change (contributed by sunfkkc)
+* firewall: cleanse filter field from URL in live log `[2] <https://github.com/opnsense/core/security/advisories/GHSA-jc2q-xwmc-r3wh>`__ 
+* firewall: fix state kill race during monitor alert
+* firewall: leave the legacy NAT port forward created/updated stamps out of the rule export (contributed by Stephen Cox)
+* firewall: check every item of a bulk delete (contributed by Stephen Cox)
+* firewall: use a scoped setter for GeoIP settings
+* firewall: add source-track rule to max-src-states to ensure max states are tracked per rule
+* firewall: validate reply-to/route-to without a direction
+* firewall: move legacy rules ACL to plugin
+* captive portal: fix template upload that is not a zip and template in use (contributed by Stephen Cox)
+* dnsmasq: fix IsLegacyXML setter name
+* firmware: calculate size from downgrade and reinstall packages too
+* firmware: do revision/patch and .0 version strips where they matter
+* firmware: show fingerprint instead of commit hash `[3] <https://github.com/opnsense/core/commit/8daa3714c>`__ 
+* firmware: subscription key return moves to -Y
+* firmware: consistency improvement in rquery use in check.sh
+* firmware: use new update_candidate() in reboot.sh
+* firmware: move forum hostname to config.sh
+* intrusion detection: restore the PCAP promiscuous setting (contributed by Gennaro Cimmino)
+* intrusion detection: drop ET Open categories merged by ET (contributed by Gennaro Cimmino)
+* intrusion detection: warn about whole address families in home networks help (contributed by Gennaro Cimmino)
+* intrusion detection: search alerts by tokens instead of patterns ((contributed by Gennaro Cimmino)
+* intrusion detection: limit divert listeners to 16 (contributed by Gennaro Cimmino)
+* intrusion detection: list rotated alert logs in rotation order (contributed by Gennaro Cimmino)
+* intrusion detection: add a timeout to rule downloads (contributed by Gennaro Cimmino)
+* intrusion detection: optional eve QUIC logging (contributed by SkippySteve)
+* intrusion detection: flush out rule-updater.config with permission 600
+* intrusion detection: catch errors during rules download
+* intrusion detection: ignore pkill exit status to prevent spurious UI errors
+* intrusion detection: rule enabled state as posted and descending rule sort (contributed by Stephen Cox)
+* ipsec: only list SAD entries with an SPI (contributed by Stephen Cox)
+* kea: add BOOTP boot settings for DHCPv4 subnets and reservations
+* kea: include the system domain into option data auto-collect
+* kea: group auto-collected DHCP options under their own header "common"
+* kea: change auto-collection default to off for newly created subnets
+* kea: enable string encoding for DHCP option 252
+* kea: preselect the subnet when converting a dynamic lease to a reservation
+* kea: offer one "Add Reservation" button per lease identifier
+* kea: add one-shot migration for aligned domain registration in 26.7.10
+* monit: fix GID test conditions and custom service path (contributed by Stephen Cox)
+* monit: allow skipping service checks during a cron window (contributed by Milan Davídek)
+* openvpn: ask for both keepalive values before comparing them (contributed by Stephen Cox)
+* openvpn: let a read-only user download client exports when the presets are unchanged (contributed by Stephen Cox)
+* unbound: allow multiple domain input in blocklist tester tool
+* unbound: separate provider selection in safesearch (contributed by Konstantinos Spartalis)
+* unbound: add NetAPI compromised domains in place of the removed ThreatFox IOC (contributed by Slava Olesik)
+* wireguard: drop every deleted peer from its instances (contributed by Stephen Cox)
+* wireguard: always generate a static PSK when generating new peers
+* backend: opnsense-version: support custom separator option -S and refactor
+* backend: extend template +TARGETS with chmod support
+* backend: repair template unittests
+* backend: safeguard lock files in /tmp a bit further
+* mvc: HostnameField: fix AsList validation
+* ui: update flag-icos library
+* plugins: os-caddy 2.2.5 `[4] <https://github.com/opnsense/plugins/blob/stable/26.7/www/caddy/pkg-descr>`__ 
+* plugins: os-wol 2.6 now uses hostwatch dump_full for dual-stack online status in widget (contributed by Alan Flambard)
+* src: tcp: FIN retransmit loop in the TCP BBR stack `[5] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:33.tcp.asc>`__ 
+* src: bsnmp: unauthenticated remote denial of service `[6] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:98.bsnmp.asc>`__ 
+* src: linux: memory corruption of set-ID Linux programs `[7] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:99.linux.asc>`__ 
+* src: unix: use-after-free via MSG_PEEK on datagram sockets `[8] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:100.unix.asc>`__ 
+* src: kern: use-after-free when changing limits of another process `[9] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:101.setrlimit.asc>`__ 
+* src: socket: privilege escalation via race on TCP sockets `[10] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:102.socket.asc>`__ 
+* src: ptrace: use-after-free via PT_SC_REMOTE `[11] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:103.ptrace.asc>`__ 
+* src: proc: use-after-free via process generation counter wraparound `[12] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:104.proc.asc>`__ 
+* src: nd6: provide nd6_ifhlim() and use it for safe chlim member access
+* src: netinet6: check for detached interface in ip6_output()
+* src: route: protect against unattached if_afdata
+* src: cryptodev: zero key material before freeing it
+* src: routing: fix nhop double free in rib_copy_route()
+* src: rtnetlink: use default weight for unset weights in NHA_GROUP
+* src: route/fib_algo: Fix nexthop reference leak on FLM_BATCH
+* src: dummynet: validate object length before fixed-size copies in do_config()
+* src: ipfw: fix off-by-one in the IP_FW_XADD rule count check
+* src: ipfw_nat: fix the buffer length check in IP_FW_NAT44_XGETLOG
+* src: ipfw: print the log, not the config, for "nat <name> show log"
+* src: pf: fix sctp normalisation cleanup
+* ports: expat 2.11.0 `[13] <https://github.com/libexpat/libexpat/blob/R_2_11_0/expat/Changes>`__ 
+* ports: hostwatch 1.0.15
+* ports: nss 3.134 `[14] <https://source.firefox.dev/docs/security/nss/releases/nss_3_134.html>`__ 
+* ports: phalcon 5.24.2 `[15] <https://github.com/phalcon/cphalcon/releases/tag/v5.24.2>`__ 
+* ports: strongswan 6.2.0 `[16] <https://github.com/strongswan/strongswan/releases/tag/6.2.0>`__ 
+* ports: suricata now sets divert sockets receive buffer size to 512kb
+* ports: syslog-ng 4.13.0 `[17] <https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.13.0>`__ 
+* ports: zstd 1.6.0
+
+
+
+--------------------------------------------------------------------------
 26.7.10 (November 24, 2026)
 --------------------------------------------------------------------------
 
@@ -138,10 +262,10 @@ Here are the full patch notes for the initial release:
 * src: vfs: directory permission bypass via open `[28] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:92.vfs.asc>`__ 
 * src: tcp: local privilege escalation via TCP MSG_OOB handling `[29] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:93.tcp.asc>`__ 
 * src: tmpfs: failed to clear set-group-ID bit on new files `[30] <https://www.freebsd.org/security/advisories/FreeBSD-SA-26:94.tmpfs.asc>`__ 
-* ports: ca_root_nss 3.134 `[31] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_1_134.html>`__ 
+* ports: ca_root_nss 3.134 `[31] <https://source.firefox.dev/docs/security/nss/releases/nss_1_134.html>`__ 
 * ports: kea 3.0.5 `[32] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.5>`__ 
 * ports: monit 6.1.0 `[33] <https://mmonit.com/monit/changes/>`__ 
-* ports: nss 3.133 `[34] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_1_133.html>`__ 
+* ports: nss 3.133 `[34] <https://source.firefox.dev/docs/security/nss/releases/nss_1_133.html>`__ 
 * ports: php 8.5.13 `[35] <https://www.php.net/ChangeLog-8.php#8.5.13>`__ 
 * ports: py-duckdb 2.0.0 `[36] <https://github.com/duckdb/duckdb/releases/tag/v2.0.0>`__ 
 * ports: vectorscan 5.4.14 `[37] <https://github.com/VectorCamp/vectorscan/releases/tag/vectorscan/5.4.14>`__ 
@@ -426,7 +550,7 @@ Here are the full patch notes:
 * src: hastd: multiple issues in hastd(8) `[10] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:26.hastd.asc>`__ 
 * src: tzdata: import tzdata 2026e `[11] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:25.tzdata.asc>`__ 
 * ports: brotli 1.2.1
-* ports: ca_root_nss / nss 3.132 `[12] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_132.html>`__ 
+* ports: ca_root_nss / nss 3.132 `[12] <https://source.firefox.dev/docs/security/nss/releases/nss_3_132.html>`__ 
 * ports: curl 8.23.0 `[13] <https://curl.se/changes.html#8_23_0>`__ 
 * ports: dpinger 3.7 `[14] <https://github.com/dennypage/dpinger/releases/tag/v3.7>`__ 
 * ports: expat 2.9.0 `[15] <https://github.com/libexpat/libexpat/blob/R_2_9_0/expat/Changes>`__ 
@@ -574,7 +698,7 @@ Here are the full patch notes:
 * src: linxkpi: assorted updates from stable/15
 * src: net80211: assorted updates from stable/15
 * src: pci: assorted updates from stable/15
-* ports: ca_root_nss / nss 3.130 `[9] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_130.html>`__ 
+* ports: ca_root_nss / nss 3.130 `[9] <https://source.firefox.dev/docs/security/nss/releases/nss_3_130.html>`__ 
 * ports: expat 2.8.5 `[10] <https://github.com/libexpat/libexpat/blob/R_2_8_5/expat/Changes>`__ 
 * ports: pcre2 10.49 `[11] <https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.49>`__ 
 * ports: phalcon 5.22.1 `[12] <https://github.com/phalcon/cphalcon/releases/tag/v5.22/1>`__ 
@@ -750,7 +874,7 @@ Here are the full patch notes:
 * src: in_mcast: fix uninitialized variable usage in inm_merge()
 * src: bind: lookup local address in current FIB if "\*.bind_all_fibs" is active
 * src: net: add fib-aware ifa_ifwithaddr()
-* ports: ca_root_nss / nss 3.129 `[4] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_129.html>`__ 
+* ports: ca_root_nss / nss 3.129 `[4] <https://source.firefox.dev/docs/security/nss/releases/nss_3_129.html>`__ 
 * ports: curl 8.22.0 `[5] <https://curl.se/changes.html#8_22_0>`__ 
 * ports: dhcp6c fix for truncated env vars in dhcp6c-script (contributed by Michael Zimmermann)
 * ports: expat 2.8.4 `[6] <https://github.com/libexpat/libexpat/blob/R_2_8_4/expat/Changes>`__ 
@@ -863,7 +987,7 @@ Here are the full patch notes:
 * src: PF_KEY socket: limit the length of copied socket address
 * src: ure: add USB device IDs for additional RTL8152/RTL8153 adapters
 * src: ure: fix spurious link flaps from MII
-* ports: ca_root_nss / nss 3.127 `[13] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_127.html>`__ 
+* ports: ca_root_nss / nss 3.127 `[13] <https://source.firefox.dev/docs/security/nss/releases/nss_3_127.html>`__ 
 * ports: expat 2.8.3 `[14] <https://github.com/libexpat/libexpat/blob/R_2_8_3/expat/Changes>`__ 
 * ports: kea 3.0.4 `[15] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.4>`__ 
 * ports: monit 6.0.0 `[16] <https://mmonit.com/monit/changes/>`__ 
@@ -985,7 +1109,7 @@ Here are the full patch notes:
 * src: revert "daemon: replace memchr with memrchr"
 * ports: dpinger 3.6
 * ports: hostapd / wpa_supplicant 2.12
-* ports: nss 3.126 `[18] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_126.html>`__ 
+* ports: nss 3.126 `[18] <https://source.firefox.dev/docs/security/nss/releases/nss_3_126.html>`__ 
 * ports: openldap 2.6.14 `[19] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssh 10.4p1 `[20] <https://www.openssh.com/txt/release-10.4>`__ 
 * ports: openvpn 2.7.6 `[21] <https://github.com/OpenVPN/openvpn/blob/v2.7.6/Changes.rst>`__ 
@@ -1032,7 +1156,7 @@ Here are the full patch notes:
 * mvc: safeguard some write operations with missing throwReadOnly() actions for custom action `[3] <https://github.com/opnsense/core/security/advisories/GHSA-vw8q-pqq7-2q7v>`__  (reported by lujiefsi)
 * ui: fix multiple stored XSS `[4] <https://github.com/opnsense/core/security/advisories/GHSA-jm2f-ch62-rpxr>`__  (reported by lujiefsi)
 * plugins: os-theme-rebellion 1.9.5 (contributed by Team Rebellion)
-* ports: ca_root_nss / nss 3.125 `[5] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_125.html>`__ 
+* ports: ca_root_nss / nss 3.125 `[5] <https://source.firefox.dev/docs/security/nss/releases/nss_3_125.html>`__ 
 
 A hotfix release was issued as 26.7.1_1:
 

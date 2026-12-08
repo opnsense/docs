@@ -139,7 +139,7 @@ Here are the full patch notes:
 * plugins: os-upnp now reloads on newwanip event
 * plugins: os-wireguard 2.6 `[8] <https://github.com/opnsense/plugins/blob/stable/23.7/net/wireguard/pkg-descr>`__ 
 * ports: curl 8.5.0 `[9] <https://curl.se/changes.html#8_5_0>`__ 
-* ports: nss 3.95 `[10] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_95.html>`__ 
+* ports: nss 3.95 `[10] <https://source.firefox.dev/docs/security/nss/releases/nss_3_95.html>`__ 
 * ports: perl 5.36.3 `[11] <https://perldoc.perl.org/5.36.3/perldelta>`__ 
 * ports: php 8.2.14 `[12] <https://www.php.net/ChangeLog-8.php#8.2.14>`__ 
 * ports: phpseclib 3.0.34 `[13] <https://github.com/phpseclib/phpseclib/releases/tag/3.0.34>`__ 
@@ -304,7 +304,7 @@ Here are the full patch notes:
 * src: zfs: check dnode and its data for dirtiness in dnode_is_dirty() `[15] <https://www.freebsd.org/security/advisories/FreeBSD-EN-23:16.openzfs.asc>`__ 
 * ports: curl 8.4.0 `[16] <https://curl.se/changes.html#8_4_0>`__ 
 * ports: lighttpd 1.4.73 `[17] <https://www.lighttpd.net/2023/10/30/1.4.73/>`__ 
-* ports: nss 3.94 `[18] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_94.html>`__ 
+* ports: nss 3.94 `[18] <https://source.firefox.dev/docs/security/nss/releases/nss_3_94.html>`__ 
 * ports: openssl111 supersedes openssl package
 * ports: openvpn 2.6.8 `[19] <https://github.com/OpenVPN/openvpn/blob/v2.6.8/Changes.rst>`__ 
 * ports: perl 5.36.1 `[20] <https://perldoc.perl.org/5.36.1/perldelta>`__ 
@@ -588,7 +588,7 @@ Here are the full patch notes:
 * ports: curl 8.3.0 `[17] <https://curl.se/changes.html#8_3_0>`__ 
 * ports: dnspython 2.4.2
 * ports: filterlog fix to prevent crash on default rule number -1
-* ports: nss 3.93 `[18] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_93.html>`__ 
+* ports: nss 3.93 `[18] <https://source.firefox.dev/docs/security/nss/releases/nss_3_93.html>`__ 
 * ports: openldap 2.6.6 `[19] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssl 1.1.1w `[20] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: openvpn 2.6.6 `[21] <https://github.com/OpenVPN/openvpn/blob/v2.6.6/Changes.rst>`__ 

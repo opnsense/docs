@@ -379,7 +379,7 @@ Here are the full patch notes for the initial release:
 * ports: kea 3.0.3 `[26] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-3.0.3>`__ 
 * ports: krb5 1.22.2 `[27] <https://web.mit.edu/kerberos/krb5-1.22/>`__ 
 * ports: libxml 2.15.3 `[28] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.15.3/NEWS>`__ 
-* ports: nss 3.124 `[29] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_124.html>`__ 
+* ports: nss 3.124 `[29] <https://source.firefox.dev/docs/security/nss/releases/nss_3_124.html>`__ 
 * ports: openssh 10.3p1 `[30] <https://www.openssh.com/txt/release-10.3>`__ 
 * ports: openssl 3.0.21 `[31] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: openvpn 2.7.4 `[32] <https://github.com/OpenVPN/openvpn/blob/v2.7.4/Changes.rst>`__ 
@@ -785,7 +785,7 @@ Here are the full patch notes:
 * ports: ldns 1.9.0 `[21] <https://github.com/NLnetLabs/ldns/blob/1.9.0/Changelog>`__ 
 * ports: libucl 0.9.4
 * ports: libxml 2.15.2 `[22] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.15.2/NEWS>`__ 
-* ports: nss 3.121 `[23] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_121.html>`__ 
+* ports: nss 3.121 `[23] <https://source.firefox.dev/docs/security/nss/releases/nss_3_121.html>`__ 
 * ports: openldap 2.6.13 `[24] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssl 3.0.20 `[25] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: openvpn 2.6.19 `[26] <https://github.com/OpenVPN/openvpn/blob/v2.6.19/Changes.rst>`__ 

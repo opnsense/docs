@@ -61,7 +61,7 @@ Here are the full patch notes:
 * plugins: os-zabbix-proxy 1.11 `[6] <https://github.com/opnsense/plugins/blob/stable/24.1/net-mgmt/zabbix-proxy/pkg-descr>`__ 
 * ports: dhcp6c 20240710 reverts faulty Debian patch
 * ports: krb5 1.21.3 `[7] <https://web.mit.edu/kerberos/krb5-1.21/>`__ 
-* ports: nss 3.101 `[8] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_101.html>`__ 
+* ports: nss 3.101 `[8] <https://source.firefox.dev/docs/security/nss/releases/nss_3_101.html>`__ 
 * ports: openssh 9.8p1 `[9] <https://www.openssh.com/txt/release-9.8>`__ 
 * ports: openvpn 2.6.11 `[10] <https://github.com/OpenVPN/openvpn/blob/v2.6.11/Changes.rst>`__ 
 * ports: suricata 7.0.6 `[11] <https://suricata.io/2024/06/27/suricata-7-0-6-and-6-0-20-released/>`__ 
@@ -119,7 +119,7 @@ Here are the full patch notes:
 * plugins: os-caddy 1.5.7 `[1] <https://github.com/opnsense/plugins/blob/stable/24.1/www/caddy/pkg-descr>`__ 
 * ports: curl 8.8.0 `[2] <https://curl.se/changes.html#8_8_0>`__ 
 * ports: dhcp6c 20240607 additions for WAN tracking, interface ID specification, etc.
-* ports: nss 3.100 `[3] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_100.html>`__ 
+* ports: nss 3.100 `[3] <https://source.firefox.dev/docs/security/nss/releases/nss_3_100.html>`__ 
 * ports: openldap 2.6.8 `[4] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssl 3.0.14 `[5] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: php 8.2.20 `[6] <https://www.php.net/ChangeLog-8.php#8.2.20>`__ 
@@ -376,7 +376,7 @@ Here are the full patch notes:
 * ports: expat 2.6.2 `[4] <https://github.com/libexpat/libexpat/blob/R_2_6_2/expat/Changes>`__ 
 * ports: libucl 0.9.1
 * ports: lighttpd 1.4.75 `[5] <https://www.lighttpd.net/2024/3/13/1.4.75/>`__ 
-* ports: nss 3.99 `[6] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_99.html>`__ 
+* ports: nss 3.99 `[6] <https://source.firefox.dev/docs/security/nss/releases/nss_3_99.html>`__ 
 * ports: openssh 9.7p1 `[7] <https://www.openssh.com/txt/release-9.7>`__ 
 * ports: openvpn 2.6.10 `[8] <https://github.com/OpenVPN/openvpn/blob/v2.6.10/Changes.rst>`__ 
 * ports: php 8.2.17 `[9] <https://www.php.net/ChangeLog-8.php#8.2.17>`__ 
@@ -442,7 +442,7 @@ Here are the full patch notes:
 * plugins: os-caddy 1.5.2 `[2] <https://github.com/opnsense/plugins/blob/stable/24.1/www/caddy/pkg-descr>`__  (contributed by Monviech)
 * ports: expat 2.6.1 `[3] <https://github.com/libexpat/libexpat/blob/R_2_6_1/expat/Changes>`__ 
 * ports: libpfctl 0.10
-* ports: nss 3.98 `[4] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_98.html>`__ 
+* ports: nss 3.98 `[4] <https://source.firefox.dev/docs/security/nss/releases/nss_3_98.html>`__ 
 * ports: phalcon 5.6.2 `[5] <https://github.com/phalcon/cphalcon/releases/tag/v5.6.2>`__ 
 * ports: sqlite 3.45.1 `[6] <https://sqlite.org/releaselog/3_45_1.html>`__ 
 * ports: suricata 7.0.4 `[7] <https://suricata.io/2024/03/19/suricata-7-0-4-and-6-0-17-released/>`__ 
@@ -598,7 +598,7 @@ Here are the full patch notes:
 * plugins: os-haproxy 4.3 `[2] <https://github.com/opnsense/plugins/blob/stable/24.1/net/haproxy/pkg-descr>`__ 
 * plugins: os-ntopng 1.3 `[3] <https://github.com/opnsense/plugins/blob/stable/24.1/net/ntopng/pkg-descr>`__ 
 * plugins: os-tor 1.10 adds MyFamily support (contributed by Mike Bishop)
-* ports: nss 3.97 `[4] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_97.html>`__ 
+* ports: nss 3.97 `[4] <https://source.firefox.dev/docs/security/nss/releases/nss_3_97.html>`__ 
 * ports: openldap 2.6.7 `[5] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: openssl 3.0.13 `[6] <https://github.com/openssl/openssl/blob/openssl-3.0/CHANGES.md>`__ 
 * ports: syslog-ng 4.6.0 `[7] <https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.6.0>`__ 

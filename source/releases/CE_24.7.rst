@@ -213,7 +213,7 @@ Here are the full patch notes:
 * src: sfxge: defer ether_ifattach to when ifmedia_init is done
 * ports: curl 8.11.0 `[3] <https://curl.se/changes.html#8_11_0>`__ 
 * ports: expat 2.6.4 `[4] <https://github.com/libexpat/libexpat/blob/R_2_6_4/expat/Changes>`__ 
-* ports: nss 3.107 `[5] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_107.html>`__ 
+* ports: nss 3.107 `[5] <https://source.firefox.dev/docs/security/nss/releases/nss_3_107.html>`__ 
 * ports: openldap 2.6.9 `[6] <https://www.openldap.org/software/release/changes_lts.html>`__ 
 * ports: php 8.2.26 `[7] <https://www.php.net/ChangeLog-8.php#8.2.26>`__ 
 * ports: sudo 1.9.16p2 `[8] <https://www.sudo.ws/releases/stable/#1.9.16p2>`__ 
@@ -321,7 +321,7 @@ Here are the full patch notes:
 * src: netmap: make memory pools NUMA-aware
 * src: vlan: handle VID conflicts
 * ports: libpfctl 0.14
-* ports: nss 3.106 `[6] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_106.html>`__ 
+* ports: nss 3.106 `[6] <https://source.firefox.dev/docs/security/nss/releases/nss_3_106.html>`__ 
 * ports: php 8.2.25 `[7] <https://www.php.net/ChangeLog-8.php#8.2.25>`__ 
 
 
@@ -371,7 +371,7 @@ Here are the full patch notes:
 * plugins: os-upnp 1.7 `[7] <https://github.com/opnsense/plugins/blob/stable/24.7/net/upnp/pkg-descr>`__ 
 * plugins: os-wazuh-agent 1.1 `[8] <https://github.com/opnsense/plugins/blob/stable/24.7/security/wazuh-agent/pkg-descr>`__ 
 * ports: monit 5.34.2 `[9] <https://mmonit.com/monit/changes/>`__ 
-* ports: nss 3.105 `[10] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_105.html>`__ 
+* ports: nss 3.105 `[10] <https://source.firefox.dev/docs/security/nss/releases/nss_3_105.html>`__ 
 * ports: openssh 9.9p1 `[11] <https://www.openssh.com/txt/release-9.9>`__ 
 * ports: pkg fix for for embedded libfetch when doing CRL verification
 * ports: py-duckdb 1.1.2 `[12] <https://github.com/duckdb/duckdb/releases/tag/v1.1.2>`__ 
@@ -521,7 +521,7 @@ Here are the full patch notes:
 * ports: expat 2.6.3 `[5] <https://github.com/libexpat/libexpat/blob/R_2_6_3/expat/Changes>`__ 
 * ports: libpfctl 0.13
 * ports: libxml 2.11.9 `[6] <https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.11.9/NEWS>`__ 
-* ports: nss 3.104 `[7] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_104.html>`__ 
+* ports: nss 3.104 `[7] <https://source.firefox.dev/docs/security/nss/releases/nss_3_104.html>`__ 
 * ports: python 3.11.10 `[8] <https://docs.python.org/release/3.11.10/whatsnew/changelog.html>`__ 
 * ports: sudo 1.9.16 `[9] <https://www.sudo.ws/releases/stable/#1.9.16>`__ 
 
@@ -735,7 +735,7 @@ Here are the full patch notes:
 * src: pf: fix icmp-in-icmp state lookup
 * src: pf: vnet-ify pf_hashsize, pf_hashmask, pf_srchashsize and V_pf_srchashmask
 * ports: dhcp6c 20240820 fixes two renewal edge cases
-* ports: nss 3.103 `[3] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_103.html>`__ 
+* ports: nss 3.103 `[3] <https://source.firefox.dev/docs/security/nss/releases/nss_3_103.html>`__ 
 * ports: phpseclib 3.0.41 `[4] <https://github.com/phpseclib/phpseclib/releases/tag/3.0.41>`__ 
 * ports: unbound 1.21.0 `[5] <https://nlnetlabs.nl/projects/unbound/download/#unbound-1-21-0>`__ 
 
@@ -815,7 +815,7 @@ Here are the full patch notes:
 * ports: curl 8.9.1 `[8] <https://curl.se/changes.html#8_9_1>`__ 
 * ports: dhcrelay 0.6 `[9] <https://github.com/opnsense/dhcrelay/issues/2>`__ 
 * ports: kea 2.6.1 `[10] <https://gitlab.isc.org/isc-projects/kea/-/wikis/Release-Notes/release-notes-2.6.1>`__ 
-* ports: nss 3.102 `[11] <https://firefox-source-docs.mozilla.org/security/nss/releases/nss_3_102.html>`__ 
+* ports: nss 3.102 `[11] <https://source.firefox.dev/docs/security/nss/releases/nss_3_102.html>`__ 
 * ports: php 8.2.22 `[12] <https://www.php.net/ChangeLog-8.php#8.2.22>`__ 
 * ports: rrdtool 1.9.0 `[13] <https://github.com/oetiker/rrdtool-1.x/releases/tag/v1.9.0>`__ 
 * ports: syslog-ng 4.8.0 `[14] <https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.8.0>`__ 

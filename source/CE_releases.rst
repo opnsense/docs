@@ -8,7 +8,7 @@ Community Edition
     :width: 600px
     :align: center
 
-Since January 2015 there have been *357* releases, leading to the latest version *26.7.10*
+Since January 2015 there have been *358* releases, leading to the latest version *26.7.11*
 named "Xenial Xenops".
 
 
