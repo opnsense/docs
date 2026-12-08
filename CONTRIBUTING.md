@@ -38,7 +38,7 @@ The issue categories are as follows:
 Feature requests that are in line with project goals will eventually
 be added to our roadmap:
 
-https://opnsense.org/about/road-map/
+https://opnsense.org/roadmap/
 
 Feature requests beyond the scope of OPNsense may still be provided
 using the plugin framework:
