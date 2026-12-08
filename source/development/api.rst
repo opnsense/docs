@@ -45,7 +45,7 @@ parameters, you just need a browser and open an inspect pane. Calls being execut
 by filtering the requests starting with :code:`/api/`.
 
 For example, when looking at the search grid in :menuselection:`System --> Diagnostics --> Services`, pressing the reload
-button will execute a :code:`POST` to :code:`https://my.firewall/api/core/service/search` containing the following raw
+button will execute a :code:`POST` to :code:`https://opnsense.example.com/api/core/service/search` containing the following raw
 json data:
 
 ::

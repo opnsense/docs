@@ -146,7 +146,7 @@ To configure this, a few steps are required:
   :code:`https://<opnsense-hostname>/api/captiveportal/access/api`.
   Alternatively, a client can also be pointed to the redirected webserver directly:
   :code:`https://<opnsense-hostname>:<8000 + captive portal zone id>/api/captiveportal/access/api`.
-  For example, :code:`https://opnsense.localdomain:8001/api/captiveportal/access/api` for zone 1.
+  For example, :code:`https://opnsense.example.com:8001/api/captiveportal/access/api` for zone 1.
   See the attention block below for more details.
   To set this DHCP option, refer to the documentation for the respective DHCP server.
 
