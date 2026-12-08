@@ -339,6 +339,11 @@ install the :code:`os-intrusion-detection-content-et-pro` plugin via :menuselect
 As soon as the plugin is installed, you will find an option :code:`etpro.oinkcode` under settings in :menuselection:`Services --> Intrusion Detection --> Administration / Download`
 where you can enter this code.
 
+.. Note::
+
+    A Proofpoint ET Pro ruleset subscription can be acquired through the
+    `OPNsense shop <https://shop.opnsense.com/product/proofpoint-et-pro-ruleset-1yr-subscription/>`__.
+
 
 Abuse.ch
 ........
