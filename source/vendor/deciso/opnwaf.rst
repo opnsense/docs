@@ -593,7 +593,7 @@ When web protection was enabled, we always advise to test if it's actually funct
 using a webbrowser. For this example we will try to inject some sql code in the url, which should be blocked when properly configured:
 
 
-:code:`https://your.example.domain/?id=100 or 'x'='y'`
+:code:`https://your.example.com/?id=100 or 'x'='y'`
 
 This should show a page similar to the one below:
 

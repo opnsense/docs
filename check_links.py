@@ -34,22 +34,41 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
-# relative to source/
+# relative to the script directory
 SKIPPED_PATHS = [
-    'releases', 
-    'development/api',
+    'source/releases',
+    'source/development/api',
 ]
 
-# also excludes subdomains
+# excludes subdomains
 EXCLUDED_HOSTNAMES = [
     'example.com',
-    'local',
     'internal',
+    'local',
 ]
+
+# exact URLs without fragments
+EXCLUDED_URLS = [
+    'https://github.com/USER_NAME/REPOSITORY_NAME/settings/keys/new',
+    'https://www.paypal.com/cgi-bin/webscr',  # HTML form POST target.
+]
+
+
+def extract_urls(line):
+    brackets = {')': '(', ']': '[', '}': '{'}
+    for url in re.findall(r"https?://[^\s<>`\"']+", line):
+        url = url.rstrip('.,;')
+        while url and url[-1] in brackets:
+            if url.count(url[-1]) <= url.count(brackets[url[-1]]):
+                break
+            url = url[:-1]
+        yield url.split('#', 1)[0]
 
 
 def check_link(link):
-    url, location = link
+    url, locations = link
+    if url in EXCLUDED_URLS:
+        return
     try:
         host = (urlsplit(url).hostname or '').rstrip('.')
         if any(host == excluded or host.endswith('.' + excluded) for excluded in EXCLUDED_HOSTNAMES):
@@ -68,24 +87,23 @@ def check_link(link):
             pass
     except HTTPError as error:
         if error.code == 404:
-            print(f'{location}: 404: {url}', flush=True)
+            for location in locations:
+                print(f'{location}: 404: {url}', flush=True)
     except (URLError, OSError, ValueError, HTTPException) as error:
-        print(f'{location}: UNREACHABLE: {url} ({error})', flush=True)
+        for location in locations:
+            print(f'{location}: UNREACHABLE: {url} ({error})', flush=True)
 
 
-source = Path(__file__).resolve().parent / 'source'
+root = Path(__file__).resolve().parent
+source = root / 'source'
 links = {}
 
 for path in sorted(source.rglob('*.rst')):
-    if any(source / skipped in path.parents for skipped in SKIPPED_PATHS):
+    if any(root / skipped in path.parents for skipped in SKIPPED_PATHS):
         continue
     for number, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
-        for url in re.findall(r"https?://[^\s<>`\"']+", line):
-            url = url.rstrip('.,;')
-            while url.endswith(')') and url.count(')') > url.count('('):
-                url = url[:-1]
-            url = url.split('#', 1)[0]
-            links.setdefault(url, f'{path}:{number}')
+        for url in extract_urls(line):
+            links.setdefault(url, []).append(f'{path}:{number}')
 
 with ThreadPoolExecutor(max_workers=8) as pool:
     list(pool.map(check_link, links.items()))

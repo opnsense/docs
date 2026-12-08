@@ -71,7 +71,7 @@ available options and their purpose. The service type determines which ones are 
         ======================================== =====================================================================================================
         **Fieldname**                            **Purpose**
         ======================================== =====================================================================================================
-        Provider URL                             Location of the OpenID connect provider, e.g. https://id.provider.com,
+        Provider URL                             Location of the OpenID connect provider, e.g. https://id.example.com,
                                                  the path ".well-known/openid-configuration" will be suffixed to find the configuration of this OP
         Client ID                                The client identifier of the RP (requesting party) at the OP (OpenID provider).
         Client Secret                            The client secret of the RP (requesting party) at the OP (OpenID provider).
