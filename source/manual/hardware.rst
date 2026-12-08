@@ -166,8 +166,8 @@ the same.
 
 For further help and support, see
 
--  `FreeBSD 14.1 Hardware Compatibility
-   List <https://www.freebsd.org/releases/14.1R/hardware/>`__
+-  `FreeBSD 15.1 Hardware Compatibility
+   List <https://www.freebsd.org/releases/15.1R/hardware/>`__
 -  `OPNsense Forum <https://forum.opnsense.org/>`__
 
 .. rubric:: List of references

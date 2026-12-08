@@ -137,7 +137,7 @@ by either sharing your ideas on or send in a pull request on github.
 Designing new features
 ----------------------
 If you like to help designing new features then start with reading the :doc:`Development
-manual </develop>` and checkout our `roadmap <https://opnsense.org/about/road-map/>`__ as well as our `issue tracker <https://github.com/opnsense/core/issues>`__.
+manual </develop>` and checkout our `roadmap <https://opnsense.org/roadmap/>`__ as well as our `issue tracker <https://github.com/opnsense/core/issues>`__.
 Before starting it is always a good to share your idea first with a core developer,
 to do so you can use either:
 
