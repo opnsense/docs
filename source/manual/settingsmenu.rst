@@ -263,6 +263,12 @@ The most common core commands are as follows:
 | Remote backup                               | configctl system remote backup         | N/A                     | Trigger the remote backup at the specified  |
 |                                             |                                        |                         | time as opposed to its nightly default.     |
 +---------------------------------------------+----------------------------------------+-------------------------+---------------------------------------------+
+| Remove stale automatically created LDAP     | configctl auth ldap cleanup            | N/A                     | Remove automatically created local users    |
+| users                                       |                                        |                         | no longer found on any LDAP server with     |
+|                                             |                                        |                         | automatic user creation enabled. Users are  |
+|                                             |                                        |                         | kept if any LDAP search fails. Cleanup is   |
+|                                             |                                        |                         | skipped when OIDC providers are configured. |
++---------------------------------------------+----------------------------------------+-------------------------+---------------------------------------------+
 | Restart OpenVPN instance                    | configctl openvpn restart              | instance: UUID          | Restart the given OpenVPN instance.         |
 +---------------------------------------------+----------------------------------------+-------------------------+---------------------------------------------+
 | Update and reload firewall aliases          | configctl filter refresh_aliases       | N/A                     | Updates IP aliases for DNS entries and MAC  |
