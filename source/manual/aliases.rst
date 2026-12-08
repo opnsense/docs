@@ -490,7 +490,7 @@ The document ":doc:`/development/how-tos/api`" contains the steps needed to crea
 the same endpoint the user interface would.
 
 Below you see how to add **10.0.0.2** to an alias named **MyAlias** using an insecure connection (self-signed cert) on
-the host **example.com** with :code:`curl`. The verbose option provides more details about the data exchanged between the
+the host **opnsense.example.com** with :code:`curl`. The verbose option provides more details about the data exchanged between the
 two machines.
 
 ::
@@ -503,7 +503,7 @@ two machines.
       --insecure \
       --verbose \
       --data  '{"address":"10.0.0.2"}' \
-      https://example.com/api/firewall/alias_util/add/MyAlias
+      https://opnsense.example.com/api/firewall/alias_util/add/MyAlias
 
 
 .. Note::
