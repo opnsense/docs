@@ -63,7 +63,7 @@ Main benefits include:
 * Access to the core team
 
 To get enlisted as partner of the OPNsense project means a minimum annual investment
-of € 2500.Partners that made an exceptional contribution to the project are assigned
+of € 2500. Partners that made an exceptional contribution to the project are assigned
 the Platinum Partner status.
 
 ----------------

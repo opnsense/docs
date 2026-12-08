@@ -46,7 +46,7 @@ Register ISC DHCP4 Leases             **IPv4 only** If this option is set, then 
 
                                       The source of this data is **client-hostname** in the
                                       `dhcpd.leases <https://www.freebsd.org/cgi/man.cgi?query=dhcpd.leases>`__ file.
-                                      This can also be inspected using the `Leases <dhcp.html#diagnostics>`__ page.
+                                      This can also be inspected using the `Leases <isc.html#diagnostics>`__ page.
 DHCP Domain Override                  When the above registrations shouldn't use the same domain name as configured
                                       on this firewall, you can specify a different one here.
 Register DHCP Static Mappings         Register static ISC DHCP and KEA reservations so clients can resolve them. Supported on IPv4 and

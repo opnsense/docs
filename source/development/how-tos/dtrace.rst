@@ -207,7 +207,7 @@ Brendan Gregg's collection of DTrace programs:
 http://www.brendangregg.com/dtrace.html
 
 Using the right datatypes in DTrace to increase profiling performance:
-http://dtrace.org/blogs/brendan/2011/11/25/dtrace-variable-types/
+https://www.brendangregg.com/blog/2011-11-25/dtrace-variable-types.html
 
 FreeBSD DTrace manual page:
 https://www.freebsd.org/cgi/man.cgi?query=dtrace

@@ -107,7 +107,7 @@ TIME_WAIT                 Represents waiting for enough time to pass to be sure 
 CLOSED                    Represents no connection state at all
 ==========================================================================================================================
 
-List of available UDP/Other states (man `pf.conf(5) <https://www.freebsd.org/cgi/man.cgi?pf.conf(5)>`__)
+List of available UDP/Other states (man `pf.conf(5) <https://man.freebsd.org/cgi/man.cgi?query=pf.conf&sektion=5>`__)
 ==========================================================================================================================
 
 ========================= ================================================================================================

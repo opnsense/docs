@@ -99,7 +99,7 @@ Netcup DNS
 
 Netcup is a German hosting provider who offers an API for DNS manipulation:
 
-*     Wiki: https://www.netcup-wiki.de/wiki/DNS_API
+*     Wiki: https://www.netcup.com/en/helpcenter/documentation/domain/dyn-dns
 *     Technical documentation: https://ccp.netcup.net/run/webservice/servers/endpoint.php
 
 

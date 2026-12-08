@@ -94,7 +94,7 @@ Depending on your hardware and use case, different installation options are avai
 .. Note::
    All Full Image types can run both `OPNsense Importer <https://docs.opnsense.org/manual/install.html#opnsense-importer>`__
    before booting into the Live environment and also run
-   `Installer <https://docs.opnsense.org/manual/install.html#install-to-target-system>`__ once booted into the Live environment.
+   `Installer <https://docs.opnsense.org/manual/install.html#opnsense-installer>`__ once booted into the Live environment.
 
 .. Warning::
    Flash memory cards will only tolerate a limited number of writes and re-writes. For
