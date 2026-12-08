@@ -39,7 +39,7 @@ Further resources will be provided at the end of this document.
 .. note::
 	
 	All generic DTrace concepts, as well as default probe providers are 
-	documented `here <http://dtrace.org/guide/preface.html#preface>`__. 
+	documented `here <https://illumos.org/books/dtrace/preface.html>`__.
 	If you are interested in using DTrace to profile performance issues, we suggest reading
 	the documentation before proceeding. We will not go into too much detail here to prevent 
 	cluttering the document and keep it simple and to-the-point.

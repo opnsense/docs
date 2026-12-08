@@ -123,7 +123,7 @@ tabs for indenting.
 2.5 Keywords and Types
 -------------------------
 
-All PHP reserved `keywords <http://php.net/manual/en/reserved.keywords.php>`__ and `types <http://php.net/manual/en/reserved.types.php>`__ MUST be in lower case.
+All PHP reserved `keywords <http://php.net/manual/en/reserved.keywords.php>`__ and `types <https://www.php.net/manual/en/language.types.php>`__ MUST be in lower case.
 
 Any new types and keywords added to future PHP versions MUST be in lower case.
 

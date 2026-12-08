@@ -93,7 +93,7 @@ Apache HTTPd (with modules like mod_php)       Webserver with interpreter module
 
 
 .. _Varnish: https://varnish-cache.org/
-.. _nginx: https://www.nginx.com/resources/wiki/start/topics/examples/reverseproxycachingexample/
+.. _nginx: https://nginx.org/en/docs/http/ngx_http_proxy_module.html
 .. _Unit: https://unit.nginx.org/
 .. _puma: https://github.com/puma/puma
 .. _unicorn: https://bogomips.org/unicorn/
@@ -189,7 +189,7 @@ better than plain NAT.
     Firefox supports this via the environment SSLKEYLOGFILE_.
     This is not supported by OPNsense plugins.
 
-.. _SSLKEYLOGFILE: https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS/Key_Log_Format
+.. _SSLKEYLOGFILE: https://nss-crypto.org/reference/security/nss/legacy/key_log_format/index.html
 .. _PFS: https://en.wikipedia.org/wiki/Forward_secrecy
 
 Tutorials

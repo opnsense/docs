@@ -361,7 +361,7 @@ When using static mode or the "Manual configuration" setting in tracking you can
 Make sure to test the following on multiple different clients to see if connectivity can be established at all or not:
 
 *   https://test-ipv6.com/
-*   https://ipv6-test.com/
+*   https://ipv6test.google.com/
 
 
 These two pages can help you diagnose remaining issues as well.
