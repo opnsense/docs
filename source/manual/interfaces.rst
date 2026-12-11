@@ -32,7 +32,7 @@ Assignments
 Most interfaces have to be assigned to a physical port. By default, LAN is assigned to port 0 and WAN is assigned to
 port 1. Go to :menuselection:`Interfaces --> Assignments` to manage both assignments and their configuration. The
 grid lists every assigned interface and its device, address modes and status. Use the edit button on a row to change
-an existing interface. Use the add button to assign and configure an available device. Save changes in the dialog,
+an existing interface. Use the **+** button to assign and configure an available device. Save changes in the dialog,
 then select **Apply** on the Assignments page to activate all pending interface changes.
 
 .. Note::

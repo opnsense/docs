@@ -64,7 +64,7 @@ Step 2 - Configure the GIF tunnel as a new interface
 ----------------------------------------------------
 
 The newly created GIF tunnel must now be assigned as a new interface.
-Go to :menuselection:`Interfaces --> Assignments`, click **Add** and select the GIF tunnel as the **Device**.
+Go to :menuselection:`Interfaces --> Assignments`, click **+** and select the GIF tunnel as the **Device**.
 Check **Enabled**, change the description to e.g., TUNNELBROKER, then click **Save** and **Apply**.
 
 The newly created interface must now be set as the default IPv6 gateway

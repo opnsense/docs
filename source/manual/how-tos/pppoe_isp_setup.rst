@@ -103,7 +103,7 @@ Option                              Value
 
 - Press **Save**
 
-Go to :menuselection:`Interfaces --> Assignments`, click **Add** and configure the PPPoE assignment:
+Go to :menuselection:`Interfaces --> Assignments`, click **+** and configure the PPPoE assignment:
 
 ==================================  =======================================================================================================
 Option                              Value

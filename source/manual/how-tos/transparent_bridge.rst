@@ -74,10 +74,10 @@ Our example appliance has 3 available network ports:
 The management interface will be used to access the firewall WebGUI and to enable access
 to the internet for firmware updates.
 
-- Go to :menuselection:`Interfaces --> Assignments` and click **Add**.
-  Select one of the available ports (e.g. igc2) as the device and set the description to `Management`.
-
-- Edit the new Management row on the Assignments page and set `IPv4 Configuration Type` to `DHCP` or `Static IPv4` depending on your use case.
+- Go to :menuselection:`Interfaces --> Assignments` and click **+**.
+  In the dialog, select one of the available ports (e.g. igc2) as the **Device**, set the description to `Management`
+  and select **Enabled**. Set `IPv4 Configuration Type` to `DHCP` or `Static IPv4` depending on your use case,
+  entering the management address and prefix for `Static IPv4`. Click **Save**, then **Apply**.
 
 Next we add a firewall rule to allow access to the WebGUI on this management interface:
 
@@ -118,14 +118,13 @@ Here we change that the firewall rules should match on the bridge, instead of th
    Do not select `Enable link-local address`, in this configuration the bridge interface
    should stay unnumbered (no IP addresses or any vlans assigned to it or its member interfaces)
 
-- Go to :menuselection:`Interfaces --> Assignments`:
+- Go to :menuselection:`Interfaces --> Assignments` and click **+**. In the dialog:
 
-   - Assign the new bridge interface, set the description to `Bridge`
+   - Select the new bridge as the **Device** and set the description to `Bridge`
+   - Select **Enabled**
+   - Set `IPv4 Configuration Type` and `IPv6 Configuration Type` to ``None``
 
-- Edit the new Bridge row on the Assignments page:
-
-   - Select **Enabled** for the bridge assignment
-   - Set `IPv4 Configuration Type` and `IPv6 Configuration Type` on ``None``
+- Click **Save**, then **Apply**.
 
 
 4. Add Firewall rules

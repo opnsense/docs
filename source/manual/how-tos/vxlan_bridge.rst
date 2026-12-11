@@ -58,11 +58,13 @@ Configuration
 ----------------------------
    
 - | Go to :menuselection:`Interfaces --> Devices --> Loopback` and add ``lo1`` on both `Sites`
-- | Go to :menuselection:`Interfaces --> Assignments` and assign ``lo1``
-- | Enable ``lo1`` and set a static IPv4 configuration:
+- | Go to :menuselection:`Interfaces --> Assignments` and click **+**. In the dialog, select ``lo1`` as the
+    **Device**, select **Enabled** and set a static IPv4 configuration:
        
     - Site A: `172.16.88.1/32`
     - Site B: `172.16.88.2/32`
+
+- | Click **Save**, then **Apply** on the Assignments page.
      
 .. Note:: These loopback interfaces will be used for the VXLAN source and remote addresses. Loopback interfaces are always available for service binding during boot.
 

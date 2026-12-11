@@ -67,7 +67,7 @@ with that and after finishing add/change the specifics to match the Hotel Guest 
 Step 1 - Configure Interface
 ----------------------------
 For the Guest Network we will add a new interface.
-Go to :menuselection:`Interfaces --> Assignments` and click **Add** to add a new interface.
+Go to :menuselection:`Interfaces --> Assignments` and click **+** to add a new interface.
 The new interface will be called **OPT1**. Select its device, select **Enabled** and fill in the following data:
 
 ============================== ================= ==============================================

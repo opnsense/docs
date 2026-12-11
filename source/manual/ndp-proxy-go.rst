@@ -303,7 +303,7 @@ Option                              Value
 
 - Press **Apply**
 
-Go to :menuselection:`Interfaces --> Assignments`, click **Add** and configure the new loopback assignment:
+Go to :menuselection:`Interfaces --> Assignments`, click **+** and configure the new loopback assignment:
 
 ==================================  =======================================================================================================
 Option                              Value

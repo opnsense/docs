@@ -92,10 +92,10 @@ Assigning the Interface
 To enable firewalling, NAT, or routing, you need to assign the **wt0** interface.
 
 1. Go to **Interfaces** → **Assignments**.
-2. Locate the unassigned ``wt0`` interface.
-3. Enter a name in the description field (e.g., **Netbird**).
-4. Click **Add** to assign it.
-5. In the assignment dialog, check **Enabled**.
+2. Click **+** to open the assignment dialog.
+3. Select ``wt0`` as the **Device**.
+4. Enter a name in the description field (e.g., **Netbird**).
+5. Check **Enabled**.
 6. Optionally, but recommended, check **Lock**.
 7. Do not set any IP address or gateway.
 8. Click **Save**, then **Apply** on the Assignments page.
