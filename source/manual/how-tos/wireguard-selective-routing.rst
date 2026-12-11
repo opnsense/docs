@@ -77,7 +77,7 @@ Step 4 - Assign an interface to WireGuard and enable it
 -------------------------------------------------------
 
 - Go to :menuselection:`Interfaces --> Assignments`
-- Click **Add** and select the WireGuard device (:code:`wg0` if this is your first one)
+- Click **+** and select the WireGuard device (:code:`wg0` if this is your first one)
 - Configure the new assignment as follows (if an option is not mentioned below, leave it as the default):
 
     ============================= ===================================================================

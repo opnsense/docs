@@ -156,8 +156,6 @@ Description                    ``vlan0.5``      ``vlan0.20``     ``vlan0.33``
 =============================  ===============  ===============  ===============
 
 
-- | Go to :menuselection:`Interfaces --> Assignments` and assign the new VLAN interfaces. The parent interface should stay unassigned.
-    In rare cases, the parent interface can be assigned without a network configuration, to allow manual link speed overrides.
 - | On the `Managed Switch`, create the same tagged VLANs on the LAGG or physical interface. Make sure there is no `Native-VLAN-ID` or `default VLAN`
     on the trunk port that connects to the OPNsense.
 
@@ -187,8 +185,15 @@ Description                    ``vlan0.5``      ``vlan0.20``     ``vlan0.33``
     #. Configuring the `Network Layer` (Layer 3) by setting IP addresses on the VLAN interfaces
     
 
-To create connectivity between assigned VLAN interfaces via `Inter-VLAN-Routing`, configure a network on them.
-It is good practice to embed the VLAN IDs into the layer 3 networks, if possible.
+Go to :menuselection:`Interfaces --> Assignments` and click **+** for each VLAN. In each dialog, select the
+VLAN as the **Device**, select **Enabled** and configure its description and IP address using the table below.
+Click **Save** for each assignment, then **Apply** to activate the changes.
+
+The parent interface should stay unassigned. In rare cases, it can be assigned without a network configuration
+for manual link speed overrides.
+
+These networks provide connectivity via `Inter-VLAN-Routing`. It is good practice to embed the VLAN IDs into
+the layer 3 networks, if possible.
 
 =============================  ==============================  ==============================  ==============================
 **Description**                **lagg0_vlan5_LAN**             **lagg0_vlan20_DMZ**            **lagg0_vlan33_GUEST**

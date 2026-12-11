@@ -170,12 +170,9 @@ for example).
 
 To achieve this:
 
-Click on the ``Interfaces`` menu item, then click on ``Assignments``. There
-you should discover a new interface currently unassigned that begins with the
-letters ``zt``. Next, click on the ``+`` symbol to assign it. In this example
-letters ``zt``. Next, click **Add** and select it as the **Device**. In this example
-it creates a new interface called ``OPT1`` in the configuration dialog.
-Check the ``Enabled`` and ``Lock`` options.
+Go to :menuselection:`Interfaces --> Assignments` and click **+**. In the dialog,
+select the ZeroTier device whose name begins with ``zt`` as the **Device**.
+Check the ``Enabled`` and ``Lock`` options and set a descriptive name in **Description**.
 
 .. WARNING::
     It is **very** important that ``Lock``
@@ -184,15 +181,13 @@ Check the ``Enabled`` and ``Lock`` options.
     happen shortly afterwards, hence locking the interface tells OPNsense not
     to remove it, thinking it's gone bad.
 
-Once the new interface has been enabled, it is recommended to change the
-Description away from ``OPT1`` to something more descriptive for your needs.
-
-For ``IPv4 Configuration Type``, choose ``Static IPv4`` then in the
+In the same dialog, choose ``Static IPv4`` for ``IPv4 Configuration Type``. In
 the **IPv4 address** field, enter the address and prefix that you have assigned to
 this node via the ``Zerotier`` portal. Keep ``IPv4 gateway rules`` set
 to ``None.``
 
 You may choose to do the same for ``IPv6 Configuration Type``.
+Click **Save**, then **Apply** on the Assignments page.
 
 Once the interface has been assigned with an IP, it show now also show up on
 ``Firewall`` Rules etc...plus any other operations that be done on a

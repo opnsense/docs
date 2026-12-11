@@ -46,14 +46,13 @@ time for the interface to come back up, but keep refreshing the web interface un
 **Step Four**
 -----------------
 The Original LAN interface is now unassigned and will need to be re-assigned. Go to
-:menuselection:`Interfaces --> Assignments`, click **Add**, select the NIC itself (``igb*``, ``em*``) as the
+:menuselection:`Interfaces --> Assignments`, click **+**, select the NIC itself (``igb*``, ``em*``) as the
 **Device**, enable the assignment and click **Save** and **Apply**.
 
 **Step Five**
 -----------------
 Select :menuselection:`Interfaces --> Devices --> Bridge` and add the interface created in Step Four to the bridge.
 Also check `Enable link-local address` checkbox in case you are using IPv6 and press Save.
-Remember to check the new assignment and ensure **Enabled** is selected as in Step Two.
 
 .. image:: images/lan_bridge_4.png
 	:width: 100%
