@@ -2,12 +2,12 @@
 ET Pro Telemetry edition
 =========================
 
-Todays cybersecurity engineers need timely and accurate data about eminent threats and how they spread around the globe.
+Today's cybersecurity engineers need timely and accurate data about imminent threats and how they spread around the globe.
 With this data cybersecurity researchers and analysts can improve the detection of malicious network traffic.
 The times when we could rely on just firewall rules for our protection are long gone.
 Additional layers of security are desperately needed to guard against these attacks.
 
-With growing risks the need to fortify our security is growing for both big enterprises as for SMEs alike, but often
+With growing risks the need to fortify our security is growing for both big enterprises and SMEs alike, but often
 out of reach for the latter.
 An important extra security addition is an Intrusion Detection and Prevention System (IDS/IPS).
 
@@ -56,7 +56,7 @@ We will register your sensor(s) anonymized at Proofpoint.
     only know how many sensors an account owns. Your network statistics received by Proofpoint won’t be shared with us.
 
 
-Sign up for ET Pro Telemetry edition `here <https://shop.opnsense.com/>`__
+Sign up for the ET Pro Telemetry edition `here <https://shop.opnsense.com/product/etpro-telemetry/>`__
 
 
 --------------------------------------
@@ -79,9 +79,9 @@ First we need to install the required plugin, which is responsible for collectin
 to the ET Pro ruleset.
 
 1.  Go to :menuselection:`System --> Firmware --> Updates`
-2.  press "Check for updates" in the upper right corner.
-3.  open the tab "Plugins" and search for `os-etpro-telemetry`
-4.  when found, click on the [+] sign on the right to install the plugin
+2.  Press "Check for updates" in the upper right corner.
+3.  Open the tab "Plugins" and search for `os-etpro-telemetry`
+4.  When found, click on the [+] sign on the right to install the plugin
 
 A screen containing the installation status should appear now and the plugin is ready for use.
 
