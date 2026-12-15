@@ -1,141 +1,250 @@
-====================================
-Netbird Plugin Setup Guide
-====================================
+==========================
+NetBird Plugin Setup Guide
+==========================
 
+.. contents:: Index
+
+
+------------
 Introduction
-============
+------------
 
-This guide explains how to install and configure the **Netbird** plugin on OPNsense. 
-Netbird is a peer-to-peer VPN that simplifies secure networking between devices. 
-The plugin allows OPNsense to join a Netbird network, providing routing, DNS resolution, 
-and firewalling capabilities.
+This guide explains how to install and configure the **NetBird** plugin (``os-netbird``) on OPNsense.
+`NetBird <https://netbird.io/>`__ is an open-source, WireGuard-based peer-to-peer VPN that simplifies secure networking
+between devices. The plugin allows OPNsense to join a NetBird Cloud or self-hosted network as a peer, routing peer, or
+exit node.
 
-Limitations
-===========
 
-- **Netbird Policies Do Not Create Firewall Rules on OPNsense**  
-  - The policies set in the Netbird management console **do not** automatically create firewall rules on OPNsense.  
-  - You need to manually configure the required firewall rules on the assigned ``wt0`` interface in OPNsense to allow or restrict traffic as needed.
-
+------------
 Installation
-============
+------------
 
-The Netbird plugin can be installed directly from the official OPNsense repository.
+1. Navigate to :menuselection:`System --> Firmware --> Plugins`.
+2. Locate ``os-netbird`` in the list (select **Click to view the community plugins** if needed) and click **+** to
+   install it.
+3. Reload the page. :menuselection:`VPN --> NetBird` is now available with **Settings**, **Authentication**, **Status**,
+   and **Log File**.
 
-Installing via Web UI
----------------------
 
-1. Navigate to **System** → **Firmware** → **Plugins**.
-2. Locate ``os-netbird`` in the list.
-3. Click the **+** button to install the plugin.
-
+-------------
 Configuration
-=============
+-------------
 
-After installation, navigate to **VPN** → **Netbird** to configure the plugin.
+Authentication
+--------------
 
-Required Settings
------------------
+1. Go to :menuselection:`VPN --> NetBird --> Settings`, check **Enable**, and click **Apply** to start the service.
+2. Go to :menuselection:`VPN --> NetBird --> Authentication` and enter:
 
-- **Management Server URL**
-  - The URL of the Netbird management server (self-hosted or Netbird Cloud).  
-  - Example: ``https://netbird.example.com``.
+   - **Management URL**: Base URL of the NetBird management server (defaults to ``https://api.netbird.io`` for NetBird
+     Cloud, or enter your self-hosted URL such as ``https://netbird.example.com``).
+   - **Setup Key**: UUID setup key generated in the NetBird management console to register OPNsense as a peer.
 
-- **Setup Key**
-  - Generated in the Netbird management server.
-  - Used to register OPNsense as a Netbird peer.
+3. Click **Connect**.
 
-- **Optional Hostname**
-  - Defines how OPNsense appears in the Netbird management console.  
-  - Example: ``opnsense-router``.
+.. Note::
 
-General Settings
-----------------
+    Once connected, OPNsense automatically clears the setup key from its configuration (*Registered (key cleared)*); a
+    key is only needed again when re-registering the peer. Use **Disconnect** to bring the tunnel down.
 
-- **Port (Default: 51820)**  
-  - The default WireGuard port.
-  - Change this if another WireGuard server is already using the port.
-  - Ensure this port is open on the **WAN interface** (Firewall rules required), otherwise only a relayed connection will be possible.
+Settings
+--------
 
-- **Disable Server Routes**  
-  - When enabled, OPNsense **will not act as a routing peer**, preventing other Netbird peers from accessing networks behind OPNsense.
+Configure daemon options under :menuselection:`VPN --> NetBird --> Settings` (toggle **advanced mode** to reveal
+advanced fields) and click **Apply**.
 
-- **Disable Client Routes**  
-  - When enabled, OPNsense **will not use Netbird routes** to reach remote networks.
+.. tabs::
 
-- **Disable Netbird DNS Lookups**  
-  - When enabled, OPNsense **will not resolve Netbird hostnames** (e.g., ``demo.netbird.selfhosted``) to IP addresses.
+    .. tab:: General
 
-- **Enable Rosenpass**  
-  - Enables **post-quantum encryption** using Rosenpass on top of WireGuard for enhanced security.  
-  - When enabled, this OPNsense peer will attempt to use Rosenpass for encrypted connections.
+        ======================== ============= ========================================================================
+        **Option**               **Default**   **Description**
+        ======================== ============= ========================================================================
+        **Enable**               Unchecked     Enable and start the NetBird service.
+        **WireGuard Port**       ``51820``     UDP listening port for ``wt0`` (``0`` for automatic selection). Change
+                                               this if another WireGuard service uses ``51820``, and allow it inbound
+                                               on WAN for direct connections.
+        **MTU**                  ``1280``      *(advanced)* MTU for ``wt0`` (``576``–``8192``).
+        **Force IP Mapping**     Empty         *(advanced)* Advertise static public IPv4 mappings instead of STUN
+                                               discovery (``public-IP``, ``public-IP/local-IP``, or
+                                               ``public-IP/interface``, e.g. ``203.0.113.10/em0``).
+        **Interface Blacklist**  None          *(advanced)* Interfaces NetBird should ignore when discovering peer
+                                               paths (such as internal VLANs or backup WANs).
+        **Network Monitor**      Unchecked     *(advanced)* Reconnect automatically when host interfaces or routes
+                                               change.
+        **Disable Auto-Connect** Unchecked     *(advanced)* Do not connect automatically when the service starts.
+        **Force Relay**          Unchecked     *(advanced)* Force all peer connections through relay servers.
+        **Log Level**            ``info``      Syslog level (``fatal``, ``error``, ``warn``, ``info``, ``debug``,
+                                               ``trace``).
+        ======================== ============= ========================================================================
 
-- **Rosenpass Permissive Mode**  
-  - When enabled, this peer will **prefer** Rosenpass for connections to other Rosenpass-enabled peers but will also allow connections to peers **without** Rosenpass.  
-  - When disabled, this peer will **only** connect to other peers that support Rosenpass, rejecting connections from non-Rosenpass peers.
+    .. tab:: Routing & Traffic Handling
 
-- **CARP Interface**  
-  - Defines how Netbird behaves in a high-availability (HA) setup using CARP.  
-  - **None**: If set to "None", Netbird will execute ``netbird up`` automatically and enable auto-connect.  
-  - **Specific Interface**: If an interface is selected, auto-connect is **disabled**, and Netbird must be manually started on the **MASTER** node by triggering a CARP event or executing ``netbird up`` manually.
+        ============================= ================ ================================================================
+        **Option**                    **Default**      **Description**
+        ============================= ================ ================================================================
+        **Traffic Handling**          NetBird mode     **NetBird mode (userspace filter and forwarder)** enforces
+                                                       NetBird management policies (ACLs) and forwards routed networks
+                                                       in userspace. **OPNsense mode (pf and kernel routing)** disables
+                                                       NetBird's userspace firewall and forwarder so ``pf``, Source
+                                                       NAT, and kernel routing handle traffic on ``wt0`` natively
+                                                       (NetBird policies are **not** enforced on OPNsense).
+        **Accept Server Routes**      Checked          *(NetBird mode)* Allow OPNsense to act as a routing peer or exit
+                                                       node for routes assigned in NetBird Management.
+        **Access LAN**                Checked          *(NetBird mode)* Allow remote peers to reach local OPNsense
+                                                       subnets when acting as a routing peer or exit node.
+        **Block Inbound Connections** Unchecked        *(advanced)* Block peer-initiated inbound connections (prevents
+                                                       acting as a routing peer in NetBird mode; in OPNsense mode, only
+                                                       disables NetBird's built-in SSH server).
+        **Accept Client Routes**      Unchecked        Install routes advertised by other NetBird peers into OPNsense's
+                                                       routing table.
+        ============================= ================ ================================================================
 
-- **CARP VHID**  
-  - Sets the **Virtual Host ID (VHID)** for CARP when using Netbird in a high-availability (HA) setup.  
-  - This ID helps distinguish multiple CARP instances on the same network.  
-  - It should match the **VHID** used in the OPNsense HA configuration for proper failover behavior.
+        .. Warning::
 
-After configuring the required settings, click **Save** and restart the Netbird service.
+            If another peer advertises an exit node (``0.0.0.0/0``) to OPNsense, enabling **Accept Client Routes** can
+            override OPNsense's default gateway. Exclude OPNsense from exit-node distribution groups first.
 
+    .. tab:: DNS
+
+        ============================== ============= ==================================================================
+        **Option**                     **Default**   **Description**
+        ============================== ============= ==================================================================
+        **Enable Host DNS Management** Unchecked     Allow NetBird to modify ``/etc/resolv.conf`` (conflicts with
+                                                     OPNsense DNS management).
+        ============================== ============= ==================================================================
+
+        .. Tip::
+
+            Leave this unchecked. To resolve NetBird hostnames in **NetBird mode**, add a domain entry under
+            :menuselection:`Services --> Unbound DNS --> Query Forwarding` for your NetBird domain pointing to the
+            second-to-last IP of your NetBird subnet (for example ``100.64.255.254`` for ``100.64.0.0/16``).
+
+    .. tab:: NetBird Built-in SSH
+
+        Visible in **advanced mode**; sub-options appear when **Enable** is checked.
+
+        ==================================== ============= ============================================================
+        **Option**                           **Default**   **Description**
+        ==================================== ============= ============================================================
+        **Enable**                           Unchecked     Allow incoming NetBird SSH connections.
+        **Enable Root Login**                Unchecked     Allow ``root`` login over NetBird SSH.
+        **Enable SFTP**                      Unchecked     Enable SFTP file transfers over NetBird SSH.
+        **Enable Local Port Forwarding**     Unchecked     Allow local port forwarding over NetBird SSH.
+        **Enable Remote Port Forwarding**    Unchecked     Allow remote port forwarding over NetBird SSH.
+        **Enable SSH Authentication**        Checked       Require JWT authentication for NetBird SSH connections.
+        ==================================== ============= ============================================================
+
+        .. Warning::
+
+            Built-in SSH bypasses and blocks standard OPNsense SSH for NetBird peers, and port-forwarded connections
+            originate from the firewall itself (potentially bypassing ``pf`` rules). Disabling **Enable SSH
+            Authentication** allows unauthenticated SSH from any reachable peer. Requires ``wt0`` ``pf`` rules allowing
+            inbound TCP to ``NetBird address``.
+
+    .. tab:: Post-Quantum
+
+        ======================================= =======================================================================
+        **Post-Quantum Protection**             **Description**
+        ======================================= =======================================================================
+        **Disabled** *(default)*                Standard WireGuard key exchange.
+        **ML-KEM (permissive, recommended)**    Hybrid **X25519 + ML-KEM-1024** WireGuard pre-shared key exchange
+                                                (experimental; requires NetBird v0.85.0+ on both peers) with fallback
+                                                for peers without ML-KEM.
+        **ML-KEM (strict)**                     Requires ML-KEM on every tunnel; peers without ML-KEM cannot connect.
+        **Rosenpass (permissive, deprecated)**  Deprecated Rosenpass key exchange with non-Rosenpass fallback.
+        **Rosenpass (strict, deprecated)**      Deprecated Rosenpass requiring all peers to run Rosenpass.
+        ======================================= =======================================================================
+
+        .. Note::
+
+            Enable **ML-KEM (strict)** only once every peer OPNsense must reach runs ML-KEM (NetBird Management can
+            also enforce an account-wide minimum). The initial exchange uses Signal (no extra WAN ports needed), while
+            periodic rekeying uses **UDP port 51833** on ``wt0``—ensure ``wt0`` is assigned and ``pf`` allows inbound
+            UDP ``51833`` to ``NetBird address``.
+
+
+-----------------------
 Assigning the Interface
-=======================
+-----------------------
 
-To enable firewalling, NAT, or routing, you need to assign the **wt0** interface.
+Assigning ``wt0`` is required for **OPNsense mode**, for incoming access to services on OPNsense itself (such as the
+Web GUI or Unbound DNS), and when enabling **ML-KEM** or **NetBird Built-in SSH**. It also creates the ``NetBird net``
+and ``NetBird address`` firewall aliases.
 
-1. Go to **Interfaces** → **Assignments**.
-2. Click **+** to open the assignment dialog.
-3. Select ``wt0`` as the **Device**.
-4. Enter a name in the description field (e.g., **Netbird**).
-5. Check **Enabled**.
-6. Optionally, but recommended, check **Lock**.
-7. Do not set any IP address or gateway.
-8. Click **Save**, then **Apply** on the Assignments page.
+.. Warning::
 
-Why Assign ``wt0``?
--------------------
+    Do **not** configure or manage ``wt0`` under :menuselection:`VPN --> WireGuard`; NetBird manages the interface and
+    keys itself.
 
-- Allows **incoming traffic from Netbird peers** (e.g., access to the OPNsense Web UI).
-- Required for **firewalling, NAT, or advanced routing**.
+Once NetBird is connected (so ``wt0`` exists), assign it under :menuselection:`Interfaces --> Assignments`
+(see :doc:`/manual/interfaces`):
 
-Network Address Translation (NAT)
-=================================
+1. Go to :menuselection:`Interfaces --> Assignments` and click **+**.
+2. Check **Enabled** and **Lock** (*Prevent interface removal*), set **Description** to ``NetBird``, and select ``wt0``
+   as **Device**.
+3. Leave **IPv4 Configuration Type** and **IPv6 Configuration Type** set to ``None`` (do not set an IP address or
+   gateway). In **OPNsense mode**, set **MSS** to ``1280`` (or match your configured NetBird **MTU**) to clamp TCP MSS.
+4. Click **Save** in the dialog, then click **Apply** on the Assignments page.
 
-If you want OPNsense to act as an **exit node** for Netbird peers:
 
-1. Go to **Firewall** → **NAT** → **Source NAT (Outbound)**.
-2. Set the mode to **Hybrid Source NAT rule generation**.
-3. Add a rule to **translate traffic from Netbird (``wt0``) to the WAN interface**.
-4. Save and apply changes.
-
+--------------
 Firewall Rules
-==============
+--------------
 
-Firewall rules depend on your use case.  
-However, some considerations:
+Configure rules under :menuselection:`Firewall --> Rules` (see :doc:`/manual/firewall`):
 
-- If **Rosenpass** is enabled, you may need to allow **incoming UDP traffic** on high ports (30,000–65,535).
-- Define rules on the ``wt0`` interface to control peer access.
+- **WAN (direct connections)**: Add a ``Pass`` rule with **Interface (rule)** set to ``WAN``, **Protocol** ``UDP``,
+  **Destination** ``WAN address``, and **Destination Port** ``51820`` (or your configured **WireGuard Port**), then
+  click **Save** and **Apply**. Without this rule, connections fall back to relays. *(Deprecated Rosenpass may also
+  require inbound UDP ports ``30000-65535`` on WAN; ML-KEM requires no extra WAN ports.)*
+- **NetBird interface (NetBird mode)**: To let NetBird's own policies govern access (including connections to OPNsense
+  and ML-KEM key rotation), add a ``Pass`` rule with **Interface (rule)** set to ``NetBird`` allowing ``any`` protocol,
+  source, and destination. If you use narrower ``pf`` rules instead, also allow inbound ``UDP`` port ``51833`` from
+  ``NetBird net`` to ``NetBird address`` when **ML-KEM** is enabled.
+- **NetBird interface (OPNsense mode)**: NetBird management policies are **not** enforced on OPNsense. Add explicit
+  ``Pass`` rules on **Interface (rule)** ``NetBird`` for allowed sources (e.g. ``NetBird net``) and destinations, plus
+  inbound ``UDP`` port ``51833`` to ``NetBird address`` when **ML-KEM** is enabled.
 
-Accessing Logs
-==============
+.. Note::
 
-Netbird logs can be accessed via the Web UI:
+    To use OPNsense as a routing peer or exit node, you must also configure the corresponding **Network** (or **Exit
+    Node** ``0.0.0.0/0``) and an **Access Control Policy** in the NetBird management console.
 
-1. Navigate to **VPN** → **Netbird** → **Log File**.
-2. Use logs to troubleshoot connection or routing issues.
 
-Conclusion
-==========
+----------------------------------
+Network Address Translation (SNAT)
+----------------------------------
 
-The Netbird plugin for OPNsense provides a powerful way to integrate Netbird’s VPN capabilities. 
-By assigning ``wt0``, setting up NAT, and configuring firewall rules, OPNsense can serve as a routing peer 
-or an exit node for Netbird networks.
+- **NetBird mode**: When **Accept Server Routes** (and **Access LAN** for local subnets) is enabled, NetBird's
+  userspace forwarder forwards and masquerades routed and exit-node traffic automatically; no manual Source NAT rule is
+  required.
+- **OPNsense mode (Exit Node)**: To masquerade exit-node traffic leaving WAN (see :doc:`/manual/nat`):
+
+  1. Go to :menuselection:`Firewall --> NAT --> Source NAT`, set **Mode** to ``Hybrid Source NAT rule generation``, and
+     click **Apply**.
+  2. Click **+**, set **Interface** to ``WAN`` and **Source Address** to ``NetBird net`` (or an alias including remote
+     routed subnets), leave **Translate Source IP** empty (*Interface address*), click **Save**, and click **Apply**.
+
+  *(If routed LAN hosts do not use OPNsense as their default gateway, either add a static route for your NetBird subnet
+  via OPNsense or add a similar Source NAT rule on that LAN interface.)*
+
+.. Tip::
+
+    If NetBird clients on internal LANs behind OPNsense fall back to relayed connections due to source-port
+    randomization, add a :menuselection:`Firewall --> NAT --> Source NAT` rule (in ``Hybrid`` mode) on ``WAN`` for
+    ``UDP`` from those internal host(s) with **Static-port** checked (and optionally **Endpoint Independent** checked),
+    apply, clear existing states under :menuselection:`Firewall --> Diagnostics --> States`, and restart the client.
+
+
+-------------------------
+Monitoring, Widget & Logs
+-------------------------
+
+- **Status**: :menuselection:`VPN --> NetBird --> Status` shows daemon and control-plane health alongside a sortable
+  **Peers** table (connection type, ICE candidates, latency, transfer, last handshake, advertised networks, and
+  post-quantum status) with manual **Refresh** and 10-second **Auto-refresh**.
+- **Dashboard Widget**: Add the **NetBird** widget under :menuselection:`Lobby --> Dashboard` (see
+  :doc:`/manual/dashboard`) to display online status, version, FQDN, NetBird IP, Signal, relays, and connected peers.
+- **Logs**: View daemon syslog entries under :menuselection:`VPN --> NetBird --> Log File` (temporarily set **Log
+  Level** to ``debug`` or ``trace`` under **Settings** for deeper troubleshooting).
