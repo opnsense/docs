@@ -378,6 +378,43 @@ It inherits the parameters and serialization limit of :code:`JsonField`.
    This tells the model API to accept structured array input for the field, while its value is stored as a scalar
    Base64-encoded JSON string rather than as child model nodes.
 
+The decoded structure has the following schema, with empty strings for values that have not been set:
+
+.. code-block:: json
+
+    {
+        "created": {
+            "username": "",
+            "time": "",
+            "description": ""
+        },
+        "updated": {
+            "username": "",
+            "time": "",
+            "description": ""
+        },
+        "userdata": {
+            "note": ""
+        }
+    }
+
+:code:`created` records the first call to :code:`update()`, while :code:`updated` records the most recent call.
+Both contain the supplied username and description, plus a Unix timestamp stored as a string with two decimal places.
+:code:`getNodeData()` also adds a :code:`%time` display value in :code:`YYYY-MM-DD HH:MM:SS` format to each populated audit entry.
+This display value is not part of the stored schema.
+
+To change the user note, supply the following structured value for the field (nested under its name in the model API request):
+
+.. code-block:: json
+
+    {
+        "userdata": {
+            "note": "Reason for this configuration change."
+        }
+    }
+
+Supplying :code:`created` or :code:`updated` through this input does not change the audit metadata.
+
 .. csv-table:: JsonAuditField
    :header: "Parameter", "Options", "Default", "Purpose"
    :widths: 30, 20, 20, 40
