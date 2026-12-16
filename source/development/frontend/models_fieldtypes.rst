@@ -26,9 +26,9 @@ All field types inherit the following parameters from :code:`BaseField`, unless 
 
    "default", ":code:`text`", "", "Default value for new attributes"
    "Required", "Y,N", "N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Validation failed.", "Error message on validation failure; most field types override this message as listed below"
+   "ValidationMessage", ":code:`text`", "Validation failed.", "Error message on validation failure. Most field types override this message as listed below"
    "ChangeCase", ":code:`UPPER`, :code:`LOWER`", "", "Convert character case when saving, where the field implementation applies case conversion"
-   "Constraints", ":code:`xml`", "", "Additional validation rules; see :doc:`models_constraints`"
+   "Constraints", ":code:`xml`", "", "Additional validation rules described in :doc:`models_constraints`"
 
 :code:`BaseField` and :code:`BaseListField` are abstract base classes and cannot be used directly as model field types.
 List fields inherit :code:`BlankDesc` (no label configured) and :code:`Multiple` (:code:`N`) from :code:`BaseListField`.
@@ -215,7 +215,7 @@ ContainerField
 ------------------------------------
 
 Group child fields under a single node. Unlike :code:`ArrayField`, this describes one container rather than a list of records.
-Containers have no scalar value or field-specific parameters; configure defaults on their child fields.
+Containers have no scalar value or field-specific parameters. Configure defaults on their child fields.
 The model framework also creates containers for nodes without an explicit type and for individual :code:`ArrayField` records.
 
 
@@ -364,7 +364,7 @@ JsonAuditField
 
 Specialized :code:`JsonField` for creation and update metadata and a user note.
 The :code:`update($username, $description)` method records the username, time, and description in :code:`created` and :code:`updated`.
-Structured input accepts only :code:`userdata.note`; audit metadata is maintained through :code:`update()`.
+Structured input accepts only :code:`userdata.note`. Audit metadata is maintained through :code:`update()`.
 It inherits the parameters and serialization limit of :code:`JsonField`.
 
 .. Hint::
@@ -424,7 +424,7 @@ JsonField
 
 Store JSON as a Base64-encoded string and validate the decoded JSON.
 The :code:`serialize(array $value)` and :code:`deserialize()` methods convert between PHP arrays and the stored representation.
-:code:`serialize()` rejects JSON larger than 1 MiB; this limit is not an XML parameter.
+:code:`serialize()` rejects JSON larger than 1 MiB. This limit is not an XML parameter.
 
 .. csv-table:: JsonField
    :header: "Parameter", "Options", "Default", "Purpose"
@@ -565,9 +565,9 @@ Each named source inside :code:`Model` accepts the following settings:
    :header: "Parameter", "Options", "Default", "Purpose"
    :widths: 30, 20, 20, 40
 
-   "source", ":code:`text`", "", "Model class name in dot notation; required"
-   "items", ":code:`text`", "", "Path to the records in the source model; required"
-   "display", ":code:`text`", "", "Comma separated list of fields to display; required"
+   "source", ":code:`text`", "", "Required model class name in dot notation"
+   "items", ":code:`text`", "", "Required path to the records in the source model"
+   "display", ":code:`text`", "", "Required comma separated list of fields to display"
    "display_format", ":code:`text`", ":code:`%s`", ":code:`vsprintf()` format string"
    "filters", ":code:`xml`", "", "Regex filters per attribute to restrict the source records"
 
@@ -598,7 +598,7 @@ also valid choices.
 
    "default", ":code:`text`", "", "Default value for new attributes"
    "Required", "Y,N", "N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "%s is not a valid source IP address or alias.", "Error message on validation failure; the default includes the current field value"
+   "ValidationMessage", ":code:`text`", "%s is not a valid source IP address or alias.", "Error message on validation failure. The default includes the current field value"
    "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
    "Multiple", "Y,N", "N", "Allow to select multiple options"
 
@@ -712,7 +712,7 @@ List field type to validate if the provided value is a valid protocol name as de
    "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
    "Multiple", "Y,N", "N", "Allow to select multiple options"
    "AddOptions", ":code:`xml`", "", "Add or override protocol options"
-   "ChangeCase", ":code:`UPPER`, :code:`LOWER`", ":code:`UPPER`", "Convert protocol names to this case; any remains lowercase"
+   "ChangeCase", ":code:`UPPER`, :code:`LOWER`", ":code:`UPPER`", "Convert protocol names to this case. The any option remains lowercase"
 
 
 StrictTextField
