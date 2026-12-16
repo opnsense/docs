@@ -61,6 +61,8 @@ advanced fields) and click **Apply**.
         **Option**               **Default**   **Description**
         ======================== ============= ========================================================================
         **Enable**               Unchecked     Enable and start the NetBird service.
+        **Depend on (CARP)**     None          Only run NetBird while this firewall is ``MASTER`` for the selected CARP
+                                               virtual IP. Leave empty on a single firewall.
         **WireGuard Port**       ``51820``     UDP listening port for ``wt0`` (``0`` for automatic selection). Change
                                                this if another WireGuard service uses ``51820``, and allow it inbound
                                                on WAN for direct connections.
@@ -72,7 +74,8 @@ advanced fields) and click **Apply**.
                                                paths (such as internal VLANs or backup WANs).
         **Network Monitor**      Unchecked     *(advanced)* Reconnect automatically when host interfaces or routes
                                                change.
-        **Disable Auto-Connect** Unchecked     *(advanced)* Do not connect automatically when the service starts.
+        **Disable Auto-Connect** Unchecked     *(advanced)* Do not connect automatically when the service starts
+                                               (cannot be enabled when **Depend on (CARP)** is set).
         **Force Relay**          Unchecked     *(advanced)* Force all peer connections through relay servers.
         **Log Level**            ``info``      Syslog level (``fatal``, ``error``, ``warn``, ``info``, ``debug``,
                                                ``trace``).
@@ -177,12 +180,12 @@ and ``NetBird address`` firewall aliases.
     Do **not** configure or manage ``wt0`` under :menuselection:`VPN --> WireGuard`; NetBird manages the interface and
     keys itself.
 
-Once NetBird is connected (so ``wt0`` exists), assign it under :menuselection:`Interfaces --> Assignments`
-(see :doc:`/manual/interfaces`):
+Once NetBird is enabled (which prepares a persistent ``wt0`` tunnel device across reboots and service stops), assign it
+under :menuselection:`Interfaces --> Assignments` (see :doc:`/manual/interfaces`):
 
 1. Go to :menuselection:`Interfaces --> Assignments` and click **+**.
-2. Check **Enabled** and **Lock** (*Prevent interface removal*), set **Description** to ``NetBird``, and select ``wt0``
-   as **Device**.
+2. Check **Enabled** and **Lock** (*Prevent interface removal*), set **Description** to ``NetBird``, and select
+   ``wt0 (NetBird)`` as **Device**.
 3. Leave **IPv4 Configuration Type** and **IPv6 Configuration Type** set to ``None`` (do not set an IP address or
    gateway). In **OPNsense mode**, set **MSS** to ``1280`` (or match your configured NetBird **MTU**) to clamp TCP MSS.
 4. Click **Save** in the dialog, then click **Apply** on the Assignments page.
@@ -196,8 +199,8 @@ Configure rules under :menuselection:`Firewall --> Rules` (see :doc:`/manual/fir
 
 - **WAN (direct connections)**: Add a ``Pass`` rule with **Interface (rule)** set to ``WAN``, **Protocol** ``UDP``,
   **Destination** ``WAN address``, and **Destination Port** ``51820`` (or your configured **WireGuard Port**), then
-  click **Save** and **Apply**. Without this rule, connections fall back to relays. *(Deprecated Rosenpass may also
-  require inbound UDP ports ``30000-65535`` on WAN; ML-KEM requires no extra WAN ports.)*
+  click **Save** and **Apply**. Without this rule, connections fall back to relays. (Deprecated Rosenpass may also
+  require inbound UDP ports ``30000-65535`` on WAN; ML-KEM requires no extra WAN ports.)
 - **NetBird interface (NetBird mode)**: To let NetBird's own policies govern access (including connections to OPNsense
   and ML-KEM key rotation), add a ``Pass`` rule with **Interface (rule)** set to ``NetBird`` allowing ``any`` protocol,
   source, and destination. If you use narrower ``pf`` rules instead, also allow inbound ``UDP`` port ``51833`` from
@@ -226,8 +229,8 @@ Network Address Translation (SNAT)
   2. Click **+**, set **Interface** to ``WAN`` and **Source Address** to ``NetBird net`` (or an alias including remote
      routed subnets), leave **Translate Source IP** empty (*Interface address*), click **Save**, and click **Apply**.
 
-  *(If routed LAN hosts do not use OPNsense as their default gateway, either add a static route for your NetBird subnet
-  via OPNsense or add a similar Source NAT rule on that LAN interface.)*
+  (If routed LAN hosts do not use OPNsense as their default gateway, either add a static route for your NetBird subnet
+  via OPNsense or add a similar Source NAT rule on that LAN interface.)
 
 .. Tip::
 
@@ -235,6 +238,34 @@ Network Address Translation (SNAT)
     randomization, add a :menuselection:`Firewall --> NAT --> Source NAT` rule (in ``Hybrid`` mode) on ``WAN`` for
     ``UDP`` from those internal host(s) with **Static-port** checked (and optionally **Endpoint Independent** checked),
     apply, clear existing states under :menuselection:`Firewall --> Diagnostics --> States`, and restart the client.
+
+
+------------------------
+High Availability (CARP)
+------------------------
+
+In an active/passive :doc:`/manual/hacarp` pair, NetBird can track a CARP virtual IP (:doc:`/manual/firewall_vip`) so
+the daemon only runs on the active ``MASTER`` node and stops automatically on ``BACKUP`` nodes:
+
+1. On **each** firewall independently, enable NetBird under :menuselection:`VPN --> NetBird --> Settings` (leave
+   **Depend on (CARP)** empty initially) and register the node under
+   :menuselection:`VPN --> NetBird --> Authentication` so each node has its own NetBird peer identity. Registration is
+   blocked while a node is held stopped in CARP standby, so register before setting **Depend on (CARP)** or while the
+   node is ``MASTER``.
+2. In the NetBird management console, place both OPNsense peers in the same peer group (or assign both as routing peers
+   for the same **Network** or **Exit Node**) so routes and policies fail over seamlessly.
+3. Under :menuselection:`VPN --> NetBird --> Settings`, select your CARP virtual IP in **Depend on (CARP)** (ensure
+   **Disable Auto-Connect** is unchecked) and click **Apply**.
+4. *(Optional)* To replicate settings from the primary node, enable **NetBird** **and** **Virtual IPs** under
+   :menuselection:`System --> High Availability --> Settings`, then synchronize from
+   :menuselection:`System --> High Availability --> Status`.
+
+.. Note::
+
+    - **Virtual IPs** must be synchronized alongside **NetBird** so the selected CARP virtual IP exists on the backup
+      node; peer authentication keys are not synchronized.
+    - The persistent ``wt0`` device remains present on standby nodes while the daemon is stopped, keeping interface
+      assignments and firewall rules intact on both firewalls.
 
 
 -------------------------
