@@ -18,11 +18,6 @@ This paragraph aims to provide an overview of the types included by default and 
     The xml keyword :code:`Required` can be used to mark a field as being required.
 
 
-The **Default** column describes the value used when a parameter is omitted from the model XML.
-An empty cell means no value is configured (an empty string, :code:`null`, or an empty structure, as applicable).
-Validation messages are shown in English before translation; :code:`%s` is replaced with the invalid value where supported.
-The :code:`default` parameter sets the initial field value and is separate from the defaults of the other parameters.
-
 All field types inherit the following parameters from :code:`BaseField`, unless their implementation overrides the behavior:
 
 .. csv-table:: Common parameters
