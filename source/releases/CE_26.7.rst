@@ -65,7 +65,7 @@ Here are the full patch notes for the initial release:
 * interfaces: add prefix to ifctl for blackhole route in 6rd and 6to4
 * interfaces: remove "up" flag from unconditional IPv4 actions
 * interfaces: check every item of a bulk delete (contributed by Stephen Cox)
-* interfaces: ignore a posted clone name (contributed by Stephen Cox)
+* interfaces: ignore a posted wireless clone name (contributed by Stephen Cox)
 * interfaces: recreate a leftover DCO interface before start (contributed by Patrick Monfette)
 * interfaces: preserve previous interface configuration before reset for console address change (contributed by sunfkkc)
 * firewall: cleanse filter field from URL in live log `[2] <https://github.com/opnsense/core/security/advisories/GHSA-jc2q-xwmc-r3wh>`__ 
@@ -120,7 +120,7 @@ Here are the full patch notes for the initial release:
 * backend: repair template unittests
 * backend: safeguard lock files in /tmp a bit further
 * mvc: HostnameField: fix AsList validation
-* ui: update flag-icos library
+* ui: update flag-icons library
 * plugins: os-caddy 2.2.5 `[4] <https://github.com/opnsense/plugins/blob/stable/26.7/www/caddy/pkg-descr>`__ 
 * plugins: os-wol 2.6 now uses hostwatch dump_full for dual-stack online status in widget (contributed by Alan Flambard)
 * src: tcp: FIN retransmit loop in the TCP BBR stack `[5] <https://www.freebsd.org/security/advisories/FreeBSD-EN-26:33.tcp.asc>`__ 
@@ -151,6 +151,39 @@ Here are the full patch notes for the initial release:
 * ports: suricata now sets divert sockets receive buffer size to 512kb
 * ports: syslog-ng 4.13.0 `[17] <https://github.com/syslog-ng/syslog-ng/releases/tag/syslog-ng-4.13.0>`__ 
 * ports: zstd 1.6.0
+
+Here are the full patch notes for patch release 1:
+
+* system: fix OTP QR rendering on password manager page
+* interfaces: improve status icon logic for network interfaces (contributed by Konstantinos Spartalis)
+* wireguard: set the interface flag before configuring a recreated device (contributed by Bill Flood)
+* ports: unbound 1.26.3 `[18] <https://nlnetlabs.nl/projects/unbound/download/#unbound-1-26-3>`__ 
+
+Here are the full patch notes for patch release 2 `[19] <https://github.com/opnsense/tools/commit/6c0864258a>`__ :
+
+* system: rename rc.subr.d to rc.boot.d to make room for future supervisor changes
+* firewall: flush alias table emptied by a targeted update (contributed by Greelan)
+* firewall: prevent live log TypeError without a field in the URL hash (contributed by Stephen Cox)
+* firmware: removed unsupported -l option in revert from GUI
+* firmware: opnsense-bootstrap: check FreeBSD release compatibility before bootstrapping
+* firmware: opnsense-bootstrap: add in-place upgrade mode for end-of-life installations without crossing FreeBSD ABI boundaries
+* firmware: opnsense-bootstrap: improve bootstrap mode handling and documentation
+* firmware: opnsense-prefetch: propagate signature verification failures
+* firmware: opnsense-revert: preserve package locks unconditionally
+* firmware: opnsense-revert: add support for reverting base and kernel sets
+* firmware: opnsense-update: support independent base and kernel target versions
+* firmware: opnsense-update: add explicit installed and target version queries
+* firmware: opnsense-update: decouple set downloads from the package repository ABI
+* firmware: opnsense-update: fix ABI detection for development versions
+* firmware: opnsense-update: defer signature policy check until set selection
+* firmware: opnsense-update: consistent cleanup of upgrade markers
+* firmware: opnsense-update: add pending packages marker check
+* firmware: opnsense-update: make pending upgrade checks definitive
+* firmware: opnsense-update: suppress implicit base cleanup on upgrades
+* unbound: remove specific search clauses with typos from blocklist search action
+* ui: allow scrolling the compact sidebar on short screens
+* ui: fix tokenizer dropdown reopening on browser focus restoration
+* ports: suricata 8.0.9 `[20] <https://suricata.io/2026/12/15/suricata-8-0-9-released/>`__ 
 
 
 
