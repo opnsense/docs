@@ -4,7 +4,7 @@ Creating Models / Field types
 
 OPNsense comes with a collection of standard field types, which can be used to perform standard field type validations.
 These field types can be found in `/usr/local/opnsense/mvc/app/models/OPNsense/Base/FieldTypes/ <https://github.com/opnsense/core/tree/master/src/opnsense/mvc/app/models/OPNsense/Base/FieldTypes>`__
-and usually decent from the `BaseField` type.
+and usually descend from the `BaseField` type.
 
 This paragraph aims to provide an overview of the types included by default and their use.
 
@@ -16,6 +16,27 @@ This paragraph aims to provide an overview of the types included by default and 
 .. Tip::
 
     The xml keyword :code:`Required` can be used to mark a field as being required.
+
+
+The **Default** column describes the value used when a parameter is omitted from the model XML.
+An empty cell means no value is configured (an empty string, :code:`null`, or an empty structure, as applicable).
+Validation messages are shown in English before translation; :code:`%s` is replaced with the invalid value where supported.
+The :code:`default` parameter sets the initial field value and is separate from the defaults of the other parameters.
+
+All field types inherit the following parameters from :code:`BaseField`, unless their implementation overrides the behavior:
+
+.. csv-table:: Common parameters
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
+
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Validation failed.", "Error message on validation failure; most field types override this message as listed below"
+   "ChangeCase", ":code:`UPPER`, :code:`LOWER`", "", "Convert character case when saving, where the field implementation applies case conversion"
+   "Constraints", ":code:`xml`", "", "Additional validation rules; see :doc:`models_constraints`"
+
+:code:`BaseField` and :code:`BaseListField` are abstract base classes and cannot be used directly as model field types.
+List fields inherit :code:`BlankDesc` (no label configured) and :code:`Multiple` (:code:`N`) from :code:`BaseListField`.
 
 
 ArrayField
@@ -41,14 +62,14 @@ Returns and validates system (user) groups (found in :menuselection:`System --> 
 
 
 .. csv-table:: AuthGroupField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
 
 
 AuthenticationServerField
@@ -57,31 +78,33 @@ AuthenticationServerField
 Select and validate authentication providers, maintained in :menuselection:`System --> Access --> Servers`.
 
 .. csv-table:: AuthenticationServerField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "Filters", "Y,N", "A structure of regex filters per attribute to exclude certain options from the list"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "Filters", ":code:`xml`", "", "A structure of regex filters per attribute to exclude certain options from the list"
+   "Service", ":code:`text`", "", "Limit authentication providers to those supporting this service"
 
 AutoNumberField
 ------------------------------------
 
-An integer sequence, which automatically increments on every new item of the same type in the same level.
+An integer sequence which assigns the first unused number starting at :code:`MinimumValue` among sibling records.
+The generated value overrides the configured :code:`default` when a new record is created.
 
 
 .. csv-table:: AutoNumberField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "MinimumValue", ":code:`int`", "Minimum number also starting point of the sequence"
-   "MaximumValue", ":code:`int`", "Maximum number"
+   "default", ":code:`text`", "Generated sequence number", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid integer value.", "Error message on validation failure"
+   "MinimumValue", ":code:`int`", "1", "Minimum number also starting point of the sequence"
+   "MaximumValue", ":code:`int`", ":code:`PHP_INT_MAX - 1`", "Maximum number"
 
 
 Base64Field
@@ -89,13 +112,33 @@ Base64Field
 Validate if a given string contains a valid base64 decodable value.
 
 .. csv-table:: Base64Field
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "Mask", ":code:`regex`", "Optional validation regex"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid Base64-encoded string.", "Error message on validation failure"
+   "Mask", ":code:`regex`", "", "Optional validation regex"
+   "AllowSpaces", "Y,N", "Y", "Allow spaces or tabs"
+   "AllowNewlines", "Y,N", "Y", "Allow newlines"
+   "AllowSpecial", "Y,N", "Y", "Allow special control characters"
+
+
+BaseSetField
+------------------------------------
+
+Base type for values separated by a configurable delimiter. Provides list handling without additional item validation.
+:code:`CSVListField`, :code:`HostnameField`, :code:`IPPortField`, :code:`MacAddressField`, and :code:`NetworkField` inherit these parameters.
+
+.. csv-table:: BaseSetField
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
+
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Validation failed.", "Error message on validation failure"
+   "AsList", "Y,N", "N", "Field type should return list items"
+   "FieldSeparator", ":code:`text`", ":code:`,`", "Separator character to use"
 
 
 BooleanField
@@ -104,12 +147,12 @@ BooleanField
 Boolean field, where 0 means :code:`false` and 1 is defined as :code:`true`
 
 .. csv-table:: BooleanField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
+   "default", ":code:`text`", "0", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Value should be a boolean (0,1).", "Error message on validation failure"
 
 
 CertificateField
@@ -118,15 +161,15 @@ CertificateField
 Option list with system certificates defined in :menuselection:`System --> Trust`.
 
 .. csv-table:: CertificateField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "Type", ":code:`ca`, :code:`crl`, :code:`cert`", "Type of certificate to select, defaults to :code:`cert`"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Please select a valid certificate from the list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "Type", ":code:`ca`, :code:`crl`, :code:`cert`", ":code:`cert`", "Type of certificate to select, defaults to :code:`cert`"
 
 CSVListField
 ------------------------------------
@@ -134,14 +177,16 @@ CSVListField
 List of (comma) separated values, which can be validated using a regex.
 
 .. csv-table:: CSVListField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "Mask", ":code:`regex`", "Optional validation regex"
-   "MaskPerItem", "Y,N", "Apply regex validation to each item separately"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "List validation error.", "Error message on validation failure"
+   "Mask", ":code:`regex`", "", "Optional validation regex"
+   "MaskPerItem", "Y,N", "N", "Apply regex validation to each item separately"
+   "AsList", "Y,N", "Y", "Field type should return list items"
+   "FieldSeparator", ":code:`text`", ":code:`,`", "Separator character to use"
 
 
 ConfigdActionsField
@@ -159,16 +204,24 @@ only shows actions which have a description.
     </command>
 
 .. csv-table:: ConfigdActionsField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "Filters", "Y,N", "A structure of regex filters per attribute to exclude certain options from the list"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "Filters", ":code:`xml`", "", "A structure of regex filters per attribute to exclude certain options from the list"
 
+
+
+ContainerField
+------------------------------------
+
+Group child fields under a single node. Unlike :code:`ArrayField`, this describes one container rather than a list of records.
+Containers have no scalar value or field-specific parameters; configure defaults on their child fields.
+The model framework also creates containers for nodes without an explicit type and for individual :code:`ArrayField` records.
 
 
 CountryField
@@ -177,15 +230,15 @@ CountryField
 Select and validate countries in the world.
 
 .. csv-table:: CountryField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "AddInverted", "Y,N", "Add 'inverted'/excluded countries to the list, copies country codes prefixes an :code:`!` (e.g. :code:`!NL`)"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "AddInverted", "Y,N", "N", "Add 'inverted'/excluded countries to the list, copies country codes prefixes an :code:`!` (e.g. :code:`!NL`)"
 
 
 DescriptionField
@@ -194,12 +247,16 @@ DescriptionField
 Validate if the input contains a valid description, meaning it should be a string of 1 to 255 characters.
 
 .. csv-table:: DescriptionField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Description should be a string between 1 and 255 characters.", "Error message on validation failure"
+   "AllowSpaces", "Y,N", "Y", "Allow spaces or tabs"
+   "AllowNewlines", "Y,N", "N", "Allow newlines"
+   "AllowSpecial", "Y,N", "N", "Allow special control characters"
+   "Mask", ":code:`regex`", "", "Optional validation regex"
 
 
 EmailField
@@ -208,12 +265,12 @@ EmailField
 Validate if the input contains an email address.
 
 .. csv-table:: EmailField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Email address is invalid.", "Error message on validation failure"
 
 
 HostnameField
@@ -222,19 +279,20 @@ HostnameField
 Check if hostnames are valid, includes the following options:
 
 .. csv-table:: HostnameField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "IpAllowed", "Y,N", "Allow an ip address"
-   "HostWildcardAllowed", "Y,N", "Allow :code:`*` for all hostnames"
-   "FqdnWildcardAllowed", "Y,N", "Allow partial wildcard for fully qualified domain names (e.g. :code:`*.my.top.level.domain`)"
-   "ZoneRootAllowed", "Y,N", "Allow the zone root marker (:code:`@`)"
-   "IsDNSName", "Y,N", "Allow less strict names, used for various dns entries as specified by RFC2181"
-   "AsList", "Y,N", "Field type should return list items"
-   "FieldSeparator", ":code:`text`", "Separator character to use"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "[%s] is not a valid IP address or hostname.", "Error message on validation failure"
+   "IpAllowed", "Y,N", "Y", "Allow an ip address"
+   "HostWildcardAllowed", "Y,N", "N", "Allow :code:`*` for all hostnames"
+   "FqdnWildcardAllowed", "Y,N", "N", "Allow partial wildcard for fully qualified domain names (e.g. :code:`*.my.top.level.domain`)"
+   "ZoneRootAllowed", "Y,N", "N", "Allow the zone root marker (:code:`@`)"
+   "IsDNSName", "Y,N", "N", "Allow less strict names, used for various dns entries as specified by RFC2181"
+   "AsList", "Y,N", "N", "Field type should return list items"
+   "FieldSeparator", ":code:`text`", ":code:`,`", "Separator character to use"
+   "AbsoluteNameAllowed", "Y,N", "Y", "Allow an absolute hostname ending in a dot"
 
 
 IntegerField
@@ -242,15 +300,15 @@ IntegerField
 
 Validate if the input contains an integer value, optionally constrained by minimum and maximum values.
 
-.. csv-table:: EmailField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+.. csv-table:: IntegerField
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "MinimumValue", ":code:`int`", "Minimum number"
-   "MaximumValue", ":code:`int`", "Maximum number"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid integer value.", "Error message on validation failure"
+   "MinimumValue", ":code:`int`", ":code:`PHP_INT_MIN`", "Minimum number"
+   "MaximumValue", ":code:`int`", ":code:`PHP_INT_MAX`", "Maximum number"
 
 
 InterfaceField
@@ -261,17 +319,17 @@ The example below shows a list of non-dhcp active interfaces, for which multiple
 should be. It defaults to :code:`lan`
 
 .. csv-table:: InterfaceField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "Filters", "Y,N", "A structure of regex filters per attribute to exclude certain options from the list"
-   "AddParentDevices", "Y,N", "Add parent devices in the list when not assigned"
-   "AllowDynamic", "Y,N,S", "Allow dynamic (hotplug) interfaces, when set to :code:`S` hotplug interfaces without a static address are ignored"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "Filters", ":code:`xml`", "", "A structure of regex filters per attribute to exclude certain options from the list"
+   "AddParentDevices", "Y,N", "N", "Add parent devices in the list when not assigned"
+   "AllowDynamic", "Y,N,S", "N", "Allow dynamic (hotplug) interfaces, when set to :code:`S` hotplug interfaces without a static address are ignored"
 
 .. code-block:: xml
 
@@ -293,15 +351,56 @@ Validates an IP:port combination (e.g. :code:`192.168.1.1:22`). Can be used to v
 enforce either ipv4 or ipv6 addresses.
 
 .. csv-table:: IPPortField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "AsList", "Y,N", "Field type should return list items"
-   "FieldSeparator", ":code:`text`", "Separator character to use"
-   "AddressFamily", ":code:`ipv4`, :code:`ipv6`", "Which address family to use, blank means ipv4+ipv6"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid IP-port combination.", "Error message on validation failure"
+   "AsList", "Y,N", "N", "Field type should return list items"
+   "FieldSeparator", ":code:`text`", ":code:`,`", "Separator character to use"
+   "AddressFamily", ":code:`ipv4`, :code:`ipv6`", "", "Which address family to use, blank means ipv4+ipv6"
+   "PortOptional", "Y,N", "N", "Allow an address without a port"
+   "HostnameAllowed", "Y,N", "N", "Allow a hostname instead of an IP address"
+
+
+JsonAuditField
+------------------------------------
+
+Specialized :code:`JsonField` for creation and update metadata and a user note.
+The :code:`update($username, $description)` method records the username, time, and description in :code:`created` and :code:`updated`.
+Structured input accepts only :code:`userdata.note`; audit metadata is maintained through :code:`update()`.
+It inherits the parameters and serialization limit of :code:`JsonField`.
+
+.. Hint::
+
+   :code:`JsonAuditField` is special: it implements the :code:`IStructuredInput` marker interface.
+   This tells the model API to accept structured array input for the field, while its value is stored as a scalar
+   Base64-encoded JSON string rather than as child model nodes.
+
+.. csv-table:: JsonAuditField
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
+
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid JSON type.", "Error message on validation failure"
+
+
+JsonField
+------------------------------------
+
+Store JSON as a Base64-encoded string and validate the decoded JSON.
+The :code:`serialize(array $value)` and :code:`deserialize()` methods convert between PHP arrays and the stored representation.
+:code:`serialize()` rejects JSON larger than 1 MiB; this limit is not an XML parameter.
+
+.. csv-table:: JsonField
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
+
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid JSON type.", "Error message on validation failure"
 
 
 JsonKeyValueStoreField
@@ -322,18 +421,20 @@ A construct to validate against a json dataset retrieved via configd, such as
 In which case :code:`syslog list applications` is called to retrieved options, which is valid for 20 seconds (TTL) before fetching again.
 
 .. csv-table:: JsonKeyValueStoreField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "ConfigdPopulateAct", ":code:`text`", "Configd command responsible for the data"
-   "SourceFile", ":code:`text`", "Temporary filename where results are stored"
-   "ConfigdPopulateTTL", ":code:`int`", "Time To Live in seconds"
-   "SortByValue", "Y,N", "Sort by value, default sorts by key"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "ConfigdPopulateAct", ":code:`text`", "", "Configd command responsible for the data"
+   "SourceFile", ":code:`text`", "", "Temporary filename where results are stored"
+   "ConfigdPopulateTTL", ":code:`int`", "3600", "Time To Live in seconds"
+   "SortByValue", "Y,N", "N", "Sort by value, default sorts by key"
+   "SourceField", ":code:`text`", "", "Sibling field whose basename is substituted into the SourceFile pattern"
+   "SelectAll", "Y,N", "N", "Select all available options when the field is empty"
 
 
 LegacyLinkField
@@ -342,7 +443,7 @@ LegacyLinkField
 Read-only pointer to legacy config data, reads (single) property from the legacy configuration and returns its content
 when it exists (:code:`null` if xml item doesn't exist).
 
-The following example would read the enabled property from the config xml, which resides in :code:`<ipsec><enabled>1</enabled></ipsec>`
+The following example would read the enable property from the config xml, which resides in :code:`<ipsec><enable>1</enable></ipsec>`
 
 .. code-block:: xml
 
@@ -358,20 +459,27 @@ The following example would read the enabled property from the config xml, which
       When functionality migrates to mvc, you can switch the type and supply migration code to load the initial values.
 
 
+.. csv-table:: LegacyLinkField
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
+
+   "Source", ":code:`text`", "", "Dot-separated path to the legacy configuration property"
+
+
 MacAddressField
 ------------------------------------
 
 Validate if the given value (or multiple values) is a valid MAC address.
 
 .. csv-table:: MacAddressField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "AsList", "Y,N", "Field type should return list items"
-   "FieldSeparator", ":code:`text`", "Separator character to use"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid MAC address.", "Error message on validation failure"
+   "AsList", "Y,N", "N", "Field type should return list items"
+   "FieldSeparator", ":code:`text`", ":code:`,`", "Separator character to use"
 
 
 ModelRelationField
@@ -407,18 +515,29 @@ To display multiple fields, the :code:`display_format` is required.
     </pipe>
 
 .. csv-table:: ModelRelationField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "display", ":code:`text`", "Comma separated list of fields to display"
-   "display_format", ":code:`text`", ":code:`vsprintf()` format string"
-   "filters",":code:`xml`",":code:`regex` filters to apply on the dataset, name of the tag is the attribute name, content is used for the regex"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "Model", ":code:`xml`", "structure as described in the sample above"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "Model", ":code:`xml`", "", "structure as described in the sample above"
+   "Sorted", "Y,N", "N", "Preserve the order of selected items instead of sorting by label"
+   "DisableCache", "Y,N", "N", "Reload related model data instead of reusing cached model content"
+
+Each named source inside :code:`Model` accepts the following settings:
+
+.. csv-table:: ModelRelationField source settings
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
+
+   "source", ":code:`text`", "", "Model class name in dot notation; required"
+   "items", ":code:`text`", "", "Path to the records in the source model; required"
+   "display", ":code:`text`", "", "Comma separated list of fields to display; required"
+   "display_format", ":code:`text`", ":code:`%s`", ":code:`vsprintf()` format string"
+   "filters", ":code:`xml`", "", "Regex filters per attribute to restrict the source records"
 
 
 NetworkAliasField
@@ -442,13 +561,14 @@ also valid choices.
 
 
 .. csv-table:: NetworkAliasField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "%s is not a valid source IP address or alias.", "Error message on validation failure; the default includes the current field value"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
 
 
 NetworkField
@@ -457,20 +577,19 @@ NetworkField
 Validate if the value is a valid network address (IPv4, IPv6).
 
 .. csv-table:: NetworkField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "Mask", ":code:`regex`", "Optional validation regex"
-   "NetMaskRequired", "Y,N", "Is a netmask required"
-   "NetMaskAllowed", "Y,N", "Is a netmask allowed"
-   "AddressFamily", ":code:`ipv4`, :code:`ipv6`", "Which address family to use, blank means ipv4+ipv6"
-   "FieldSeparator", ":code:`text`", "Separator character to use"
-   "WildcardEnabled", "Y,N", "Allow the use of the :code:`any` clause"
-   "AsList", "Y,N", "Field type should return list items"
-   "Strict", "Y,N", "Disallow the usage of host bits when a netmask is used"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Please specify a valid network segment or IP address.", "Error message on validation failure"
+   "NetMaskRequired", "Y,N", "N", "Is a netmask required"
+   "NetMaskAllowed", "Y,N", "Y", "Is a netmask allowed"
+   "AddressFamily", ":code:`ipv4`, :code:`ipv6`", "", "Which address family to use, blank means ipv4+ipv6"
+   "FieldSeparator", ":code:`text`", ":code:`,`", "Separator character to use"
+   "WildcardEnabled", "Y,N", "Y", "Allow the use of the :code:`any` clause"
+   "AsList", "Y,N", "N", "Field type should return list items"
+   "Strict", "Y,N", "N", "Disallow the usage of host bits when a netmask is used"
 
 NumericField
 ------------------------------------
@@ -479,14 +598,14 @@ Validate input to be of numeric type.
 
 
 .. csv-table:: NumericField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "MinimumValue", ":code:`int`", "Minimum number"
-   "MaximumValue", ":code:`int`", "Maximum number"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid numeric value.", "Error message on validation failure"
+   "MinimumValue", ":code:`number`", "-99999999999999.0", "Minimum number"
+   "MaximumValue", ":code:`number`", "99999999999999.0", "Maximum number"
 
 
 OptionField
@@ -495,15 +614,15 @@ OptionField
 Validate against a static list of options.
 
 .. csv-table:: OptionField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "OptionValues", ":code:`xml`", "Xml structure containing keys and values, when keys should be numeric, the value tag is also supported :code:`<opt1 value='1'>option1</opt1>`"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "OptionValues", ":code:`xml`", "", "Xml structure containing keys and values, when keys should be numeric, the value tag is also supported :code:`<opt1 value='1'>option1</opt1>`"
 
 
 When the list of available options is relatively large, its also possible to nest the options one level, which
@@ -517,7 +636,7 @@ generates :code:`<optgroup>`  clauses in our model. As of 24.1 they can be defin
                <opt1 value='option1'>option 1</opt1>
             </opt1>
             <option_group2>
-               <opt2>option 2</option2>
+               <opt2>option 2</opt2>
             </option_group2>
         </OptionValues>
     </field>
@@ -532,33 +651,36 @@ Check if the input contains a valid port number or (optionally) predefined servi
 
 
 .. csv-table:: PortField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options, when set the type is treated as a list"
-   "EnableWellKnown", "Y,N", "Allow the usage of well known names such as 'http' and 'ssh'"
-   "EnableRanges", "Y,N", "Allow the usage of ranges, such as :code:`80:100`"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Please specify a valid port number (1-65535).", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options, when set the type is treated as a list"
+   "EnableWellKnown", "Y,N", "N", "Allow the usage of well known names such as 'http' and 'ssh'"
+   "EnableRanges", "Y,N", "N", "Allow the usage of ranges, such as :code:`80-100`"
+   "EnableAlias", "Y,N", "N", "Allow firewall aliases of type port"
 
 
 ProtocolField
 ------------------------------------
 
 List field type to validate if the provided value is a valid protocol name as defined by /etc/protocols
-(e.g. TCP, UDP) extended with the :code:`any` option.
+(e.g. TCP, UDP). The :code:`any` option is added when :code:`Required` is :code:`Y`.
 
 .. csv-table:: ProtocolField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "AddOptions", ":code:`xml`", "", "Add or override protocol options"
+   "ChangeCase", ":code:`UPPER`, :code:`LOWER`", ":code:`UPPER`", "Convert protocol names to this case; any remains lowercase"
 
 
 StrictTextField
@@ -602,15 +724,16 @@ Validate regular text using a regex.
 UniqueIdField
 ------------------------------------
 
-Generate unique id numbers.
+Generate unique identifiers using PHP :code:`uniqid()`.
+A new identifier is generated for an empty field when a record is created.
 
 .. csv-table:: UniqueIdField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
+   "default", ":code:`text`", "Generated unique ID when empty", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Validation failed.", "Error message on validation failure"
 
 
 UpdateOnlyTextField
@@ -618,14 +741,17 @@ UpdateOnlyTextField
 
 Write only text fields, can be used to store passwords
 
-.. csv-table:: TextField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+.. csv-table:: UpdateOnlyTextField
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "Mask", ":code:`regex`", "Optional validation regex"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Text does not validate.", "Error message on validation failure"
+   "Mask", ":code:`regex`", "", "Optional validation regex"
+   "AllowSpaces", "Y,N", "Y", "Allow spaces or tabs"
+   "AllowNewlines", "Y,N", "Y", "Allow newlines"
+   "AllowSpecial", "Y,N", "Y", "Allow special control characters"
 
 
 UrlField
@@ -634,12 +760,12 @@ UrlField
 Validate if the input contains a valid URL.
 
 .. csv-table:: UrlField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Invalid URL.", "Error message on validation failure"
 
 
 VirtualIPField
@@ -649,12 +775,13 @@ Select a virtual address defined in :menuselection:`Interfaces -> Virtual IPs ->
 the keys (addresses) are subjected to change.
 
 .. csv-table:: VirtualIPField
-   :header: "Parameter", "Options", "Purpose"
-   :widths: 30, 20, 40
+   :header: "Parameter", "Options", "Default", "Purpose"
+   :widths: 30, 20, 20, 40
 
-   "default", ":code:`text`", "Default value for new attributes"
-   "Required", "Y,N", "Mark field as required"
-   "ValidationMessage", ":code:`text`", "Error message on validation failure"
-   "BlankDesc", ":code:`text`", "Set a label for the empty option"
-   "Multiple", "Y,N", "Allow to select multiple options"
-   "Type", ":code:`text`", "The virtual ip type to select, :code:`*` for all (default)"
+   "default", ":code:`text`", "", "Default value for new attributes"
+   "Required", "Y,N", "N", "Mark field as required"
+   "ValidationMessage", ":code:`text`", "Option [%s] not in list.", "Error message on validation failure"
+   "BlankDesc", ":code:`text`", "", "Set a label for the empty option"
+   "Multiple", "Y,N", "N", "Allow to select multiple options"
+   "Type", ":code:`text`", ":code:`*`", "The virtual ip type to select, :code:`*` for all (default)"
+   "Key", ":code:`legacy`, :code:`mvc`", ":code:`legacy`", "Use the subnet address as key by default, or the UUID when set to mvc"
