@@ -165,11 +165,17 @@ Ubiquiti   UF-RJ45-1G                     10/100/1000Mb
 Vendor     Type                           Speed         Notes
 ========== ============================== ============= =========================
 FS         SFP-10G-T                      10G
-Uptimed    UP-TR-10G-RJ45-CI              1/2.5/5/10G   Will always link at 10G on axgbe,
-                                                        maximum speed is determined by link partner
+Uptimed    UP-TR-10G-RJ45-CI              1/2.5/5/10G   Will always link at 10G on axgbe for speeds
+                                                        above 1G. maximum speed is determined by link partner
 FlexOptix  T.C96.02.KMF                   1/2.5/5/10G   Will always link at 10G on axgbe,
                                                         maximum speed is determined by link partner
 Ubiquiti   UACC-CM-RJ45-MG                2.5/5/10G     Will always link at 10G on axgbe,
+                                                        maximum speed is determined by link partner.
+                                                        Module not compatible with 1G.
+Mikrotik   S+RJ10                         1/2.5/5/10G   Will always link at 10G on axgbe,
+                                                        maximum speed is determined by link partner.
+                                                        Module not compatible with 1G.
+10Gtek     ASF-10G2-T                     1/2.5/5/10G   Will always link at 10G on axgbe,
                                                         maximum speed is determined by link partner.
                                                         Module not compatible with 1G.
 ========== ============================== ============= =========================
