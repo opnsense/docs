@@ -338,15 +338,18 @@ When adding a rule, the following fields are available:
       ========================================= ====================================================================================
 
 
+.. _nat-nptv6:
+
 ------------------------------
 NPTv6
 ------------------------------
 
-Network Prefix Translation, shortened to NPTv6, is used to translate IPv6 addresses. A common usage for this
-is to translate global ("WAN") IPs to local ones. In this regard, it is similar to NAT, although NPTv6 can only be
-used to map addresses one-to-one, unlike NAT which typically translates one external IP to several internal ones.
+Network Prefix Translation (NPTv6) maps one IPv6 prefix to another, for example an internal ULA subnet to a WAN prefix.
+Unlike Source NAT to a single interface address, it preserves a one-to-one mapping between internal and external addresses.
 
-NPTv6 routes are listed at :menuselection:`Firewall --> NAT --> NPTv6`.
+NPTv6 rules are listed at :menuselection:`Firewall --> NAT --> NPTv6`.
+
+For WAN on-link prefixes, see the :ref:`NDP proxy example <ndp-proxy-nptv6>`.
 
 When adding a rule, the following fields are available:
 
@@ -378,11 +381,13 @@ When adding a rule, the following fields are available:
       ========================================= ====================================================================================
       **Internal IPv6 Prefix**                  Enter the internal IPv6 prefix (source) for this network prefix translation.
       **External IPv6 Prefix**                  Enter the external IPv6 prefix (target) for this network prefix translation.
-                                                Leave empty to auto-detect the prefix address using the specified tracking interface
-                                                instead. The prefix size specified for the internal prefix will also be applied to
-                                                the external prefix.
-      **Track interface**                       Use prefix defined on the selected interface instead of the interface this rule
-                                                applies to when target prefix is not provided.
+                                                Leave empty to use the associated interface's prefix in DHCPv6 mode. In SLAAC or static
+                                                IPv6 mode, leave both fields empty to use the rule interface's prefix. The internal
+                                                prefix length is applied to the detected external prefix. Explicit prefixes must have
+                                                matching lengths.
+      **Associated interface**                  Select the interface holding the DHCPv6-derived prefix when the external prefix is empty.
+                                                This may be the rule interface itself if a DHCPv6 prefix ID is configured on it.
+                                                Leave empty in SLAAC or static IPv6 mode.
       ========================================= ====================================================================================
 
    .. tab:: Options

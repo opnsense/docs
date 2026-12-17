@@ -395,6 +395,55 @@ upstream ISP router and downstream clients relearn the router's MAC address.
    Do not forget to add NDP Proxy to `Services` in :menuselection:`System --> High Availability --> Settings` and synchronize.
 
 
+.. _ndp-proxy-nptv6:
+
+NPTv6 with VPNs
+==================================================
+
+NPTv6 can translate a VPN's ULA subnet to WAN's SLAAC on-link /64. The prefix responder handles upstream neighbor discovery
+for translated addresses. This works with any VPN supporting routed IPv6, including WireGuard, OpenVPN and IPsec.
+See :ref:`NPTv6 <nat-nptv6>` for details on prefix translation.
+
+Start with working IPv6 on an Ethernet WAN in ``SLAAC`` mode and a VPN routing IPv6 internet traffic through OPNsense.
+Use a unique ULA /64 for VPN clients, such as ``fd42:1234:5678:1::/64``.
+
+Under :menuselection:`Services --> NDP Proxy --> Settings`, configure:
+
+==============================================  ====================================================================
+**Enable**                                      Checked
+**Upstream interface**                          ``WAN``
+**Respond to prefixes**                         Checked
+==============================================  ====================================================================
+
+Save and apply. Leave **Downstream interfaces** empty for VPN-only use, or keep existing downstream proxy settings.
+The VPN itself does not need a downstream proxy interface.
+
+.. Tip::
+
+   Prefix responding and downstream proxying can be combined. Keep existing downstream interfaces configured and enable
+   **Respond to prefixes** to also handle translated VPN addresses.
+
+Under :menuselection:`Firewall --> NAT --> NPTv6`, add an enabled rule:
+
+==============================================  ====================================================================
+**Interface**                                   ``WAN``
+**Internal IPv6 Prefix**                        ``fd42:1234:5678:1::/64``
+**External IPv6 Prefix**                        Leave empty
+**Associated interface**                        Leave empty
+==============================================  ====================================================================
+
+Save and apply. Leaving both fields empty selects WAN's prefix, using the internal /64 length.
+VPN clients retain their ULA addresses when WAN's prefix changes.
+
+Allow the required IPv6 traffic from the VPN subnet in the VPN firewall rules. Remove any IPv6 Source NAT rule for the same traffic.
+Test from a VPN client and capture on WAN to verify the translated source address.
+
+.. Note::
+
+   NPTv6 uses WAN's first non-link-local IPv6 address, even if deprecated, so an old prefix may remain in use until its address is removed.
+   Prefix responding does not support point-to-point upstreams such as PPPoE.
+
+
 Logging
 ==================================================
 
