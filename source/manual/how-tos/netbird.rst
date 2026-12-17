@@ -44,8 +44,14 @@ Authentication
 
 .. Note::
 
-    Once connected, OPNsense automatically clears the setup key from its configuration (*Registered (key cleared)*); a
-    key is only needed again when re-registering the peer. Use **Disconnect** to bring the tunnel down.
+    Once connected, OPNsense automatically clears the setup key from its configuration (*Registered (key cleared)*).
+    While connected, two actions are available (both ask for confirmation before dropping the tunnel):
+
+    - **Disconnect**: Takes the tunnel offline while preserving the peer's existing registration.
+    - **Connect with new credentials**: Deregisters the firewall from its current NetBird network and
+      registers it again in a single step using the new **Management URL** and **Setup Key** entered on the form,
+      allowing remote network changes without disconnecting first. If the new credentials fail, the firewall remains
+      disconnected because the previous registration was deleted—ensure you have alternative access to OPNsense.
 
 Settings
 --------
