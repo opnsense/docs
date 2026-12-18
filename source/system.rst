@@ -42,3 +42,4 @@ Setup guides
 
    manual/how-tos/two_factor
    manual/how-tos/self-signed-chain
+   manual/how-tos/utmstack
