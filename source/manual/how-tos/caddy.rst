@@ -70,7 +70,7 @@ Option                      Values
 
 In :menuselection:`Firewall --> Rules`, create the same rules with LAN selected as the interface. The WAN rules above are additionally required for external access. Now external and internal clients can connect to Caddy, and `Let's Encrypt` or `ZeroSSL` certificates will be issued automatically. If using a VPN to connect remote clients to the OPNsense, additional firewall rules could be needed.
 
-.. Note:: If you disable ``QUIC`` by removing ``HTTP/3`` in :menuselection:`Services --> Caddy Web Server --> General Settings --> Advanced Settings`, the ``Caddy Reverse Proxy HTTPS`` rule only needs ``TCP`` as protocol.
+.. Note:: If you disable ``QUIC`` by removing ``HTTP/3`` in :menuselection:`Services --> Caddy --> General Settings --> Advanced Settings`, the ``Caddy Reverse Proxy HTTPS`` rule only needs ``TCP`` as protocol.
 
 
 ----------------------
@@ -85,14 +85,14 @@ Creating a Simple Reverse Proxy
 
 .. Attention:: The domain has to be externally resolvable. Create an A-Record on a public DNS server that points your domain to the external IP address of your OPNsense.
 
-Go to :menuselection:`Services --> Caddy Web Server --> General Settings`
+Go to :menuselection:`Services --> Caddy --> General Settings`
 
 * | Check **Enabled** to enable Caddy
 * | Input a valid email address into the `Acme Email` field. This is mandatory to receive automatic `Let's Encrypt` and `ZeroSSL` certificates
 * | `Auto HTTPS` should be set to ``On (default)``
 * | Press **Apply**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * | Press **+** to add a `Domain` as frontend.
 
@@ -107,7 +107,7 @@ Options                        Values
 ============================== =====================================================================
 
 * | Press **Save**
-* | Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Handlers`
+* | Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Handlers`
 * | Press **+** to add a `Handler` that routes the traffic from the frontend to a target upstream service.
 
 ============================== ======================================================================
@@ -137,7 +137,7 @@ Restrict Access to Internal IPs
 
 Since the reverse proxy will accept all connections, restricting access with a firewall rule would impact all domains. `Access Lists` can restrict access per domain. In this example, they are used to restrict access to only internal IPv4 networks, refusing connections from the internet.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> HTTP Access --> Access Lists`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Access --> Access Lists`
 
 * Press **+** to create a new `Access List`
 
@@ -151,7 +151,7 @@ Options                        Values
 
 * Press **Save**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * Edit an existing `Domain` or `Subdomain` and expand the `Access` Tab.
 
@@ -173,7 +173,7 @@ Restrict Access with Basic Auth
 
 Since the reverse proxy will accept all connections, restricting access with a firewall rule would impact all domains. `Basic Auth` will restrict access to one or multiple users.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> HTTP Access --> Basic Auth`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Access --> Basic Auth`
 
 * Press **+** to create a new `User`
 
@@ -181,12 +181,13 @@ Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> HTTP A
 Options                        Values
 ============================== ============================================================
 **User:**                      ``John``
+**Hash Algorithm:**            ``bcrypt``
 **Password:**                  ``RandomPassword``
 ============================== ============================================================
 
-* Press **Save** and create additional `Users` if needed, e.g. ``Sarah``.
+* Press **Save** and create additional `Users` if needed, e.g. ``Sarah``. Users selected together must use the same `Hash Algorithm`.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * Edit an existing `Domain` or `Subdomain` and expand the `Access` Tab.
 
@@ -210,14 +211,14 @@ Now, all anonymous connections have to authenticate with Basic Auth before acces
 Dynamic DNS
 -----------
 
-Go to :menuselection:`Services --> Caddy Web Server --> General Settings --> DNS Provider`
+Go to :menuselection:`Services --> Caddy --> General Settings --> DNS Provider`
 
 * Select `Cloudflare` from the list
 * Input the `API Key`
 * Choose if `DynDns IP Version` should include IPv4 and/or IPv6.
 * Press **Save**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * Edit a domain or subdomain and enable the `Dynamic DNS` checkbox.
 * Press **Save** and **Apply**
@@ -236,7 +237,7 @@ Check the Logfile for the DynDNS updates. Set it to `Informational` and search f
 
     `failed setting DNS record(s) with new IP address(es)","zone":"opn.example.com","error":"expected 1 zone, got 0`
 
-    This means the zone ``opn.example.com @`` does not exist, and the provider expects ``example.com opn`` for the update. You can see the current configuration in :menuselection:`Services --> Caddy Web Server --> Diagnostics --> Caddyfile`.
+    This means the zone ``opn.example.com @`` does not exist, and the provider expects ``example.com opn`` for the update. You can see the current configuration in :menuselection:`Services --> Caddy --> Diagnostics --> Caddyfile`.
 
 
 Wildcard Domain with Subdomains
@@ -246,19 +247,19 @@ Wildcard Domain with Subdomains
 
 .. Note:: If you use :ref:`Dynamic DNS <dynamicdns-opnsense-caddy>`, subdomains are needed due to the way the API updates the DNS Records in hosted zones.
 
-Go to :menuselection:`Services --> Caddy Web Server --> General Settings --> DNS Provider`
+Go to :menuselection:`Services --> Caddy --> General Settings --> DNS Provider`
 
 * Select `Cloudflare` from the list
 * Input the `API Key`
 * Set `Resolvers` to ``1.1.1.1``
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * | Create ``*.example.com`` as domain and activate the `DNS-01 Challenge` checkbox. Alternatively, use a certificate imported or generated in :menuselection:`System --> Trust --> Certificates`. It has to be a wildcard certificate. You could generate one with the os-acme-client plugin.
 * | Create all subdomains in relation to the ``*.example.com`` domain, for example ``foo.example.com`` and ``bar.example.com``.
 * | Check `Dynamic DNS` for the new subdomains, if needed.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Handlers`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Handlers`
 
 * Create a `Handler` with ``*.example.com`` as domain and ``foo.example.com`` as subdomain. Most of the same configuration as with base domains are possible. The subdomain dropdown only shows when a wildcard domain has been configured.
 
@@ -316,7 +317,7 @@ Make sure the chosen domain is externally resolvable. Create an A-Record on a pu
 
 The configured `Domain` must use an ``empty port`` or ``443`` in the GUI, otherwise it can not use the TLS-ALPN-01 challenge for itself. The upstream destination must listen on Port ``80`` and serve ``/.well-known/acme-challenge/``, for the same `Domain` that is configured in Caddy.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * Press **✎** and open an existing `Domain` or `Subdomain` and enable `advanced mode`
 
@@ -410,7 +411,7 @@ Sometimes it is necessary to alter the host header in order to reverse proxy to 
 
 Since Caddy passes the original host header by default (e.g. ``app.external.example.com``), if the upstream destination listens on a different hostname (e.g. ``app.internal.example.com``), it would not be able to serve this request.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * Press **+** to create a new `Domain`
 
@@ -422,7 +423,7 @@ Options                             Values
 
 * Press **Save**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Headers`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Headers`
 
 * Press **+** to create a new `HTTP Header`
 
@@ -436,7 +437,7 @@ Options                             Values
 
 * Press **Save**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Handler`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Handlers`
 
 * Press **+** to create a new `Handler` and open the `Transport` section.
 
@@ -456,12 +457,12 @@ CrowdSec Integration
 
 CrowdSec is a powerful alternative to a WAF. It uses logs to dynamically ban IP addresses of known bad actors. The Caddy plugin is prepared to emit the json logs for this integration.
 
-Go to :menuselection:`Services --> Caddy Web Server --> General Settings --> Log Settings`
+Go to :menuselection:`Services --> Caddy --> General Settings --> Log Settings`
 
 * Enable `Log HTTP Access in JSON Format`
 * Press **Save**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains`
+Go to :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains`
 
 * Open each `Domain` that should be monitored by CrowdSec and open `Access`
 * Enable `HTTP Access Log`
@@ -552,7 +553,7 @@ For higher security demands, there is the option to run Caddy as `www` user and 
 
 Make sure all of the domains have empty ports, or ports above the well-known port range before continuing. There is a validation that will prevent configuring well-known ports when the `www user` is active.
 
-Go to :menuselection:`Services --> Caddy Web Server --> General Settings --> Advanced Settings`
+Go to :menuselection:`Services --> Caddy --> General Settings --> Advanced Settings`
 
 * | Add custom upper `HTTP Port`, e.g. ``8080``
 * | Add custom upper `HTTPS Port`, e.g. ``8443``
@@ -600,7 +601,7 @@ Custom Configuration Files
 * | The Caddyfile has an additional import from the path ``/usr/local/etc/caddy/caddy.d/``. Place custom configuration files inside that adhere to the Caddyfile syntax.
 * | ``*.global`` files will be imported into the ``global block``.
 * | ``*.conf`` files will be imported into the ``site block``.
-* | ``*.layer4global`` and ``*.layer4listener`` files will be imported into their respective ``layer4 directive``.
+* | ``*.layer4global``, ``*.layer4listener`` and ``*.layer4packet`` files will be imported into their respective ``layer4 directive``.
 * | Don't forget to test the custom configuration with ``caddy validate --config /usr/local/etc/caddy/Caddyfile``.
 
 With these imports, the full potential of Caddy can be unlocked. The GUI options will remain focused on the reverse proxy. **There is no OPNsense community support for configurations that have not been created with the offered GUI**. For customized configurations, the Caddy community is the right place to ask.
@@ -615,21 +616,22 @@ Caddy: Layer4 Proxy
 Enable Layer4 Proxy
 -------------------
 
-* | Go to :menuselection:`Services --> Caddy Web Server --> General Settings`
+* | Go to :menuselection:`Services --> Caddy --> General Settings`
 * | Enable the checkbox `Enable Layer4 Proxy`
-* | Press **Apply**, then go to :menuselection:`Services --> Caddy Web Server --> Layer4 Proxy`
+* | Press **Apply**, then go to :menuselection:`Services --> Caddy --> Layer4 Proxy`
 
 
 ------------
 Routing Type
 ------------
 
-The implementation has two different modes for layer4 routes:
+The implementation has three different modes for layer4 routes:
 
-#. ``listener_wrappers`` will match traffic on the default HTTP and HTTPS ports that Caddy listens on. With a Layer 7 matcher, selected protocols can be proxied to an upstream. This can be used to multiplex protocols on the default ports and still use the Reverse Proxy at the same time. The most popular usecase is proxying HTTPS without TLS termination. As default route, all unmatched traffic will be sent to the `Reverse Proxy`.
+#. ``listener_wrappers`` will match TCP traffic on the HTTP and HTTPS ports that Caddy listens on. With a Layer 7 matcher, selected protocols can be proxied to an upstream. This can be used to multiplex protocols on the default ports and still use the Reverse Proxy at the same time. The most popular usecase is proxying HTTPS without TLS termination. As default route, all unmatched traffic will be sent to the `Reverse Proxy`.
+#. ``packet_conn_wrappers`` will match UDP traffic on the HTTP/3 listener. All unmatched traffic will continue to HTTP/3.
 #. ``global`` can match any TCP/UDP traffic on any free local port. Additionally, one or multiple Layer 7 matchers can be created under the same protocol port combination. The sequence can be set manually by changing the sequence number.
 
-Routes for both modes can be used at the same time.
+Routes for all three modes can be used at the same time.
 
 
 ----------------
@@ -638,7 +640,7 @@ Layer 4 Matchers
 
 For the ``global`` routing type, the protocol can be set to either TCP or UDP. A local port must be selected, this port must be free and not used by any other service. Port ranges are not supported.
 
-Any IP traffic that matches the port and protocol can proxied to one or multiple upstreams. If raw Layer 4 traffic should be proxied, select `ANY` as Layer 7 matcher.
+Any IP traffic that matches the port and protocol can be proxied to one or multiple upstreams. If raw Layer 4 traffic should be proxied, select `ANY` as Layer 7 matcher.
 
 
 ----------------
@@ -672,11 +674,11 @@ Configuration Examples
 SSH Multiplexing on HTTPS Port
 ------------------------------
 
-SSH is a raw protocol matcher, it will match all traffic that looks like SSH in the scope of either the ``listener_wrapper``, or a TCP port in ``global``. Host Headers or SNI can not be evaluated since SSH does not send this information.
+SSH is a raw protocol matcher, it will match all traffic that looks like SSH in the scope of either the ``listener_wrappers``, or a TCP port in ``global``. Host Headers or SNI can not be evaluated since SSH does not send this information.
 
 In this example, we want to allow SSH on the default HTTPS port. This will route the SSH traffic to a selected upstream and all unmatched traffic to the `Reverse Proxy`.
 
-* Go to :menuselection:`Services --> Caddy Web Server --> Layer4 Proxy`
+* Go to :menuselection:`Services --> Caddy --> Layer4 Proxy`
 * Press **+** to create a new `Layer4 Route`
 
 =================================== ============================
@@ -699,7 +701,7 @@ TLS (SNI) Multiplexing on HTTPS Port
 
 There is an application with the hostname `app1.example.com` which should not be handled by the `Handlers` of the `Reverse Proxy`. The TLS traffic of this application should be routed directly to an upstream destination without TLS termination.
 
-* Go to :menuselection:`Services --> Caddy Web Server --> Layer4 Proxy`
+* Go to :menuselection:`Services --> Caddy --> Layer4 Proxy`
 * Press **+** to create a new `Layer4 Route`
 
 =================================== ============================
@@ -713,7 +715,7 @@ Options                             Values
 
 * Press **Save** and **Apply**
 
-Caddy listens on the default HTTP and HTTPS ports. All traffic it receives on these or any other listening ports, gets passed to the `listener_wrapper`. Inside this wrapper, the traffic can be inspected on Layer 7, and routing decisions can be made.
+Caddy passes TCP traffic received on its HTTP and HTTPS listeners to ``listener_wrappers``. Inside this wrapper, the traffic can be inspected on Layer 7, and routing decisions can be made.
 
 With the matcher `TLS (SNI)`, the `Client Hello` of the TLS traffic is analyzed. When the `Client Hello` includes `app1.example.com`, the traffic will be matched by the new `Layer4 Route`. The raw `TLS` traffic will be streamed to the chosen upstream socket.
 
@@ -721,7 +723,7 @@ Any other traffic that is not matched by this `Layer4 Route` will be routed to t
 
 .. Tip::
 
-    If there should be TLS termination, configure a domain in :menuselection:`Services --> Caddy Web Server --> Reverse Proxy --> Domains` with a certificate installed for the same SNI that should match in this route.
+    If there should be TLS termination, configure a domain in :menuselection:`Services --> Caddy --> Reverse Proxy --> Domains` with a certificate installed for the same SNI that should match in this route.
     Check **Terminate TLS** in the route, the certificate will be automatically matched.
 
 .. Note:: When `Auto HTTPS` is enabled, all clients will be permanently redirected to HTTPS automatically. If that should not happen, set it to `Disable Redirects`.
@@ -734,7 +736,7 @@ Inverting the TLS (SNI) matcher can route all unmatched traffic, for example to 
 
 .. Attention:: If you create additional routes, e.g., for SSH, make sure to use the sequence number to generate them before this route.
 
-* Go to :menuselection:`Services --> Caddy Web Server --> Layer4 Proxy`
+* Go to :menuselection:`Services --> Caddy --> Layer4 Proxy`
 * Press **+** to create a new `Layer4 Route`
 * Enable the `advanced mode` toggle
 
@@ -767,7 +769,7 @@ Proxy TCP/UDP on Layer 4
 
 We have an application that should receive all TCP/UDP traffic directed at port 5060.
 
-* Go to :menuselection:`Services --> Caddy Web Server --> Layer4 Proxy`
+* Go to :menuselection:`Services --> Caddy --> Layer4 Proxy`
 * Press **+** to create a new `Layer4 Route`
 * Enable the `advanced mode` toggle
 
@@ -805,7 +807,7 @@ We have a DNS server that hosts one of our DNS zones. We want to allow Wireguard
 
 .. Note:: The sequence is optional, but it can influence the processing order of created rules.
 
-* Go to :menuselection:`Services --> Caddy Web Server --> Layer4 Proxy`
+* Go to :menuselection:`Services --> Caddy --> Layer4 Proxy`
 * Press **+** to create a new `Layer4 Route`
 * Enable the `advanced mode` toggle
 
@@ -859,7 +861,7 @@ FAQ
 * | `Let's Encrypt` or `ZeroSSL` can not be explicitly chosen. Caddy automatically issues one of these options, determined by speed and availability. These certificates can be found in ``/var/db/caddy/data/caddy/certificates``.
 * | When an `Upstream Destination` only supports TLS connections, yet does not offer a valid certificate, enable ``TLS Insecure Skip Verify`` in a `Handler` to mitigate connection problems.
 * | Caddy upgrades all connections automatically from HTTP to HTTPS. When cookies do not have the ``secure`` flag set by the application serving them, they can still be transmitted unencrypted before the connection is upgraded. If these cookies contain very sensitive information, it might be a good choice to close port 80.
-* | There is optional Layer4 TCP/UDP routing support. In the scope of this plugin, only traffic that looks like TLS and has SNI can be routed. The `HTTP App` and `Layer4 App` can work together at the same time.
+* | There is optional Layer4 TCP/UDP routing support, including raw traffic with the `ANY` matcher. The `HTTP App` and `Layer4 App` can work together at the same time.
 * | There is no WAF (Web Application Firewall) support in this plugin. For a business grade Reverse Proxy with WAF functionality, use ``os-OPNWAF``.
 
 
@@ -927,12 +929,12 @@ This section explains how to obtain the required files to get help from the `Cad
 
 1. Change the global Log Level to `DEBUG`. This will log `everything` the ``reverse_proxy`` directive handles.
 
-Go to :menuselection:`Services --> Caddy Web Server --> General Settings --> Log Settings`
+Go to :menuselection:`Services --> Caddy --> General Settings --> Log Settings`
 
 * Set the `Log Level` to `DEBUG`
 * Press **Apply**
 
-Go to :menuselection:`Services --> Caddy Web Server --> Log File`
+Go to :menuselection:`Services --> Caddy --> Log File`
 
 * Change the dropdown from `INFORMATIONAL` to `DEBUG`
 
@@ -940,7 +942,7 @@ Now the ``reverse_proxy`` debug logs will be visible and can be downloaded.
 
 2. Validate and download the Caddyfile.
 
-Go to :menuselection:`Services --> Caddy Web Server --> Diagnostics --> Caddyfile`
+Go to :menuselection:`Services --> Caddy --> Diagnostics --> Caddyfile`
 
 * | Press the `Validate Caddyfile` button to make sure the current Caddyfile is valid. Refresh the page afterwards to ensure the Caddyfile is correctly formatted.
 * | Press the `Download` button to get this current Caddyfile.
