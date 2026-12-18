@@ -15,6 +15,8 @@ If a VLAN trunk is connected, any VLAN tagged frames will be bridged transparent
 This setup can be used to filter via firewall rules and use IDS/IPS to inspect all packets
 via a netmap driver.
 
+For a numbered bridge, see :doc:`lan_bridge`.
+
 For more information on Filtering Bridged on FreeBSD, see
 `filtering-bridges <https://www.freebsd.org/doc/en/articles/filtering-bridges/article.html>`__
 
