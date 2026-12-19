@@ -66,9 +66,6 @@ Here are the full patch notes:
 * services: fix a missing dependency for the DHCPv6 service probing
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 16.1.19 (July 21, 2016)
 --------------------------------------------------------------------------
@@ -304,9 +301,6 @@ And here are the patch notes for 16.7 BETA:
 * gateways/routes: fix for far gateway setups
 * overall: add stacked-to-horizontal feature for input forms
 
-
-Stay safe,
-Your OPNsense team
 
 --------------------------------------------------------------------------
 16.1.14 (May 18, 2016)

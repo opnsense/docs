@@ -974,9 +974,6 @@ Here are the full patch notes:
 * wizard: restrict to validating only IPv4 addresses
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 23.7.r2 (July 24, 2023)
 --------------------------------------------------------------------------

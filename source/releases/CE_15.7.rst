@@ -643,9 +643,6 @@ Here are the full patch notes:
 * ipsec: fixed missing redirect after apply
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 15.7.12 (September 12, 2015)
 --------------------------------------------------------------------------
@@ -791,9 +788,6 @@ These are the full patch notes:
 * ipsec: reworked all configuration pages
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 15.7.8 (August 12, 2015)
 --------------------------------------------------------------------------
@@ -863,9 +857,6 @@ Here are the full patch notes:
 * menu: added logout option to user menu
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 15.7.6 (July 31, 2015)
 --------------------------------------------------------------------------
@@ -912,9 +903,6 @@ full patch notes:
 * crash reporter: 200 reports helped to identify and fix 23 unique issues
 * crash reporter: add dmesg.boot to files to be submitted
 
-
-Stay safe,
-Your OPNsense team
 
 --------------------------------------------------------------------------
 15.7.4 (July 24, 2015)

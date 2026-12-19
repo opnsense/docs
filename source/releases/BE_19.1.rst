@@ -801,9 +801,6 @@ These are the changes in detail:
 * ports: flowd Python bindings runtime fix
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 19.1.r1 (January 21, 2019)
 --------------------------------------------------------------------------

@@ -839,9 +839,6 @@ Here are the full patch notes:
 * ui: handle HTTP 500 error gracefully in MVC pages
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 22.7.r1 (July 13, 2022)
 --------------------------------------------------------------------------

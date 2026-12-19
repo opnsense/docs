@@ -28,10 +28,6 @@ fixes and security patches will be released when available.
 
 We are looking forward to welcome you in the OPNsense community.
 
-Because Open makes Sense!
-
-The OPNsense core team
-
 
 
 
@@ -166,9 +162,6 @@ Here are the full patch notes:
 * captive portal: apply PSR2 coding style to GUI pages
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 15.1.11.2 (June 03, 2015)
 --------------------------------------------------------------------------
@@ -195,9 +188,6 @@ are the full patch notes:
 The packages for OpenSSL and LibreSSL are up and can be applied via the
 GUI or console firmware upgrade.
 
-
-Stay safe,
-Your OPNsense team
 
 --------------------------------------------------------------------------
 15.1.11.1 (May 23, 2015)
@@ -247,9 +237,6 @@ to 15.1.11.1 can be found here:
 
 https://forum.opnsense.org/index.php?topic=78.0
 
-
-Stay safe,
-Your OPNsense team
 
 --------------------------------------------------------------------------
 15.1.11 (May 22, 2015)
@@ -385,9 +372,6 @@ know whether this brings you back to normal.
 Both LibreSSL and OpenSSL are available as of now!
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 15.1.10 (May 04, 2015)
 --------------------------------------------------------------------------
@@ -494,9 +478,6 @@ Last but not least, checksums are:
     # MD5 (OPNsense-15.1.10-vga-i386.img.bz2) = 5ec2c602a8e3f31ad78c2f63c2d266b9
 
 
-May the force be with you,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 15.1.9.2 (April 22, 2015)
 --------------------------------------------------------------------------
@@ -576,9 +557,6 @@ download 15.1.9 from a mirror and upgrade with a few simple clicks:
 
 https://opnsense.org/download/
 
-
-Stay safe out there,
-Your OPNsense team
 
 --------------------------------------------------------------------------
 15.1.9 (April 10, 2015)
@@ -706,9 +684,6 @@ unnecessary hiccups:
 
 https://opnsense.org/download/
 
-
-Stay safe,
-Your OPNsense team
 
 --------------------------------------------------------------------------
 15.1.8.3 (March 30, 2015)
@@ -872,9 +847,6 @@ updated through the GUI after installation:
 https://sourceforge.net/projects/opnsense/files/15.1.7/
 
 
-Stay safe,
-The OPNsense team
-
 --------------------------------------------------------------------------
 15.1.7.1 (March 07, 2015)
 --------------------------------------------------------------------------
@@ -919,9 +891,6 @@ and apply this update afterwards using the firmware update in the GUI:
 
 https://sourceforge.net/projects/opnsense/
 
-
-Stay safe,
-The OPNsense team
 
 --------------------------------------------------------------------------
 15.1.7 (February 28, 2015)
@@ -1103,9 +1072,6 @@ All upgrade methods are viable.  The images can be found here:
 
 https://sourceforge.net/projects/opnsense/files/15.1.5/
 
-Upgrade responsibly (swiftly that is),
-The OPNsense team
-
 --------------------------------------------------------------------------
 15.1.4 (January 31, 2015)
 --------------------------------------------------------------------------
@@ -1160,6 +1126,7 @@ Firmware upgrade via the GUI is feasible, images can be found here as well:
 https://sourceforge.net/projects/opnsense/files/
 
 We are actively looking for feedback of your upgrade experiences.
+
 
 --------------------------------------------------------------------------
 15.1.2 (January 18, 2015)
@@ -1222,7 +1189,6 @@ patch release.  Here is the full changelog:
 
 Download `[1] <http://opnsense.org/download/>`__  and use it now!
 
-Because Open makes Sense!
 
 --------------------------------------------------------------------------
 15.1 (January 02, 2015)
@@ -1253,4 +1219,3 @@ fixes and security patches will be released when available.
 
 We are looking forward to welcome you in the OPNsense community.
 
-Because Open makes Sense!

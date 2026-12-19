@@ -30,7 +30,6 @@ capable mirror providers are as follows:
 https://opnsense.c0urier.net/releases/17.1/ (Europe)
 http://mirrors.nycbug.org/pub/opnsense/releases/17.1/ (US East Coast)
 http://mirror.sfo12.us.leaseweb.net/opnsense/releases/17.1/ (US West Coast)
-
 https://opnsense.org/download/ (full mirror list)
 
 
@@ -690,7 +689,6 @@ capable mirror providers are as follows:
 https://opnsense.c0urier.net/releases/17.1/ (Europe)
 http://mirrors.nycbug.org/pub/opnsense/releases/17.1/ (US East Coast)
 http://mirror.sfo12.us.leaseweb.net/opnsense/releases/17.1/ (US West Coast)
-
 https://opnsense.org/download/ (full mirror list)
 
 Here is the list of major features that have been worked on since 16.7 was

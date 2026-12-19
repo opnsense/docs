@@ -1196,9 +1196,6 @@ Migration notes, known issues and limitations:
 Please let us know about your experience!
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 26.1.r1 (January 22, 2026)
 --------------------------------------------------------------------------

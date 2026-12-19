@@ -1073,9 +1073,6 @@ Migration notes, known issues and limitations:
 * Moved IPsec legacy to plugins as a first step to deprecation.
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 25.7.r1 (July 14, 2025)
 --------------------------------------------------------------------------

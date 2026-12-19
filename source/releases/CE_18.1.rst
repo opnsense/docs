@@ -127,9 +127,6 @@ Here is the full list of changes:
 * plugins: os-web-proxy-sso UI fixes (contributed by Smart-Soft)
 
 
-Stay safe,
-Your OPNsense team
-
 --------------------------------------------------------------------------
 18.1.11 (July 02, 2018)
 --------------------------------------------------------------------------
