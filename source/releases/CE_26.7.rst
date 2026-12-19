@@ -185,6 +185,9 @@ Here are the full patch notes for patch release 2 `[19] <https://github.com/opns
 * ui: fix tokenizer dropdown reopening on browser focus restoration
 * ports: suricata 8.0.9 `[20] <https://suricata.io/2026/12/15/suricata-8-0-9-released/>`__ 
 
+Here are the full patch notes for patch release 3 `[21] <https://github.com/opnsense/tools/commit/6a543e7687>`__  `[22] <https://github.com/opnsense/tools/commit/4ee76d6b3c>`__ :
+
+* ports: php 8.5.14 `[23] <https://www.php.net/ChangeLog-8.php#8.5.14>`__ 
 
 
 --------------------------------------------------------------------------
@@ -1321,7 +1324,6 @@ The public key for the 26.7 series is:
     # -----END PUBLIC KEY-----
 
 
-Stay safe,
 .. code-block::
 
     # SHA256 (OPNsense-26.7-dvd-amd64.iso.bz2) = 95cafedda6d5b22ce832e249dc2309110fbee19f813ad78cf28bb3d387186bfb

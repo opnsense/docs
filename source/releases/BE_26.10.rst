@@ -233,6 +233,16 @@ Here are the full patch notes for the initial release:
 * ports: vectorscan 5.4.14 `[36] <https://github.com/VectorCamp/vectorscan/releases/tag/vectorscan/5.4.14>`__ 
 * ports: zstd 1.6.0
 
+Here are the full patch notes for patch release 1:
+
+* system: rename rc.subr.d to rc.boot.d to make room for future supervisor changes
+* system: fix OTP QR rendering on password manager page
+* firewall: prevent live log TypeError without a field in the URL hash (contributed by Stephen Cox)
+* firewall: flush alias table emptied by a targeted update (contributed by Greelan)
+* firmware: removed unsupported -l option in revert from GUI
+* ports: php 8.5.14 `[37] <https://www.php.net/ChangeLog-8.php#8.5.14>`__ 
+* ports: suricata 8.0.9 `[38] <https://suricata.io/2026/12/15/suricata-8-0-9-released/>`__ 
+
 
 
 --------------------------------------------------------------------------
