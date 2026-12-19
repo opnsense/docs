@@ -67,8 +67,9 @@ def parse_change_log(payload, this_version, links):
         #
         for token in re.findall(r'(\[[0-9]{1,2}\])', line):
             all_tokens.add(token)
-        if idx < 3 and line.find('@') > -1:
-            result["release_date"] = line.split('@')[1].strip()
+        if line.startswith('@'):
+            if ':' not in line:
+                result["release_date"] = line[1:].strip()
         elif first_line is False and line.strip() != "":
             # strip tag line
             first_line = idx
