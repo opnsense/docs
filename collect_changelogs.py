@@ -57,6 +57,8 @@ def parse_change_log(payload, this_version, links):
     all_token_links = dict()
     first_line = False
     prelude_line = this_version.count(".") == 1
+    # strip the trailer, preserving the reference separator
+    payload = re.sub(r'\n\n\S[^\n]*\n\S[^\n]*(?=\n\n--(?:\n|\Z)|\n*\Z)', '', payload, count=1)
     lines = payload.split("\n")
     for idx, line in enumerate(lines):
         content_line = None
@@ -70,14 +72,14 @@ def parse_change_log(payload, this_version, links):
         if line.startswith('@'):
             if ':' not in line:
                 result["release_date"] = line[1:].strip()
+        elif line.startswith('--'):
+            # skip comments and reference separator
+            continue
         elif first_line is False and line.strip() != "":
-            # strip tag line
-            first_line = idx
-            if line.find('OPNsense') > -1:
+            # omit a single-line opening paragraph
+            first_line = True
+            if idx + 1 < len(lines) and lines[idx+1].strip() != "":
                 content_line = line
-        elif line == '--':
-            # chop tagine
-            del result['content'][-3:]
         elif line.startswith('o '):
             content_line = "*%s" % line[1:] # bullet list
         elif line.startswith('# '):
@@ -97,11 +99,10 @@ def parse_change_log(payload, this_version, links):
             if prelude_line:
                 result['prelude'].append(content_line)
 
-        # prelude exit
-        if prelude_line and line.find('https://opnsense.org/download/') > -1:
-            prelude_line = False
-        elif prelude_line and line.find('https://downloads.opnsense.com') > -1: # BE
-            prelude_line = False
+        # prelude ends at the end of the download link paragraph
+        if prelude_line and re.match(r'^(?:o (?:.*: )?)?https?://\S+(?: \([^)]*\))?$', line):
+            if idx + 1 == len(lines) or lines[idx+1].strip() == "":
+                prelude_line = False
 
     result["content"] = "\n".join(result["content"])
     result["prelude"] = "\n".join(result["prelude"])
