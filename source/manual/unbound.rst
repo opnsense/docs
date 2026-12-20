@@ -362,6 +362,8 @@ Blocklist.site                        https://github.com/blocklistproject/Lists
 EasyList                              https://v.firebog.net/hosts/Easylist.txt
 Easyprivacy                           https://v.firebog.net/hosts/Easyprivacy.txt
 YoYo List                             https://pgl.yoyo.org/adservers/
+NetAPI - Compromised Domains          https://netapi.com/compromised-urls/
+NetAPI - Adult Websites               https://netapi.com/list-of-adult-websites/
 hagezi - [multiple lists]             https://github.com/hagezi/dns-blocklists
 ====================================  ===============================================================================
 
