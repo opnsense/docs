@@ -132,7 +132,7 @@ Action                               :code:`Block`                              
 Interface                            :code:`LAN`                                    Traffic on the LAN interface
 TCP/IP Version                       :code:`IPV4/IPV6`                              Both protocols are supported
 Direction                            :code:`in`                                     By default we filter on inbound traffic
-Destination                          :code:`__qfeeds_malware_ip`                    The QFeeds offered malware locations
+Destination                          :code:`__qfeeds_malware_ip`                    Malware locations provided by Q-Feeds
 Logging                              :code:`checked`                                With logging enabled, you can track offenders
 ==================================== ============================================== ===================================================
 
@@ -142,17 +142,17 @@ From WAN:
 Parameter                            Value                                          Short description
 ==================================== ============================================== ===================================================
 Action                               :code:`Block`                                  Drop packets silently
-Interface                            :code:`WAN`                                    Traffic on the LAN interface
+Interface                            :code:`WAN`                                    Traffic on the WAN interface
 TCP/IP Version                       :code:`IPV4/IPV6`                              Both protocols are supported
 Direction                            :code:`in`                                     By default we filter on inbound traffic
-Source                               :code:`__qfeeds_malware_ip`                    The QFeeds offered malware locations
+Source                               :code:`__qfeeds_malware_ip`                    Malware locations provided by Q-Feeds
 Logging                              :code:`checked`                                With logging enabled, you can track offenders
 ==================================== ============================================== ===================================================
 
 
 .. Note::
 
-    Only non default rule settings which are offered in the tables above. More information about using firewall rules and aliases
+    The tables above only list settings that differ from the rule defaults. More information about using firewall rules and aliases
     can be found in the :doc:`Firewall </firewall>` section.
 
 --------------------------------------
