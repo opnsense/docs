@@ -167,6 +167,8 @@ Paranoia Level                   A paranoia level of 1 is default. In this level
 Allowed HTTP Verbs               Leave empty to use the default HTTP Verbs. Choosing one or more items here will overwrite
                                  the default globally. If there are WebDAV servers, adjusting these Verbs
                                  can be mandatory with methods like PROPPATCH or PROPFIND.
+Audit Log Parts                  Choose which sections to include in ModSecurity audit logs.
+                                 Request bodies are omitted by default because they may contain passwords or other secrets.
 Request Body Limit Action        What to do if the request body size is above the configured limit. The default is Reject.
                                  Keep in mind that this setting will automatically be set to ProcessPartial when using DetectionOnly mode.
 Request Body Limit               Maximum request body size in bytes we will accept for buffering. If you support file uploads
@@ -195,7 +197,7 @@ which defines the virtual servers.
 Option                           Description
 ================================ ========================================================================================
 Enabled                          Enable this virtual server.
-LogLevel                         (advanced mode) Log verbosity level
+LogLevel                         Log verbosity level
 ServerName                       Fully qualified hostname for this server.
 Port                             Port number this vhost will listen on, can easily be combined with firewall nat rules
                                  to map traffic to non standard ports when origination from remote destinations.
@@ -206,11 +208,17 @@ Description                      User friendly description for this vhost (optio
 Enable ACME                      Enable the ACME protocol to automatically provision certificates using Let's Encrypt,
                                  when set will ignore the selected certificate (and enable SSL on this virtual server).
 Certificate                      When using a certificate available in the system trust store, select it here.
-SSL Proxy check peer             This directive configures host name checking for server certificates when mod_ssl is
+Verify backend TLS trust         Verify backend TLS certificates against the system trust store.
+                                 Disabled by default. Includes system and local certificate authorities.
+Verify depth for backend TLS     Maximum number of intermediate CA certificates allowed when verifying
+                                 backend TLS certificates. Defaults to 1 and applies only when backend TLS trust verification is enabled.
+Verify Proxy Certificates        This directive configures host name checking for server certificates when mod_ssl is
                                  acting as an SSL client. The check will succeed if the host name from the request URI
                                  matches one of the CN attribute(s) of the certificate's subject, or matches the
                                  subjectAltName extension. If the check fails, the SSL request is aborted and a 502
                                  status code (Bad Gateway) is returned.
+Verify Proxy Expiration          Check the backend TLS certificate's expiration date.
+                                 An expired certificate causes the request to fail with 502 (Bad Gateway).
 **Client Auth**
 CA for client auth               Require a client certificate signed by the provided authority before allowing
                                  a connection.
@@ -231,9 +239,11 @@ OIDC HTTP Timeout Long           Timeout in seconds for long duration HTTP calls
                                  complete and is used for most requests to remote endpoints.
 OIDC Pass Claims As              Select how claims should be passed from the virtual server to the location. The default sends them as headers.
 **Security**
+Headers                          Select response header rules for this virtual server. Rules are created in the `Headers` tab.
 Header Security                  Header security, by default several privacy and security related headers are set,
                                  in some cases (old applications for example) you might want to disable
                                  sending default headers to clients. HSTS can be disabled here if necessary.
+                                 To replace the preset, turn this off and select your response header rules under `Headers`.
 TLS Security profile             TLS security profile as documented by
                                  `Mozilla <https://wiki.mozilla.org/Security/Server_Side_TLS>`__
 Disable Security Rules by ID     Select one or multiple Web Protection rules to disable via their IDs. This can help to
@@ -300,14 +310,14 @@ Description                      User friendly description for this location
 **Proxy Options**
 OIDC Auth Required               Require OpenID Connect authentication for this location if a provider has been selected
                                  in the virtual server.
-OIDC Claims                      Select claims that must match for authorization. Multiple claims will be evaluated via OR operator.
+OIDC Claims                      Select claims that must match for authorization. Multiple claims will be evaluated via ``or`` operator.
                                  The default "valid-user" will allow access for any authenticated user in your OIDC scope.
 **Proxy Options**
 TLS header passthrough           Select which headers to passthrough to the client, all headers will be prefixed with
                                  X- to distinct them more easily from the applications perspective. The original headers
                                  use underscores (_) these will be replaced for minus (-) signs to prevent applications
                                  dropping them.
-Request Headers                  Select how headers should be processed in the request from this location to the destination
+Headers                          Select request or response header rules for this location.
 Preserve Host                    When enabled, this option will pass the Host: line from the incoming request to the
                                  proxied host, instead of the hostname specified in the location. This option should
                                  normally be turned Off. It is mostly useful in special configurations like proxied mass
@@ -527,7 +537,7 @@ The finished configuration should look like this:
         ServerName                       ``mail.example.com``
         **Trust**
         Enable ACME                      ``X``
-        SSL Proxy check peer             ``X``
+        Verify Proxy Certificates        ``X``
         **Security**
         Header Security                  Off / compatibility mode
         TLS Security profile             Intermediate
@@ -558,7 +568,7 @@ The finished configuration should look like this:
         ServerName                       ``autodiscover.example.com``
         **Trust**
         Enable ACME                      ``X``
-        SSL Proxy check peer             ``X``
+        Verify Proxy Certificates        ``X``
         **Security**
         Header Security                  Off / compatibility mode
         TLS Security profile             Intermediate
@@ -651,33 +661,69 @@ Rejecting can improve security, yet will make large files fail completely if the
     disable the rule: :code:`920440 (URL file extension is restricted by policy)`
 
 
-Request Headers
+Headers
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-In some cases it is a requirement to manipulate request headers. 
-The `Request Header Directive` can add, merge, change or remove HTTP request headers.
-
-In our example, we unset the ``Accept-Encoding`` header to potentially prevent BREACH attacks.
-
-Go to :menuselection:`Firewall --> Web Application --> Gateways --> Request Headers` and create a new header:
+Use :menuselection:`Firewall --> Web Application --> Gateways --> Headers` to create reusable rules for modifying
+HTTP request and response headers.
 
 ================================ ========================================================================================
 Option                           Description
 ================================ ========================================================================================
-Type                             ``Unset``
-Header                           ``Accept-Encoding``
-Value                            (leave this empty)
+Target                           Choose `Request`, `Response`, or `Response (always)`.
+Type                             Choose how to handle the header: add, append, merge, set, setifempty, or unset.
+Header                           The HTTP header name.
+Value                            The header value. Leave empty for unset.
+Description                      An optional description of the rule.
 ================================ ========================================================================================
 
-Afterwards, go to an existing location in :menuselection:`Firewall --> Web Application --> Gateways --> Virtual Servers`
-and select it in `(Proxy Options) Request Headers`.
+The target determines where the header is modified:
 
-After applying the configuration, the header will be unset from all requests of this location to the `Remote destinations`.
+* `Request` modifies headers sent to the backend.
+* `Response` modifies headers in Apache's normal response header table.
+* `Response (always)` uses the separate response header table also used for locally generated errors and redirects.
+  These headers also persist across internal redirects, such as custom error pages.
 
-.. Tip::
+`Response (always)` does not include every header from the normal table. Choose the target according to the source
+of the header being modified. Using both tables for the same header can produce duplicate values.
 
-    More information about the available request header types can be found here:
-    https://httpd.apache.org/docs/current/mod/mod_headers.html#requestheader
+Attach rules using the `Headers` field of a location or virtual server in
+:menuselection:`Firewall --> Web Application --> Gateways --> Virtual Servers`.
+Locations accept request and response rules. Virtual servers offer only the two response targets.
+
+Request header example
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+To remove the ``Accept-Encoding`` header from requests sent to a backend, create this rule:
+
+================================ ========================================================================================
+Option                           Value
+================================ ========================================================================================
+Target                           Request
+Type                             unset
+Header                           ``Accept-Encoding``
+Value                            (leave empty)
+================================ ========================================================================================
+
+Select the rule under `(Proxy Options) Headers` in the location and apply the configuration.
+
+Custom security headers
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+To send a custom security header to clients, including on locally generated error responses, create this rule:
+
+================================ ========================================================================================
+Option                           Value
+================================ ========================================================================================
+Target                           Response (always)
+Type                             set
+Header                           ``X-Content-Type-Options``
+Value                            ``nosniff``
+================================ ========================================================================================
+
+Select the rule under `(Security) Headers` in the virtual server and apply the configuration.
+To replace the built-in security header preset with your own rules, set `Header Security` to `Off / compatibility mode`
+and select the response header rules you want to send. The existing preset options remain available if you prefer them.
 
 
 Protect a local server with certificates
@@ -751,6 +797,11 @@ OIDC Claims                      Leave on default to allow any authenticated use
 ================================ ========================================================================================
 
 After applying, the location will need authentication (user must log in).
+
+.. Note::
+
+    If access control networks or hostnames are also configured, the client must match at least one of those entries
+    and pass OpenID Connect authorization (``and`` operator). Multiple selected OIDC claims remain alternatives: matching any one is sufficient (``or`` operator).
 
 
 OpenID Connect claims
