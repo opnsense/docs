@@ -8,15 +8,14 @@ Two-factor authentication
 Two-factor authentication also known as 2FA or 2-Step Verification is an authentication
 method that requires two components, such as a pin/password + a token.
 
-OPNsense (version >=16.1.14) offers support for Two-factor authentication throughout
-the entire system, with one exception being console/ssh access.
-
 Supported services are:
 
 * OPNsense Graphical User Interface
-* Captive Portal
 * Virtual Private Networking - OpenVPN & IPsec
+* Captive Portal
 * Caching Proxy
+* Secure Shell
+* Console Login
 
 New authentication servers can be added via  :menuselection:`System -> Access -> Servers`, which supports
 both local users and users synchronised via ldap.  
