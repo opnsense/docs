@@ -89,20 +89,25 @@ Press **Save** and then **Apply**.
 ------------------------------
 Step 2 - Configure DHCP Server
 ------------------------------
-Go to :menuselection:`Services --> DHCPv4 --> [GUESTNET]`.
+Go to :menuselection:`Services --> Dnsmasq DNS & DHCP --> General`. Check
+**Enable**, add **GUESTNET** to **Interface** alongside any interfaces already
+selected, and check **DHCP register firewall rules**. This example uses Unbound
+for DNS, so set the Dnsmasq **Listen port** to ``0`` to run Dnsmasq for DHCP
+only. Click **Apply**.
 
-Fill in the following to setup the DHCP server for our guest net (leave everything
- else on its default setting):
+Go to :menuselection:`Services --> Dnsmasq DNS & DHCP --> DHCP ranges`, click
+**+**, and enter the following settings. Leave the other range settings at their
+defaults.
 
+=================== ===================
+**Interface**       GUESTNET
+**Start address**   192.168.200.100
+**End address**     192.168.200.200
+=================== ===================
 
-================ ==================================== =======================================
- **Enable**       Checked                               *Enable the DHCP server on GUESTNET*
- **Range**        192.168.200.100 to 192.168.200.200    *Serve IPs from this range*
- **DNS servers**  192.168.200.1                         *Supply a DNS with the lease*
- **Gateway**      192.168.200.1                         *Supply a gateway with the lease*
-================ ==================================== =======================================
-
-Click **Save**.
+Click **Save**, then **Apply**. By default, Dnsmasq advertises the GUESTNET
+interface address (``192.168.200.1``) as both the gateway and the DNS server.
+See :doc:`../dnsmasq` for more DHCP options.
 
 ---------------------------
 Step 3 - Add Firewall Rules
@@ -357,7 +362,9 @@ Now click on **Apply** to apply the changes.
 -------------------------------
 Step 7 - Test Business GuestNet
 -------------------------------
-Connect your PC or laptop to the Guest Network and start your favourite browser.
+Connect your PC or laptop to the Guest Network. Check that the client receives an
+IPv4 address from the configured range and uses ``192.168.200.1`` as its
+gateway and DNS server. Then open a browser.
 Enter an address to browse to and you will be presented with the Login form we
 created with the template in the previous step. Click on login and start browsing.
 
@@ -383,10 +390,8 @@ This example will be for our "Royal Hotel".
 ---------------------------
 Step 8 - Add Voucher Server
 ---------------------------
-To add a Voucher Server go to: :menuselection:`System --> Access --> Servers` and click on
-**Add server** in the top right corner of the screen.
-
-Fill in:
+Go to :menuselection:`System --> Access --> Servers`, click **Add** (**+**),
+and enter the following settings.
 
 ======================= =========== =====================================
  **Descriptive name**     Vouchers   *The name for your voucher server*
@@ -398,114 +403,70 @@ Click on **Save**.
 ------------------------
 Step 9 - Create Vouchers
 ------------------------
-Go back to the Captive portal and select Vouchers (:menuselection:`Services --> Captive Portal --> Vouchers`).
-Click on **Create Vouchers** in the lower right corner of the form.
+Go to :menuselection:`Services --> Captive Portal --> Vouchers`. Select the
+**Vouchers** server from the first list above the table and click
+**Create vouchers**. To create ten day passes, use the following settings.
 
-Let's create 1-day vouchers for our guests:
+======================== ===================
+ **Validity**             1 day
+ **Expires in**           never
+ **Number of vouchers**   10
+ **Groupname**            Wi-Fi day pass
+======================== ===================
 
-.. image:: images/create_vouchers.png
-    :width: 100%
+**Validity** starts at first login and continues to run after logout. If you set
+a duration under **Expires in**, the countdown starts when the vouchers are
+created, even if they go unused. For usage-based accounting, see
+:doc:`accounting`.
 
+Click **Generate** to download ``wi-fi day pass.csv``. The export contains
+``username``, ``password``, ``vouchergroup``, ``expirytime``, and
+``validity``. The expiry time is a Unix timestamp, with ``0`` for no
+deadline, and validity is in seconds.
 
-Enter the Validity (1 day), the number of Vouchers and a Groupname (Wi-Fi day pass, for example).
-For the example we create 10 vouchers. Click on **Generate**.
+Keep the CSV to distribute the credentials. The firewall stores password
+hashes.
 
-A file will be generated called **Wi-Fi day pass.csv**.
-The content of this file looks like this:
-
-.. code-block::
-
-    username,password,vouchergroup,validity
-    "IgJw@Pqf","MLi+Sb7Ak#","Wi-Fi day pass","86400"
-    "++?f[@i[","!m*)e(@;F,","Wi-Fi day pass","86400"
-    "bbtK9mBk","f/jCDL3:)b","Wi-Fi day pass","86400"
-    "iD%L[jLJ","I#FoZ#g!AY","Wi-Fi day pass","86400"
-    "+4bA\E[I","CNavt@0ck+","Wi-Fi day pass","86400"
-    "+,fg/\Sv","#22iIL-iQA","Wi-Fi day pass","86400"
-    ":;Pc\N#s","Y\HuG9vAN$","Wi-Fi day pass","86400"
-    "00nLb=0Q","0*C_\_Nb_x","Wi-Fi day pass","86400"
-    "PA$J0YHF","kp!q%9;m)g","Wi-Fi day pass","86400"
-    "a,mCxbya","LcnCb#g/di","Wi-Fi day pass","86400"
-
-The content are:
-
-=================== ========================================================
- **username**         *Username the guest needs to login with*
- **password**         *Password the guest needs to login with*
- **vouchergroup**     *The name of the group you created*
- **validity**         *The time the voucher will be valid in seconds*
-=================== ========================================================
-
-.. Warning::
-
-    For security reasons the plain text passwords for the vouchers are NOT stored
-    on the firewall.
-
-This file can be used for creating nice guest vouchers (on paper) by just merging
-the CSV data with Microsoft Word, LibreOffice or any other DTP/text editor.
-
-Create something like this:
+Use the usernames and passwords in the CSV to fill in a template for
+professional-looking guest vouchers you can print, like the one below.
 
 .. image:: images/cp_royalhotel_voucher.png
     :width: 100%
 
-You can select a database to and remove it entirely. This way you can
-create a voucher database for the arrival date of guest per guest group
-(week, midweek, weekend, etc.) and delete the full database when the guests have
-left.
-
-.. Note::
-    When a voucher is activated the time will be used regardless of the user being
-    logged in or out. For a "used time" solution use a Radius server look at
-    :doc:`accounting`
-
-
 --------------------------------
 Step 10 - Voucher Authentication
 --------------------------------
-Enable the voucher authentication by changing the zone settings.
-Go to the tab **Zones** and select the Guest Network by clicking on the pencil icon
-right next to it.
+Go to :menuselection:`Services --> Captive Portal --> Administration`. On the
+**Zones** tab, edit the **Guest Network** zone using its pencil icon. In
+**Authenticate using**, select **Vouchers**. Click **Save**, then **Apply**.
 
-Change **Authenticate using** from an empty field to **Vouchers**.
-
-When done click **Save changes** and the **Apply** to apply the new settings.
-
-Now users will see the login form as part of your template:
-
-.. image:: images/cp_voucher_login.png
+Connect a client to GUESTNET and open the captive portal. Enter a voucher's
+username and password from the CSV to verify that the client can log in and
+browse the internet.
 
 --------------
 Check Sessions
 --------------
-To check the active sessions go to :menuselection:`Services --> Captive Portal --> Sessions`
-Our current session looks like this:
-
-.. image:: images/cp_active_sessions.png
-    :width: 100%
-
-You can drop an active session by clicking on the trashcan.
-
-.. Note::
-    Notice the selection box at the upper right corner, with this you can select
-    the right zone when you have configured more than one.
+Go to :menuselection:`Services --> Captive Portal --> Sessions`. Use the
+**All Zones** selector to filter for **Guest Network** and find the voucher
+username in the session list. To end an active session, click its trash icon.
 
 
 --------------------
 Check Voucher Status
 --------------------
-You can check the validity and active status of a voucher by going to the voucher
-page of the captive portal (:menuselection:`Services --> Captive Portal --> Vouchers`) and select
-the correct database (Wi-Fi day pass in our example).
+Go to :menuselection:`Services --> Captive Portal --> Vouchers`, select the
+**Vouchers** server, and choose **Wi-Fi day pass** from the group list.
+Check the **State** column for each voucher.
 
-.. image:: images/cp_active_vouchers.png
-    :width: 100%
+* **unused** means the voucher is available for its first login.
+* **valid** means the voucher has been activated and can still be used.
+* **expired** means the voucher's validity period or expiry deadline has passed,
+  or an administrator has expired it.
 
-.. Note::
-    The state valid means it is activated but still valid.
-
-
-
+To remove all vouchers in the selected group, click the trash icon next to
+the group list. Use **Expire selected vouchers** to revoke individual vouchers
+or **Drop expired vouchers** to remove expired entries from the group.
 
 ------------------------
 Advanced - Session popup
