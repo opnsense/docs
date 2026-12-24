@@ -2,9 +2,30 @@
 Updates
 =======
 
-The OPNsense update schedule consists of two major releases each year, which receive minor updates about every two weeks.
-The major release version number consists of the year and month of release (e.g. 25.1 for the January 2025 release),
-with the fortnightly minor updates adding a third number (e.g. 25.1.3 for the third update to 25.1).
+OPNsense follows a six-month major release cycle for both the Community
+Edition and the Business Edition, with different release schedules:
+
+* Community Edition: January and July, with minor updates approximately
+  every two weeks.
+* Business Edition: April and October, with a more conservative update
+  schedule based on matured Community Edition releases.
+
+The major release version number consists of the year and month of
+release (e.g. 26.7 for the Community Edition or 26.10 for the Business
+Edition). Minor updates add a third number (e.g. 26.7.3).
+
+Each major release supersedes the previous major release of the
+respective edition. Previous release series reach end-of-life (EOL)
+and no longer receive regular security updates or bug fixes.
+
+.. important::
+
+   To continue receiving security updates, make sure to upgrade to
+   the latest major release of your respective edition.
+
+For an overview of releases and their associated changes, see
+:doc:`../releases`.
+
 
 ---------------
 Update settings
