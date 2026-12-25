@@ -46,6 +46,46 @@ and the host network stack like Suricata does. To replicate the behaviour of Sur
 :code:`netmap-bridge -i netmap:igb1`. Replace the interface as appropriate. While it is running, pass traffic as normal to 
 determine if an original issue persists.
 
+.. _usb_network_adapters:
+
+---------------------------------
+USB network adapters
+---------------------------------
+
+Adapters with the ASIX AX88179A chip have been reported to lose their link or stop passing traffic with the default
+:code:`axge` driver, see `FreeBSD bug 267514 <https://bugs.freebsd.org/bugzilla/show_bug.cgi?id=267514>`__. As a
+workaround, you can make the generic :code:`cdce` driver attach instead. This may not help in every case, and throughput
+can be lower: one user in the bug report measured about 195 Mbit/s with :code:`cdce`.
+
+**Check the adapter**
+
+Run :code:`usbconfig` to find the adapter's :code:`ugenX.Y` name, then
+:code:`usbconfig -d ugenX.Y dump_device_desc`. Only continue if it shows all of the following. The older AX88179 has the
+same USB ID, but only one configuration.
+
+* :code:`idVendor` is :code:`0x0b95` and :code:`idProduct` is :code:`0x1790`
+* :code:`bcdDevice` is :code:`0x0200`
+* :code:`bNumConfigurations` is greater than 1
+
+**Add the tunable**
+
+Make sure you have another way to reach the firewall (or console access), then go to
+:menuselection:`System --> Settings --> Tunables`, add the tunable below and reboot.
+
+================== ====================================================
+Tunable            Value
+================== ====================================================
+hw.usb.quirk.0     0x0b95 0x1790 0x0200 0x0200 UQ_CFG_INDEX_1
+================== ====================================================
+
+FreeBSD reads these entries in order, starting at 0, and stops at the first missing number. If
+:code:`kenv | grep hw.usb.quirk` already lists entries, use the next number in the sequence.
+
+**Confirm the result**
+
+After the reboot, :code:`usbconfig -d ugenX.Y show_ifdrv` should list :code:`cdce` instead of :code:`axge` (the
+:code:`ugenX.Y` name may have changed). To undo the change, remove the tunable and reboot.
+
 .. _errno:
 
 ---------------------------------
