@@ -296,6 +296,8 @@ Configuration examples
 -------------------------
 
 
+.. _kea-dhcpv4-ha:
+
 DHCPv4 for medium/large HA setups
 ------------------------------------------
 

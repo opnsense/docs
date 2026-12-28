@@ -906,6 +906,8 @@ if these boot images should be served on any interfaces. Adjust IP addresses and
 **Apply** the new configuration, and check the PXE boot server if clients request the correct boot image files.
 
 
+.. _dnsmasq-dhcpv4-ha:
+
 DHCPv4 for small HA setups
 ------------------------------------------
 

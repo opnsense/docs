@@ -26,9 +26,6 @@ combined with one shared virtual IP address to communicate to both
 networks. In the picture above the dashed lines are used to mark the
 virtual addresses.
 
-The configuration file (XML) for both firewalls can be downloaded from
-the wiki.
-
 -----------
 Terminology
 -----------
@@ -177,9 +174,8 @@ And another using the following:
 +-------------------------+------------------------------------+
 
 .. Note::
-    Always create Carp VIPs with the same subnet mask as its parent interface. If the parent interface
-    is ``/24``, your Carp VIP should also be ``/24``. Even though some sources claim that ``/32`` will work,
-    services like DHCP Failover will fail with ``peer holds all free leases``.
+    Use the same subnet mask for each IPv4 CARP VIP as for its parent interface.
+    In this example, both IPv4 VIPs use ``/24``.
 
 
 Setup Source NAT
@@ -206,79 +202,143 @@ The rule should contain the following:
 +-------------------------+------------------------------------+
 
 
-(optional) Setup DHCP server
-----------------------------
+Set up pfsync and XMLRPC synchronization
+----------------------------------------
 
-When using DHCP for the local area network, there are some things to
-consider. All clients should use the virtual address instead of the
-physical address it's normally propagating. Next thing to consider is
-there will be two servers active at the same time, which should know of
-each others pools. If DNS requests are also forwarded by OPNsense, make
-sure the DHCP server sends the right IP address. These are settings used
-in our example (on the master server):
+On both firewalls, go to :menuselection:`System --> High Availability --> Settings`.
 
-+--------------------+----------------+
-| DNS servers        | 192.168.1.1    |
-+--------------------+----------------+
-| Gateway            | 192.168.1.1    |
-+--------------------+----------------+
-| Failover peer IP   | 192.168.1.20   |
-+--------------------+----------------+
+.. list-table:: pfsync on both firewalls
+   :header-rows: 1
 
+   * - Setting
+     - Master
+     - Backup
+   * - Synchronize all states via
+     - ``PFSYNC``
+     - ``PFSYNC``
+   * - Synchronize Peer IP
+     - ``10.0.0.2`` (backup PFSYNC address)
+     - ``10.0.0.1`` (master PFSYNC address)
+   * - Sync compatibility
+     - Default for this example
+     - Same value as the master
 
-Setup pfSync and HA sync (xmlrpc)
----------------------------------
+.. list-table:: XMLRPC synchronization on the master
+   :header-rows: 1
 
-First we should configure pfSync to synchronize the connection state tables and
-HA sync (xmlrpc) on the master firewall. Go to
-:menuselection:`System --> High Availability --> Settings` and enable pfSync by
-selecting PFSYNC from the `Synchronize all states via` dropdown and enter the
-peer IP (10.0.0.2) in the field `Synchronize Peer IP`.
+   * - Setting
+     - Value
+   * - Synchronize Config
+     - ``10.0.0.2`` (backup PFSYNC address)
+   * - Remote System Username
+     - Username for the backup firewall's web interface
+   * - Remote System Password
+     - Password for that account
+   * - Services under Services to synchronize (XMLRPC Sync)
+     - ``Firewall Rules``, ``NAT``, and ``Virtual IPs``
 
-To synchronize the configuration settings from the master to the backup
-firewall, we setup the XMLRPC sync. In the `Synchronize Config to IP` field
-we enter the peer IP (10.0.0.2) of the PFSYNC interface again to keep this
-traffic on the direct connection between the two firewalls. Now we need to
-enter the remote user name and password and configure the settings we want to
-duplicate to the backup server. For our setup we will enable the following:
+Leave the XMLRPC synchronization settings empty on the backup.
 
-+---------------------------+
-| Synchronize rules         |
-+---------------------------+
-| Synchronize NAT           |
-+---------------------------+
-| Synchronize DHCPD         |
-+---------------------------+
-| Synchronize Virtual IPs   |
-+---------------------------+
-
-After this we configure pfSync on the backup firewall. Go to
-:menuselection:`System --> High Availability --> Settings` and enable pfSync by
-activating the `Synchronize States` checkbox, selecting PFSYNC for the
-`Synchronize Interface` and enter the master IP (10.0.0.1) in the field
-`Synchronize Peer IP`. Do not configure XMLRPC sync on the backup firewall.
+Click **Apply** on both firewalls. On the master, open
+:menuselection:`System --> High Availability --> Status` and click
+**Synchronize and reconfigure all** to apply the selected configuration on the backup.
 
 
-Finalize setup
---------------
+(Optional) Set up DHCPv4
+------------------------
 
-Just to make sure all settings are properly applied, reboot both
-firewalls before testing.
+If your firewalls provide DHCPv4 for the LAN, follow the subsection for your
+DHCP server. Kea synchronizes leases between the two firewalls. With Dnsmasq,
+each firewall manages leases from its own address pool.
+
+Both DHCPv4 setups must advertise the LAN CARP VIP (``192.168.1.1``) as the default
+gateway. Use the same VIP for DNS if both firewalls provide DNS for the LAN.
+
+Kea
+^^^
+
+Follow the :ref:`Kea DHCPv4 high-availability example <kea-dhcpv4-ha>` and use
+the values below on the master.
+
+.. list-table:: Kea DHCPv4 LAN subnet
+   :header-rows: 1
+
+   * - Setting
+     - Value
+   * - Auto collect option data
+     - Unchecked
+   * - Routers (gateway)
+     - ``192.168.1.1``
+   * - DNS servers
+     - ``192.168.1.1`` if both firewalls provide DNS
+
+.. list-table:: Kea DHCPv4 HA peers
+   :header-rows: 1
+
+   * - Setting
+     - Primary peer
+     - Standby peer
+   * - Url
+     - ``http://192.168.1.10:8001/``
+     - ``http://192.168.1.20:8001/``
+
+Dnsmasq
+^^^^^^^
+
+Follow the :ref:`Dnsmasq DHCPv4 split-pool example <dnsmasq-dhcpv4-ha>`. Use
+non-overlapping ranges like the ones below and set the same gateway and DNS
+options on both firewalls.
+
+On both firewalls, enable :guilabel:`Disable HA sync` under
+:menuselection:`Services --> Dnsmasq DNS & DHCP --> General` to preserve each
+firewall's DHCP reply delay. Enable it on each split-pool range as shown below
+to preserve the separate address pools.
+
+.. list-table:: Dnsmasq DHCPv4 LAN ranges and options
+   :header-rows: 1
+
+   * - Setting
+     - Master
+     - Backup
+   * - Start address
+     - ``192.168.1.100``
+     - ``192.168.1.200``
+   * - End address
+     - ``192.168.1.199``
+     - ``192.168.1.220``
+   * - Disable HA sync (on the range)
+     - Checked
+     - Checked
+   * - ``router [3]``
+     - ``192.168.1.1``
+     - ``192.168.1.1``
+   * - ``dns-server [6]``
+     - ``192.168.1.1`` if both firewalls provide DNS
+     - Same value as the master
+
+Synchronize DHCPv4 configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+On the master, go to :menuselection:`System --> High Availability --> Settings`,
+add Kea DHCP or Dnsmasq DNS/DHCP to the XMLRPC Services list, and click Apply.
+Then go to :menuselection:`System --> High Availability --> Status` and click
+Synchronize and reconfigure all.
 
 
 Testing setup
 -------------
 
-First go to :menuselection:`System --> High availability --> Status` in the OPNsense webinterface and check if
-both machines are properly initialized.
+On both firewalls, go to :menuselection:`Interfaces --> Virtual IPs --> Status`.
+Check that the master shows ``MASTER`` and the backup shows ``BACKUP`` for the
+LAN and WAN VIPs.
 
-To test our setup, we will connect a client to the local area network
-and open a ssh connection to a host behind both firewalls. Now when
-connected you should be able to look at the state table on both OPNsense
-firewalls (:menuselection:`Firewall --> Diagnostics --> States Dump`) and they should both display the same
-connection. Next try to pull the network plug from the master firewall
-and it should move over to the backup without losing (or freezing) the
-ssh connection.
+From a LAN client, open an SSH connection through the firewalls. Go to
+:menuselection:`Firewall --> Diagnostics --> States` on both firewalls and
+confirm that the connection appears in both state tables. On the master, return
+to :menuselection:`Interfaces --> Virtual IPs --> Status` and click
+**Enter Persistent CARP Maintenance Mode**. Verify that the backup takes over
+the VIPs and that the SSH session stays connected. Click
+**Leave Persistent CARP Maintenance Mode** on the master when the test is complete.
 
 
 Adding multiple CARP IPs
@@ -332,13 +392,6 @@ Example: Adding a virtual IP to an active VHID group
 - Re-enable CARP on the previous machine. Normal operation should resume.
 
 .. _configuring-carp-with-ipv6:
-
-
-Resources
----------
-
-#. Configuration for master server ( :download:`Carp_example_master.xml <resources/Carp_example_master.xml>` )
-#. Configuration for backup server ( :download:`Carp_example_backup.xml <resources/Carp_example_backup.xml>` )
 
 
 --------------------------
@@ -443,17 +496,26 @@ characteristics:
 Setup Router Advertisements
 ---------------------------
 
-.. rubric:: WAN
-    :name: wan-radvd
+After synchronizing the IPv6 CARP VIPs, go to
+:menuselection:`Services --> Router Advertisements` on the master. If Dnsmasq
+currently sends router advertisements on LAN, disable those advertisements on
+both firewalls before enabling radvd. See :doc:`/manual/dnsmasq` for its RA controls.
 
-* Go to :menuselection:`Services --> Router Advertisements` and select the WAN interface.
-* Make sure *Router Advertisements* is set to *Disabled*
+* If a WAN entry exists, disable it.
+* Add or edit the LAN entry, select **LAN** as the **Interface**, and check
+  **Enabled**. Set **Mode** to **Unmanaged** for SLAAC, or choose the
+  :ref:`mode <radvd-mode>` that matches your DHCPv6 setup.
+* In the LAN entry, turn on **advanced mode** and enter ``fe80::`` in
+  **Source Address**. Use the LAN CARP link-local address without the ``/64``
+  prefix length or an interface zone suffix. Save the entry and click **Apply**.
 
-.. rubric:: LAN
-    :name: lan-radvd
+On the master, go to :menuselection:`System --> High Availability --> Settings`,
+add Router Advertisements to the XMLRPC Services list, and click Apply.
+Then go to :menuselection:`System --> High Availability --> Status` and click
+Synchronize and reconfigure all.
 
-* Go to :menuselection:`Services --> Router Advertisements` and select the LAN interface.
-* Change the *Source Address* from *automatic* to *VIP LAN IPv6 (fe80::/64)*.
+Check that IPv6 clients use the LAN CARP link-local address as their default
+router.
 
 
 ---------------------------------------------
