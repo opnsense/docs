@@ -235,6 +235,7 @@ Although you're not obligated to use one of the defined services, the following 
 
     *   :doc:`how-tos/ipinfo_geo_ip`
     *   :doc:`how-tos/maxmind_geo_ip`
+    *   :doc:`how-tos/ip2location_geo_ip`
 
 
 
